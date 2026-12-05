@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Garagem Burger DF · Burgers autorais no Núcleo Bandeirante</title>
+<meta name="description" content="Burgers autorais de 170g no pão brioche, burger do mês e clima de garagem no Núcleo Bandeirante. Todos os dias, das 18h30 às 22h30.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F28C3A'/%3E%3Ctext x='16' y='24' font-size='20' text-anchor='middle' fill='%232A0E12' font-family='Impact,sans-serif'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+@font-face{font-family:"Caveat";src:url(assets/caveat-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Anton";src:url(assets/anton-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Manrope";src:url(assets/manrope-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Manrope";src:url(assets/manrope-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Manrope";src:url(assets/manrope-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--wine:#3A1117;--wine2:#4E1A22;--deep:#1E0A0D;--or:#F28C3A;--or2:#FFB25E;--cream:#F6E7D2;--muted:#CBAFA4;--line:rgba(246,231,210,.14);--disp:"Anton",Impact,sans-serif;--sans:"Manrope",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+body{background:var(--deep);color:var(--cream);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}
+.wrap{width:min(1200px,calc(100% - 40px));margin-inline:auto}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.preview{background:var(--or);color:var(--deep);font-size:12px;text-align:center;padding:7px 14px;font-weight:600}
+header{position:sticky;top:0;z-index:40;background:rgba(30,10,13,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+.logo{text-decoration:none;line-height:.9}.logo b{font-family:var(--disp);font-size:30px;letter-spacing:.02em;text-transform:uppercase}.logo b span{color:var(--or)}
+.logo small{display:block;font-size:10px;letter-spacing:.42em;color:var(--muted);margin-top:4px;font-weight:600}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}.nav ul a{text-decoration:none;color:var(--muted)}.nav ul a:hover{color:var(--or)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--or);color:var(--deep);text-decoration:none;padding:15px 24px;border-radius:10px;font-weight:700;font-size:15px;letter-spacing:.02em;transition:transform .2s,background .2s;box-shadow:0 16px 34px -16px rgba(242,140,58,.9)}
+.btn:hover{background:var(--or2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(246,231,210,.45)}.btn.ghost:hover{background:rgba(246,231,210,.08)}
+.btn svg{width:19px;height:19px}
+.ifood{background:#EA1D2C;color:#fff;box-shadow:0 16px 34px -16px rgba(234,29,44,.9)}.ifood:hover{background:#ff3241}
+/* hero */
+.hero{position:relative;padding:40px 0 30px;overflow:hidden;background:radial-gradient(60% 70% at 72% 52%,color-mix(in srgb,var(--hz-edge,var(--wine2)) 45%,var(--wine2)) 0%,var(--wine) 45%,var(--deep) 100%)}
+.hero .bgword{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font-family:var(--disp);font-size:clamp(140px,24vw,360px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(242,140,58,.22);white-space:nowrap;pointer-events:none;letter-spacing:.02em}
+.hero .grid{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:center;min-height:620px}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--or)}
+.tag i{width:28px;height:2px;background:var(--or)}
+h1{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:clamp(56px,7.6vw,112px);line-height:1.04;letter-spacing:.005em;margin:18px 0 20px}
+h1 em{font-style:normal;color:var(--or)}
+.lead{font-size:18px;color:var(--muted);max-width:470px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hours{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.hours b{display:block;font-family:var(--disp);font-size:26px;color:var(--cream);font-weight:400;letter-spacing:.02em}
+.burger{position:relative;aspect-ratio:1/1}
+.burger .glow{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--or) 55%,transparent) 0%,transparent 68%);filter:blur(30px)}
+.burger .ph{position:absolute;inset:0;-webkit-mask-image:radial-gradient(closest-side,#000 64%,transparent 100%);mask-image:radial-gradient(closest-side,#000 64%,transparent 100%)}
+.burger .ph img{width:100%;height:100%;object-fit:cover;filter:saturate(1.08) contrast(1.06)}
+.sticker{position:absolute;right:4%;top:8%;width:128px;height:128px;border-radius:50%;background:var(--or);color:var(--deep);display:grid;place-items:center;text-align:center;font-family:var(--disp);text-transform:uppercase;font-size:15px;line-height:1;transform:rotate(-12deg);box-shadow:0 20px 40px -18px #000}
+.sticker b{display:block;font-size:30px;font-weight:400}
+.chip{position:absolute;left:2%;bottom:12%;background:rgba(30,10,13,.82);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:13px;color:var(--muted);line-height:1.3}
+.chip b{display:block;color:var(--cream);font-size:15px}
+/* marquee */
+.strip{background:var(--or);color:var(--deep);overflow:hidden;transform:rotate(-1.5deg);margin:10px -10px 0;position:relative;z-index:2}
+.strip .t{display:flex;gap:40px;white-space:nowrap;font-family:var(--disp);font-size:28px;text-transform:uppercase;padding:12px 0;animation:mq 30s linear infinite;width:max-content}
+.strip .t span{display:flex;gap:40px;align-items:center}.strip .t i{font-style:normal;font-size:20px}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:110px 0;position:relative}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+.kick{font-size:12.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--or)}
+h2{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:clamp(44px,5.6vw,80px);line-height:.95;margin-top:10px}h2 em{font-style:normal;color:var(--or)}
+.head p{max-width:380px;color:var(--muted)}
+/* monthly */
+.month{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:0;border-radius:28px;overflow:hidden;background:linear-gradient(120deg,var(--wine2),var(--wine));border:1px solid var(--line)}
+.month .im{position:relative;min-height:440px}
+.month .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.month .im::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,var(--wine2))}
+.month .tx{position:relative;padding:54px 50px;display:flex;flex-direction:column;justify-content:center}
+.month .badge{align-self:flex-start;background:var(--or);color:var(--deep);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;border-radius:999px;padding:6px 14px}
+.month h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:54px;line-height:.95;margin:18px 0 12px}
+.month p{color:var(--muted)}
+/* menu */
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.item{background:linear-gradient(180deg,var(--wine2),var(--wine));border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
+.item:hover{transform:translateY(-6px);border-color:rgba(242,140,58,.5)}
+.item .im{aspect-ratio:1/1;overflow:hidden;background:var(--wine)}
+.item .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.item:hover .im img{transform:scale(1.06)}
+.item .bd{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+.item h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:27px;line-height:1}
+.item p{font-size:14px;color:var(--muted);margin:8px 0 16px}
+.item .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.item .pr{font-family:var(--disp);font-size:26px;color:var(--or)}
+.item .add{width:44px;height:44px;border-radius:12px;background:var(--or);color:var(--deep);display:grid;place-items:center;text-decoration:none;font-size:24px;font-weight:700;transition:.2s}.item .add:hover{background:var(--cream)}
+.note{color:var(--or2);font-size:12.5px;font-weight:600}
+.extras{margin-top:34px;border:1px dashed rgba(242,140,58,.45);border-radius:22px;padding:26px 28px;display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.extras h4{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:30px;color:var(--or)}
+.extras ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+.extras li{background:rgba(246,231,210,.07);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600}
+/* story */
+.story .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.story .pics{position:relative;aspect-ratio:1/1}
+.story .pics .a,.story .pics .b{position:absolute;border-radius:24px;overflow:hidden;box-shadow:0 40px 70px -30px #000}
+.story .pics .a{inset:0 20% 22% 0}.story .pics .b{inset:46% 0 0 40%;border:6px solid var(--deep)}
+.story .pics img{width:100%;height:100%;object-fit:cover}
+.story p{color:var(--muted);font-size:17px;margin-top:18px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.facts div{border-top:2px solid var(--or);padding-top:12px;font-size:13.5px;color:var(--muted)}
+.facts b{display:block;font-family:var(--disp);font-weight:400;font-size:30px;color:var(--cream);line-height:1.1}
+/* order */
+.order{background:var(--or);color:var(--deep);border-radius:32px;padding:60px 56px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.order h2{color:var(--deep)}.order h2 em{color:var(--cream);-webkit-text-stroke:0}
+.order p{font-size:17px;margin-top:12px;max-width:460px}
+.order .bx{display:flex;flex-direction:column;gap:12px}
+.order .btn{background:var(--deep);color:var(--cream);box-shadow:none}.order .btn.ifood{background:#EA1D2C;color:#fff}
+.order .big{position:absolute;right:-30px;bottom:-60px;font-family:var(--disp);font-size:260px;line-height:.8;color:rgba(30,10,13,.08);pointer-events:none}
+/* visit */
+.visit .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:22px}
+.box{background:linear-gradient(180deg,var(--wine2),var(--wine));border:1px solid var(--line);border-radius:24px;padding:36px}
+.box h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:34px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line);font-size:15px}.row:last-of-type{border:0}.row span:first-child{color:var(--muted)}
+.map{border-radius:24px;overflow:hidden;min-height:380px;border:1px solid var(--line);background:var(--wine)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;filter:grayscale(.6) contrast(1.05) sepia(.35) hue-rotate(-15deg)}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(--muted)}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.fab{position:fixed;right:20px;bottom:20px;z-index:50;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;color:#fff;box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}.fab svg{width:30px;height:30px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}.reveal.in{opacity:1;transform:none}
+@media(max-width:980px){
+ .nav ul{display:none}.nav .btn{padding:11px 16px;font-size:14px}
+ .hero .grid,.month,.story .grid,.order,.visit .grid{grid-template-columns:1fr}
+ .hero .grid{min-height:0;gap:10px}.burger{order:-1;max-width:420px;width:100%;margin:0 auto}
+ .sticker{width:96px;height:96px;font-size:12px}.sticker b{font-size:22px}
+ .menu{grid-template-columns:1fr 1fr}
+ .month .im{min-height:280px}.month .im::after{background:linear-gradient(180deg,transparent 55%,var(--wine2))}.month .tx{padding:34px 26px}
+ section{padding:76px 0}.order{padding:44px 26px}
+ .logo small{display:none}
+}
+@media(max-width:520px){.menu{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.strip .t{animation:none}}
+:root{--hz-a:#F28C3A;--hz-bg:#1E0A0D}
+/* ===== VERO harmony layer ===== */
+.hz-tone{position:relative;isolation:isolate}
+.hz-tone>img{filter:saturate(.9) contrast(1.03) brightness(1.02)}
+.hz-tone::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(160deg,var(--hz-a) 0%,transparent 55%,var(--hz-edge,var(--hz-a)) 100%);mix-blend-mode:soft-light;opacity:.42;z-index:1}
+.hz-tone::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 -60px 80px -40px color-mix(in srgb,var(--hz-edge,var(--hz-a)) 55%,transparent);z-index:2}
+.hz-frame{background:color-mix(in srgb,var(--hz-edge,var(--hz-a)) 70%,var(--hz-bg))!important;transition:background .8s ease}
+.hz-shadow{box-shadow:0 34px 60px -30px color-mix(in srgb,var(--hz-edge,var(--hz-a)) 70%,#000)!important}
+section,.hero{position:relative}
+.hz-doodle{position:absolute;pointer-events:none;fill:none;stroke:var(--hz-a);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.55;z-index:0}
+.hz-doodle.f{fill:var(--hz-a);stroke:none;opacity:.18}
+@media(max-width:960px){.hz-doodle{opacity:.35;transform:scale(.75)}}
+
+.ill{position:absolute;pointer-events:none;fill:none;stroke:var(--or);stroke-width:2.6;filter:drop-shadow(0 0 10px rgba(242,140,58,.45));stroke-linecap:round;stroke-linejoin:round;z-index:1}
+.ill.c{stroke:var(--cream);opacity:.5}
+.ill.draw{animation:pop .9s ease both}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+.ill.float{animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
+.hand{font-family:"Caveat",cursive;font-weight:600;color:var(--or2);font-size:30px;line-height:1;position:absolute;transform:rotate(-8deg);z-index:2;pointer-events:none}
+@media(max-width:980px){.ill{transform:scale(.7)}.ill.hide-m,.hand.hide-m{display:none}}
+@media(prefers-reduced-motion:reduce){.ill.draw{animation:none}.ill.float{animation:none}}
+
+.item .im{background:radial-gradient(70% 70% at 50% 60%,color-mix(in srgb,var(--or) 38%,var(--wine2)) 0%,var(--wine) 75%)!important;display:grid;place-items:center}
+.item .im img{object-fit:contain!important;width:88%!important;height:88%!important;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
+.burger .ph img{object-fit:contain}
+.burger .ph{-webkit-mask-image:none;mask-image:none}
+.month .im{background:radial-gradient(60% 70% at 45% 55%,color-mix(in srgb,var(--or) 45%,var(--wine2)) 0%,var(--wine) 80%)}
+.month .im img{object-fit:contain!important;padding:30px;filter:drop-shadow(0 24px 30px rgba(0,0,0,.5))}
+.story .pics .b{background:radial-gradient(70% 70% at 50% 55%,color-mix(in srgb,var(--or) 40%,var(--wine2)),var(--wine))}
+.story .pics .b img{object-fit:contain;padding:14px}
+.story .pics .panel{background:linear-gradient(150deg,var(--wine2),var(--deep));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line)}
+.story .pics .panel svg{width:62%;fill:none;stroke:var(--or);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 14px rgba(242,140,58,.7))}
+.story .pics .panel span{font-family:var(--disp);text-transform:uppercase;font-size:34px;line-height:.95;text-align:center;color:var(--cream);text-shadow:0 0 18px rgba(242,140,58,.6)}
+
+.item .im{aspect-ratio:4/3!important;background:var(--wine)!important}
+.item .im img{object-fit:cover!important;width:100%!important;height:100%!important;filter:saturate(1.05) contrast(1.04)!important}
+.burger .ph{-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)!important;mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)!important}
+.burger .ph img{object-fit:cover!important}
+.story .pics .b img{object-fit:cover!important;padding:0!important}
+.combos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.combos div{background:rgba(242,140,58,.1);border:1px solid rgba(242,140,58,.35);border-radius:16px;padding:16px 20px;font-size:14px;color:var(--muted);display:flex;flex-direction:column}
+.combos b{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:22px;color:var(--cream)}
+.combos span{font-family:var(--disp);color:var(--or);font-size:22px;margin-top:4px}
+@media(max-width:980px){.menu{grid-template-columns:1fr 1fr}.combos{grid-template-columns:1fr}}
+@media(max-width:520px){.menu{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></symbol></svg>
+<div class="grain" aria-hidden="true"></div>
+<div class="preview">Prévia criada pela VERO para o Garagem Burger DF · válida até 18/12/2026 · itens com ◆ dependem de confirmação · fotos do cardápio do iFood</div>
+
+<header><div class="wrap nav">
+ <a class="logo" href="#"><b>Garagem <span>Burger</span></b><small>NÚCLEO BANDEIRANTE · DF</small></a>
+ <ul><li><a href="#cardapio">Cardápio</a></li><li><a href="#garagem">A Garagem</a></li><li><a href="#visite">Onde estamos</a></li></ul>
+ <a class="btn" data-wa="Olá! Vim pelo site e quero fazer um pedido." href="#">Pedir agora</a>
+</div></header>
+
+<main>
+<section class="hero">
+ <div class="bgword" aria-hidden="true">GARAGEM</div><svg class="ill draw hide-m" style="left:43%;top:6%;width:96px;rotate:-12deg" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 26h36l-5 32H19Z"/><path d="M18 26 15 6M25 26l-1-22M32 26V5M39 26l1-21M46 26l3-19"/><path d="M22 38c6 4 14 4 20 0"/></svg><svg class="ill c float" style="left:50%;bottom:22%;width:34px" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6v14M32 44v14M6 32h14M44 32h14M14 14l9 9M41 41l9 9M50 14l-9 9M23 41l-9 9"/></svg><svg class="ill float hide-m" style="right:3%;bottom:18%;width:84px;--r:6deg" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58c-11 0-18-7-18-17 0-12 12-17 10-31 9 5 12 13 11 19 3-3 4-7 4-10 6 6 11 13 11 22 0 10-7 17-18 17Z"/><path d="M32 58c-5 0-8-4-8-8 0-6 6-8 6-14 5 3 10 8 10 14 0 4-3 8-8 8Z"/></svg><svg class="ill draw hide-m" style="left:36%;bottom:12%;width:110px;scale:-1 1;rotate:10deg" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 50C16 22 38 12 56 16"/><path d="M48 9l9 7-8 8"/></svg>
+ <div class="wrap grid">
+  <div class="reveal">
+   <span class="tag"><i></i>Burgers autorais · desde a garagem do chef</span>
+   <h1>O segredo<br>do <em>Núcleo</em><br>agora é seu.</h1>
+   <p class="lead">Burgers de 170g no pão brioche, combinações autorais e um burger novo todo mês. Peça no WhatsApp ou no iFood e receba quentinho.</p>
+   <div class="ctas">
+    <a class="btn" data-wa="Olá! Vim pelo site e quero fazer um pedido." href="#"><svg><use href="#wa"/></svg>Pedir no WhatsApp</a>
+    <a class="btn ifood" href="https://www.ifood.com.br/delivery/brasilia-df/garagem-burger-df---hamburgueria-nucleo-bandeirante/2fd5d8fe-063d-4f00-b95f-9c3e69df229b" target="_blank" rel="noopener">Pedir no iFood</a>
+   </div>
+   <div class="hours"><div><b>18H30–22H30</b>todos os dias</div><div><b>170G</b>de burger</div><div><b>212+</b>avaliações no iFood</div></div>
+  </div>
+  <div class="burger reveal" aria-hidden="true">
+   <div class="glow"></div>
+   <div class="ph"><img data-hz-target=".hero" src="https://static.ifood-static.com.br/image/upload/t_high/pratos/2fd5d8fe-063d-4f00-b95f-9c3e69df229b/202501111546_8BHM_i.jpg" alt="" fetchpriority="high"></div>
+   <div class="sticker"><span><b>Novo</b>burger<br>todo mês</span></div>
+   <div class="chip"><b>Pão brioche</b>selado e macio</div><span class="hand hide-m" style="right:-2%;bottom:-2%">suculento!</span>
+  </div>
+ </div>
+ <div class="strip"><div class="t"><span>Double BBQ <i>✦</i> Classic Bacon <i>✦</i> Oklahoma <i>✦</i> Cream Cheese 2.0 <i>✦</i> Burger do mês <i>✦</i> Cebola crispy <i>✦</i> Picles de cebola <i>✦</i></span><span>Double BBQ <i>✦</i> Classic Bacon <i>✦</i> Oklahoma <i>✦</i> Cream Cheese 2.0 <i>✦</i> Burger do mês <i>✦</i> Cebola crispy <i>✦</i> Picles de cebola <i>✦</i></span></div></div>
+</section>
+
+<section style="padding-top:90px">
+ <div class="wrap">
+  <div class="month reveal">
+   <div class="im hz-tone"><img loading="lazy" src="assets/b_month.webp" alt="Burger com ingredientes flutuando"></div>
+   <div class="tx">
+    <span class="badge">Burger do mês</span><svg class="ill float c" style="right:8%;top:10%;width:40px" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6v14M32 44v14M6 32h14M44 32h14M14 14l9 9M41 41l9 9M50 14l-9 9M23 41l-9 9"/></svg>
+    <h3>Todo mês,<br>uma receita nova</h3>
+    <p>O chef cria um burger especial que fica só 30 dias no cardápio. Já passaram por aqui receitas com kafta árabe e rosbife defumado. Quando sai, não volta.</p>
+    <p class="note" style="margin-top:14px">◆ nome, foto e preço do burger de dezembro a confirmar</p>
+    <a class="btn" style="align-self:flex-start;margin-top:24px" data-wa="Olá! Qual é o burger do mês?" href="#">Quero o burger do mês</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="cardapio" style="padding-top:20px"><svg class="ill draw" style="right:4%;top:2%;width:130px;rotate:8deg" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 26c0-11 9-18 26-18s26 7 26 18Z"/><path d="M14 16l2 1M24 13l2 1M36 13l2 1M46 16l2 1"/><path d="M4 31c4 3 8-3 12 0s8-3 12 0 8-3 12 0 8-3 12 0 8-3 12 0"/><rect x="5" y="35" width="54" height="7" rx="3.5"/><path d="M6 47h52c0 6-6 9-14 9H20c-8 0-14-3-14-9Z"/></svg><svg class="ill float c hide-m" style="left:2%;top:30%;width:50px;--r:-8deg" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58c-11 0-18-7-18-17 0-12 12-17 10-31 9 5 12 13 11 19 3-3 4-7 4-10 6 6 11 13 11 22 0 10-7 17-18 17Z"/><path d="M32 58c-5 0-8-4-8-8 0-6 6-8 6-14 5 3 10 8 10 14 0 4-3 8-8 8Z"/></svg>
+ <div class="wrap">
+  <div class="head reveal"><div><span class="kick">Cardápio</span><h2>Burger's <em>Garagem</em></h2></div><p>Todos com burger de 170g e pão brioche. Escolha, clique no + e o pedido já vai pronto pro WhatsApp.</p></div>
+  <div class="menu"><article class="item reveal"><div class="im"><img loading="lazy" src="https://static.ifood-static.com.br/image/upload/t_high/pratos/2fd5d8fe-063d-4f00-b95f-9c3e69df229b/202501111540_5B1F_i.jpg" alt="Pcq Burger do Garagem Burger"></div><div class="bd"><h3>Pcq Burger</h3><p>Burger 170g, queijo prato fresquinho, maionese da casa com toque especial do chef e pão brioche super macio.</p><div class="ft"><span class="pr">R$ 28,90</span><a class="add" aria-label="Pedir Pcq Burger" data-wa="Olá! Quero pedir um Pcq Burger." href="#">+</a></div></div></article><article class="item reveal"><div class="im"><img loading="lazy" src="https://static.ifood-static.com.br/image/upload/t_high/pratos/2fd5d8fe-063d-4f00-b95f-9c3e69df229b/202501111541_8860_i.jpg" alt="Original Burger do Garagem Burger"></div><div class="bd"><h3>Original Burger</h3><p>Burger 170g suculentíssimo, queijo prato, muito picles de cebola roxa, alface americana, tomate e maionese da casa.</p><div class="ft"><span class="pr">R$ 30,90</span><a class="add" aria-label="Pedir Original Burger" data-wa="Olá! Quero pedir um Original Burger." href="#">+</a></div></div></article><article class="item reveal"><div class="im"><img loading="lazy" src="https://static.ifood-static.com.br/image/upload/t_high/pratos/2fd5d8fe-063d-4f00-b95f-9c3e69df229b/202501111542_I8FW_i.jpg" alt="Cream Cheese 2.0 do Garagem Burger"></div><div class="bd"><h3>Cream Cheese 2.0</h3><p>Burger 170g, creme de 3 queijos à base de parmesão, farofa de calabresa, maionese e pão brioche fresquinho.</p><div class="ft"><span class="pr">R$ 31,90</span><a class="add" aria-label="Pedir Cream Cheese 2.0" data-wa="Olá! Quero pedir um Cream Cheese Burger 2.0." href="#">+</a></div></div></article><article class="item reveal"><div class="im"><img loading="lazy" src="https://static.ifood-static.com.br/image/upload/t_high/pratos/2fd5d8fe-063d-4f00-b95f-9c3e69df229b/202501111543_84J7_i.jpg" alt="Classic Bacon do Garagem Burger"></div><div class="bd"><h3>Classic Bacon</h3><p>Burger 170g, cheddar super cremoso, cebola caramelizada, bacon muito crocante e maionese da casa.</p><div class="ft"><span class="pr">R$ 32,90</span><a class="add" aria-label="Pedir Classic Bacon" data-wa="Olá! Quero pedir um Classic Bacon Burger." href="#">+</a></div></div></article><article class="item reveal"><div class="im"><img loading="lazy" src="https://static.ifood-static.com.br/image/upload/t_high/pratos/2fd5d8fe-063d-4f00-b95f-9c3e69df229b/202501111545_6B03_i.jpg" alt="Oklahoma do Garagem Burger"></div><div class="bd"><h3>Oklahoma</h3><p>Duplo smash de 70g, queijo prato, cebola prensada na chapa, bacon, molho secreto e pão brioche.</p><div class="ft"><span class="pr">R$ 30,90</span><a class="add" aria-label="Pedir Oklahoma" data-wa="Olá! Quero pedir um Oklahoma." href="#">+</a></div></div></article><article class="item reveal"><div class="im"><img loading="lazy" src="https://static.ifood-static.com.br/image/upload/t_high/pratos/2fd5d8fe-063d-4f00-b95f-9c3e69df229b/202501111546_8BHM_i.jpg" alt="Double BBQ do Garagem Burger"></div><div class="bd"><h3>Double BBQ</h3><p>O matador de fome: 2 burgers de 170g, queijo prato, cheddar, bacon, cebola crispy e muito molho bbq levemente apimentado.</p><div class="ft"><span class="pr">R$ 40,90</span><a class="add" aria-label="Pedir Double BBQ" data-wa="Olá! Quero pedir um Double BBQ." href="#">+</a></div></div></article></div>
+  <div class="combos reveal"><div><b>Combo Original</b>burger + batata + bebida<span>R$ 46,90</span></div><div><b>Combo Classic Bacon</b>burger + batata + bebida<span>R$ 47,90</span></div><div><b>Batata rústica</b>sal e páprica picante<span>R$ 11,90</span></div></div>
+  <div class="extras reveal"><h4>Adicionais</h4><ul><li>Burger + queijo</li><li>Cebola caramelizada</li><li>Picles de cebola</li><li>Queijo</li><li>Bacon</li><li>Salada</li><li>Molho</li><li>Calabresa crocante</li></ul></div>
+  <p class="note" style="margin-top:16px">◆ Fotos e preços do cardápio do iFood; valores dos adicionais e preços para pedido direto a confirmar.</p>
+ </div>
+</section>
+
+<section class="story" id="garagem">
+ <div class="wrap grid">
+  <div class="pics reveal">
+   <div class="a panel"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 46V20c0-3 2-5 5-5h34c3 0 5 2 5 5v6h6l6 9v11H6Z"/><path d="M14 23h12v9H14ZM30 23h12v9H30Z"/><path d="M6 15c4-5 8-5 12 0s8 5 12 0 8-5 12 0"/><circle cx="17" cy="47" r="5"/><circle cx="48" cy="47" r="5"/><path d="M50 26v9h12"/></svg><span>Garagem<br>Burger</span></div>
+   <span class="hand" style="left:24%;bottom:-9%">direto da garagem</span><div class="b hz-tone"><img loading="lazy" src="https://static.ifood-static.com.br/image/upload/t_high/pratos/2fd5d8fe-063d-4f00-b95f-9c3e69df229b/202309211632_GB35_i.jpg" alt="Burger com batata frita"></div>
+  </div>
+  <div class="reveal">
+   <span class="kick">A Garagem</span>
+   <h2>Um trailer, uma garagem e <em>muito sabor</em></h2>
+   <p>O Garagem Burger nasceu como diz o nome: um trailer estacionado na garagem do chef, no Núcleo Bandeirante. O clima é de nostalgia, o preço é justo e cada combinação é pensada pra surpreender, com pães da Bread Maker.</p>
+   <p class="note">◆ história completa, nome do chef e fotos reais do trailer a confirmar</p>
+   <div class="facts"><div><b>170g</b>de burger</div><div><b>1 novo</b>burger por mês</div><div><b>7 dias</b>por semana</div></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:10px">
+ <div class="wrap">
+  <div class="order reveal">
+   <div class="big" aria-hidden="true">GB</div><svg class="ill hide-m" style="right:30%;top:-10px;width:120px;stroke:var(--deep);opacity:.25;transform:rotate(-10deg)" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 26c0-11 9-18 26-18s26 7 26 18Z"/><path d="M14 16l2 1M24 13l2 1M36 13l2 1M46 16l2 1"/><path d="M4 31c4 3 8-3 12 0s8-3 12 0 8-3 12 0 8-3 12 0 8-3 12 0"/><rect x="5" y="35" width="54" height="7" rx="3.5"/><path d="M6 47h52c0 6-6 9-14 9H20c-8 0-14-3-14-9Z"/></svg>
+   <div><span class="kick" style="color:var(--deep)">Bateu a fome?</span><h2>Peça do seu <em>jeito</em></h2><p>No WhatsApp o pedido vai direto pra gente, sem intermediário. Prefere o app? Também estamos no iFood.</p></div>
+   <div class="bx">
+    <a class="btn" data-wa="Olá! Vim pelo site e quero fazer um pedido." href="#"><svg><use href="#wa"/></svg>WhatsApp (61) 98652-4064</a>
+    <a class="btn ifood" href="https://www.ifood.com.br/delivery/brasilia-df/garagem-burger-df---hamburgueria-nucleo-bandeirante/2fd5d8fe-063d-4f00-b95f-9c3e69df229b" target="_blank" rel="noopener">Pedir no iFood</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="visit" id="visite" style="padding-top:20px">
+ <div class="wrap">
+  <div class="head reveal"><div><span class="kick">Onde estamos</span><h2>Núcleo <em>Bandeirante</em></h2></div></div>
+  <div class="grid">
+   <div class="box reveal">
+    <h3>Garagem Burger DF</h3>
+    <div class="row"><span>Endereço</span><span>Av. Central, Bloco 1185, Lote 11</span></div>
+    <div class="row"><span>Região</span><span>Núcleo Bandeirante · DF</span></div>
+    <div class="row"><span>Horário</span><span>Todos os dias, 18h30 às 22h30</span></div>
+    <div class="row"><span>WhatsApp</span><span>(61) 98652-4064</span></div>
+    <div class="row"><span>Instagram</span><a href="https://www.instagram.com/garagemburgerdf/" target="_blank" rel="noopener">@garagemburgerdf</a></div>
+    <a class="btn" style="width:100%;margin-top:18px" data-wa="Olá! Vim pelo site e quero fazer um pedido." href="#"><svg><use href="#wa"/></svg>Fazer pedido</a>
+   </div>
+   <div class="map reveal"><iframe title="Mapa Garagem Burger DF" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=-15.871778,-47.972923&z=17&output=embed"></iframe></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Garagem Burger DF · Núcleo Bandeirante, Brasília</span><span>Prévia desenvolvida pela VERO</span></div></footer>
+<a class="fab" aria-label="Pedir no WhatsApp" data-wa="Olá! Vim pelo site e quero fazer um pedido." href="#"><svg><use href="#wa"/></svg></a>
+
+<script>
+const WA='5561986524064';
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+<script>
+(()=>{const sample=(img)=>{try{const c=document.createElement('canvas'),s=28;c.width=s;c.height=s;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,s,s);const d=x.getImageData(0,0,s,s).data;let r=0,g=0,b=0,n=0;for(let y=0;y<s;y++)for(let i=0;i<s;i++){if(y>3&&y<s-4&&i>3&&i<s-4)continue;const k=(y*s+i)*4;r+=d[k];g+=d[k+1];b+=d[k+2];n++}return `rgb(${r/n|0},${g/n|0},${b/n|0})`}catch(e){return null}};
+const apply=(img)=>{const col=sample(img);if(!col)return;const w=img.closest('.hz-tone');if(w)w.style.setProperty('--hz-edge',col);const t=img.dataset.hzTarget&&document.querySelector(img.dataset.hzTarget);if(t){t.style.setProperty('--hz-edge',col)}};
+document.querySelectorAll('img[data-hz]').forEach(img=>{if(img.complete&&img.naturalWidth)apply(img);else img.addEventListener('load',()=>apply(img),{once:true})});})();
+</script>
+</body>
+</html>
