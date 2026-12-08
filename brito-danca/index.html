@@ -1,103 +1,269 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
-<title>Brito Dança de Salão · Asa Sul</title><meta name="description" content="Escola de dança de salão na CRS 510, W3 Sul. Turmas para iniciantes e aula experimental.">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Brito Dança de Salão · Asa Sul</title>
+<meta name="description" content="Escola de dança de salão na CRS 510, W3 Sul. Turmas para iniciantes e aula experimental.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23A3203A'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='serif'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://images.unsplash.com">
 <style>
-@font-face{font-family:"Disp";src:url(assets/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:"Disp";src:url(assets/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:"Disp";src:url(assets/cormorant-garamond-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"Manrope";src:url(assets/manrope-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Manrope";src:url(assets/manrope-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Manrope";src:url(assets/manrope-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-:root{--bg:#FAF5F1;--paper:#FFFFFF;--a:#A3203A;--a2:#E8B96A;--soft:#F1E2DE;--ink:#1F1216;--muted:#6A5459;--line:rgba(0,0,0,.1);--disp:"Disp",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;--sh:0 26px 50px -26px rgba(0,0,0,.35)}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-html,body{overflow-x:hidden}body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%}a{color:inherit}
-.wrap{width:min(1180px,calc(100% - 40px));margin-inline:auto}
-.preview{background:var(--ink);color:#eee;font-size:12px;text-align:center;padding:7px 14px}.preview b{color:var(--a2)}
-header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
-.logo{text-decoration:none;line-height:1}.logo b{font-family:var(--disp);font-weight:600;font-size:27px;letter-spacing:.01em}.logo b em{color:var(--a);font-style:italic}
-.logo small{display:block;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:5px;font-weight:600}
-.nav ul{display:flex;gap:28px;list-style:none;font-size:14.5px;font-weight:500}.nav ul a{text-decoration:none;color:var(--muted)}.nav ul a:hover{color:var(--a)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--a);color:#fff;text-decoration:none;padding:15px 26px;border-radius:999px;font-weight:600;font-size:15.5px;transition:transform .2s,filter .2s;box-shadow:0 14px 28px -16px var(--a)}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn svg{width:19px;height:19px}
-.hero{padding:56px 0 70px}.hero .grid{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
-.eyebrow{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--a);font-weight:700}
-h1{font-family:var(--disp);font-weight:600;font-size:clamp(44px,6vw,92px);line-height:1;letter-spacing:-.01em;margin:18px 0 22px}h1 em{color:var(--a);font-style:italic}
-.lead{font-size:18px;color:var(--muted);max-width:500px}.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.trust{display:flex;gap:34px;margin-top:42px;padding-top:26px;border-top:1px solid var(--line);flex-wrap:wrap}
-.trust b{display:block;font-family:var(--disp);font-weight:600;font-size:28px;line-height:1.1}.trust span{font-size:13px;color:var(--muted)}
-.hv{position:relative;isolation:isolate}.hv .blob{position:absolute;inset:7% -5% -5% 9%;border-radius:200px 200px 20px 20px;background:var(--soft);z-index:-1;transform:rotate(3deg)}.hv .main{border-radius:200px 200px 20px 20px;overflow:hidden;aspect-ratio:4/5;background:var(--soft);box-shadow:var(--sh)}
-.hv .main img{width:100%;height:100%;object-fit:cover}
-.hv .sub{position:absolute;left:-40px;bottom:-30px;width:42%;aspect-ratio:1;border-radius:200px 200px 20px 20px;overflow:hidden;border:8px solid var(--bg);background:var(--soft);box-shadow:var(--sh)}.hv .sub img{width:100%;height:100%;object-fit:cover}
-.hv .badge{position:absolute;right:-14px;top:30px;background:var(--paper);border-radius:18px;padding:14px 18px;box-shadow:var(--sh);font-size:13px;color:var(--muted);line-height:1.3}.hv .badge b{display:block;color:var(--ink);font-family:var(--disp);font-weight:600;font-size:22px}
-section{padding:100px 0}.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px;flex-wrap:wrap}
-h2{font-family:var(--disp);font-weight:600;font-size:clamp(36px,4.4vw,56px);line-height:1.04;margin-top:12px}h2 em{color:var(--a);font-style:italic}.head p{max-width:400px;color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{background:var(--paper);border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}.card:hover{transform:translateY(-6px);box-shadow:var(--sh)}
-.card .im{aspect-ratio:4/3;overflow:hidden;background:var(--soft)}.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.card:hover .im img{transform:scale(1.05)}
-.card .bd{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}.card h3{font-family:var(--disp);font-weight:600;font-size:28px;line-height:1.1}.card p{color:var(--muted);font-size:15px;margin-top:8px}
-.card .lk{margin-top:auto;padding-top:18px;font-weight:700;font-size:14px;text-decoration:none;color:var(--a)}
-.extras{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;list-style:none}.extras li{background:var(--paper);box-shadow:0 0 0 1px var(--line);border-radius:999px;padding:9px 18px;font-size:14px;font-weight:600}
-.about{background:var(--soft)}.about .grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-.about .ph{border-radius:200px 200px 20px 20px;overflow:hidden;aspect-ratio:1/1;box-shadow:var(--sh)}.about .ph img{width:100%;height:100%;object-fit:cover}
-.about p{color:var(--muted);font-size:17px;margin-top:18px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}.stats div{background:var(--paper);border-radius:18px;padding:18px}.stats b{display:block;font-family:var(--disp);font-weight:600;font-size:30px;color:var(--a);line-height:1.1}.stats span{font-size:13px;color:var(--muted)}
-.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.gal div{aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:var(--soft)}.gal div:nth-child(even){margin-top:34px}.gal img{width:100%;height:100%;object-fit:cover}
-.gnote{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.step{border-top:2px solid var(--ink);padding-top:20px}.step b{font-family:var(--disp);font-weight:600;font-size:46px;color:var(--a);line-height:1}.step h4{font-family:var(--disp);font-weight:600;font-size:24px;margin:8px 0 4px}.step p{color:var(--muted);font-size:15px}
-.visit .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:22px}.box{background:var(--paper);border-radius:20px;padding:38px;box-shadow:0 0 0 1px var(--line)}.box h3{font-family:var(--disp);font-weight:600;font-size:30px;margin-bottom:14px}
-.row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line);font-size:15px}.row span:first-child{color:var(--muted)}.box .btn{width:100%;margin-top:22px}
-.map{border-radius:20px;overflow:hidden;min-height:380px;box-shadow:0 0 0 1px var(--line);background:var(--soft)}.map iframe{width:100%;height:100%;min-height:380px;border:0}
-.cta{background:var(--a);color:#fff;border-radius:20px;padding:64px 56px;text-align:center}.cta h2{color:#fff;max-width:760px;margin:0 auto 26px}.cta h2 em{color:var(--a2)}.cta .btn{background:#fff;color:var(--ink);box-shadow:none}
-footer{border-top:1px solid var(--line);padding:30px 0;margin-top:80px;font-size:13px;color:var(--muted)}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.note{color:#B4532A!important;font-weight:700;font-size:13px!important}
-.fab{position:fixed;right:20px;bottom:20px;z-index:40;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);color:#fff}.fab svg{width:30px;height:30px}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}.reveal.in{opacity:1;transform:none}
-@media(max-width:960px){.nav ul{display:none}.nav .btn{padding:11px 18px;font-size:14px}.hero{padding:30px 0 60px}
-.hero .grid,.about .grid,.visit .grid{grid-template-columns:1fr;gap:44px}.hv{order:-1;max-width:460px;width:100%;margin:0 auto 20px}.hv .sub{left:-6px;bottom:-24px;width:38%}.hv .badge{right:0}.hv .blob{inset:6% 0 -4% 6%}
-.cards,.steps{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr 1fr}section{padding:72px 0}.cta{padding:46px 24px}.logo small{display:none}}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
-:root{--hz-a:#A3203A;--hz-bg:#FAF5F1}
-/* ===== VERO harmony layer ===== */
-.hz-tone{position:relative;isolation:isolate}
-.hz-tone>img{filter:saturate(.9) contrast(1.03) brightness(1.02)}
-.hz-tone::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(160deg,var(--hz-a) 0%,transparent 55%,var(--hz-edge,var(--hz-a)) 100%);mix-blend-mode:soft-light;opacity:.42;z-index:1}
-.hz-tone::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 -60px 80px -40px color-mix(in srgb,var(--hz-edge,var(--hz-a)) 55%,transparent);z-index:2}
-.hz-frame{background:color-mix(in srgb,var(--hz-edge,var(--hz-a)) 70%,var(--hz-bg))!important;transition:background .8s ease}
-.hz-shadow{box-shadow:0 34px 60px -30px color-mix(in srgb,var(--hz-edge,var(--hz-a)) 70%,#000)!important}
-section,.hero{position:relative}
-.hz-doodle{position:absolute;pointer-events:none;fill:none;stroke:var(--hz-a);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.55;z-index:0}
-.hz-doodle.f{fill:var(--hz-a);stroke:none;opacity:.18}
-@media(max-width:960px){.hz-doodle{opacity:.35;transform:scale(.75)}}
+@font-face{font-family:D;src:url(assets/cormorant-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:D;src:url(assets/cormorant-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:S;src:url(assets/manrope-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:S;src:url(assets/manrope-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:S;src:url(assets/manrope-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+
+/* ═══ BRITO: ELEGANT DANCE EDITORIAL ═══ */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#FAF5F1;--paper:#FFFFFF;--a:#A3203A;--a2:#E8B96A;--soft:#F1E2DE;--ink:#1F1216;--muted:#6A5459;--line:rgba(31,18,22,.08)}
+html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font-family:S,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+
+.pbar{background:var(--a);color:#fff;text-align:center;padding:8px 16px;font-size:12px;font-weight:500;letter-spacing:.02em}.pbar b{color:var(--a2)}
+
+/* ── Header: centered elegant ── */
+header{position:fixed;top:0;left:0;right:0;z-index:50;padding:20px 40px;display:flex;align-items:center;justify-content:space-between;background:rgba(250,245,241,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.logo{font-family:D;font-weight:700;font-size:28px;letter-spacing:.02em;color:var(--ink)}.logo em{color:var(--a);font-style:normal}
+.nav-r{display:flex;align-items:center;gap:14px}
+.nav-link{font-size:14px;color:var(--muted);font-weight:500;transition:color .3s}.nav-link:hover{color:var(--a)}
+.hcta{background:var(--a);color:#fff;padding:12px 28px;border-radius:999px;font-size:14px;font-weight:600;transition:transform .2s;box-shadow:0 8px 20px -10px rgba(163,32,58,.3)}.hcta:hover{transform:translateY(-2px)}
+
+/* ── Hero: centered dramatic — big serif headline ── */
+.hero{position:relative;text-align:center;padding:160px 40px 100px;max-width:900px;margin:0 auto}
+.hero .ey{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--a);font-weight:700;margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:10px}
+.hero .ey::before,.hero .ey::after{content:"";width:30px;height:1px;background:var(--a)}
+h1{font-family:D;font-weight:700;font-size:clamp(52px,8vw,110px);line-height:.92;letter-spacing:-.02em;margin-bottom:24px}h1 em{color:var(--a);font-style:italic}
+.hero .sub{font-size:19px;color:var(--muted);max-width:440px;margin:0 auto 36px;line-height:1.5}
+.ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 32px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,filter .2s}
+.btn-p{background:var(--a);color:#fff;box-shadow:0 12px 24px -10px rgba(163,32,58,.35)}.btn-p:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn-g{border:1.5px solid var(--muted);color:var(--ink);border-radius:999px}.btn-g:hover{border-color:var(--a);color:var(--a)}
+.btn svg{width:18px;height:18px}
+
+/* ── Hero image band: arch-topped images ── */
+.hero-band{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:16px;max-width:1100px;margin:60px auto 0;padding:0 24px}
+.hero-band .arch{border-radius:200px 200px 20px 20px;overflow:hidden;box-shadow:0 20px 40px -12px rgba(31,18,22,.12);background:var(--soft)}
+.hero-band .arch img{width:100%;height:360px;object-fit:cover}
+.hero-band .arch:nth-child(2) img{height:400px}
+
+/* Dance illustrations */
+.ilu{position:absolute;pointer-events:none;opacity:.05;z-index:0}
+.ilu svg{width:100%;height:100%;stroke:var(--a);fill:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── Trust strip ── */
+.trust-strip{padding:36px 0;border-bottom:1px solid var(--line)}
+.trust-grid{display:flex;justify-content:center;gap:50px;flex-wrap:wrap}
+.trust-item{text-align:center}.trust-item b{display:block;font-family:D;font-weight:700;font-size:30px;color:var(--a);line-height:1}.trust-item span{font-size:12px;color:var(--muted);letter-spacing:.04em}
+
+/* ── Section styling ── */
+.w{max-width:1100px;margin:0 auto;padding:0 24px}
+section{padding:100px 0}
+.stag{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--a);font-weight:700;margin-bottom:14px;text-align:center}
+h2{font-family:D;font-weight:700;font-size:clamp(34px,4.5vw,58px);line-height:1.05;margin-bottom:14px;text-align:center}h2 em{color:var(--a);font-style:italic}
+.sdesc{color:var(--muted);max-width:440px;font-size:16px;margin:0 auto 48px;text-align:center}
+
+/* ── Services: elegant side-by-side alternating rows ── */
+.svc-row{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:60px}
+.svc-row:nth-child(even){direction:rtl}.svc-row:nth-child(even)>*{direction:ltr}
+.svc-row .arch-img{border-radius:200px 200px 20px 20px;overflow:hidden;box-shadow:0 16px 36px -12px rgba(31,18,22,.1);background:var(--soft)}
+.svc-row .arch-img img{width:100%;height:380px;object-fit:cover;transition:transform .6s}.svc-row:hover .arch-img img{transform:scale(1.04)}
+.svc-txt{padding:20px 0}
+.svc-txt .dance-icon{width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin-bottom:16px}
+.svc-txt .dance-icon svg{width:20px;height:20px;stroke:var(--a);fill:none;stroke-width:1.5}
+.svc-txt h3{font-family:D;font-weight:700;font-size:32px;margin-bottom:10px}
+.svc-txt p{color:var(--muted);font-size:16px;margin-bottom:4px}
+.svc-txt .note{color:var(--a);font-weight:700;font-size:13px}
+.svc-txt .lk{display:inline-flex;align-items:center;gap:6px;margin-top:18px;color:var(--a);font-weight:700;font-size:14px;transition:gap .3s}.svc-txt .lk:hover{gap:12px}
+
+/* ── About: centered editorial ── */
+.about-center{max-width:700px;margin:0 auto;text-align:center}
+.about-center p{color:var(--muted);font-size:17px;line-height:1.65;margin-bottom:14px}
+.about-center .note{color:var(--a);font-weight:700;font-size:13px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px;max-width:500px;margin-left:auto;margin-right:auto}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 12px;text-align:center}.stat b{display:block;font-family:D;font-weight:700;font-size:34px;color:var(--a);line-height:1}.stat span{font-size:12px;color:var(--muted)}
+
+/* ── Steps: elegant numbered line ── */
+.steps-line{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;max-width:800px;margin:0 auto}
+.steps-line::before{content:"";position:absolute;top:28px;left:16%;right:16%;height:1px;background:var(--line)}
+.sl-step{text-align:center;position:relative;z-index:1}
+.sl-step .n{width:56px;height:56px;border-radius:50%;background:var(--paper);border:2px solid var(--a);display:grid;place-items:center;margin:0 auto 16px;font-family:D;font-weight:700;font-size:22px;color:var(--a);transition:background .3s,color .3s}
+.sl-step:hover .n{background:var(--a);color:#fff}
+.sl-step h4{font-family:D;font-weight:700;font-size:20px;margin-bottom:6px}.sl-step p{color:var(--muted);font-size:14px;max-width:200px;margin:0 auto}
+
+/* ── Visit ── */
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.vbox{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:40px}
+.vbox h3{font-family:D;font-weight:700;font-size:28px;margin-bottom:20px}
+.vrow{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px dashed var(--line);font-size:15px}.vrow span:first-child{color:var(--muted)}.vrow:last-of-type{border-bottom:0}
+.vbox .btn{width:100%;justify-content:center;margin-top:24px}
+.vmap{border-radius:20px;overflow:hidden;border:1px solid var(--line);min-height:400px}.vmap iframe{width:100%;height:100%;min-height:400px;border:0}
+
+/* ── CTA section ── */
+.cta-sec{background:var(--a);border-radius:24px;padding:80px 60px;text-align:center;position:relative;overflow:hidden}
+.cta-sec::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,rgba(232,185,106,.2),transparent 60%)}
+.cta-sec h2{color:#fff;max-width:560px;margin:0 auto 28px;text-align:center}.cta-sec h2 em{color:var(--a2);font-style:italic}
+.cta-sec .btn{background:#fff;color:var(--ink)}
+
+footer{border-top:1px solid var(--line);padding:28px 0;margin-top:80px}footer .w{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+
+.fab{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.3)}.fab svg{width:28px;height:28px;fill:#fff}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+header{padding:14px 20px}.nav-link{display:none}
+.hero{padding:120px 24px 60px}h1{font-size:clamp(42px,12vw,64px)}
+.hero-band{grid-template-columns:1fr;gap:12px;max-width:400px}.hero-band .arch img,.hero-band .arch:nth-child(2) img{height:280px}.hero-band .arch:nth-child(3){display:none}
+.svc-row{grid-template-columns:1fr;gap:20px}.svc-row:nth-child(even){direction:ltr}.svc-row .arch-img img{height:260px}
+.steps-line{grid-template-columns:1fr;gap:28px}.steps-line::before{display:none}
+.visit-grid{grid-template-columns:1fr}
+section{padding:70px 0}.cta-sec{padding:50px 24px;border-radius:16px}
+.trust-grid{gap:24px}
+.ilu{display:none}
+}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 </style></head><body>
-<div class="preview"><b>Prévia criada pela VERO</b> para Brito Dança de Salão · válida até 18/12/2026 · itens com ◆ dependem de confirmação · fotos ilustrativas</div>
-<header><div class="wrap nav"><a class="logo" href="#"><b>Brito <em>Dança</em></b><small>Dança de salão · Asa Sul</small></a>
-<ul><li><a href="#servicos">Ritmos</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#visite">Contato</a></li></ul>
-<a class="btn" data-wa="Olá! Vim pelo site e quero fazer uma aula experimental." href="#">Aula experimental</a></div></header>
-<main>
-<section class="hero"><svg class="hz-doodle " style="left:3%;top:14%;width:54px;transform:rotate(-18deg)" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8C19 15.6 12 20 12 20Z"/></svg><svg class="hz-doodle " style="right:4%;top:58%;width:40px;transform:rotate(14deg)" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></svg><svg class="hz-doodle f" style="left:46%;top:6%;width:30px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8C19 15.6 12 20 12 20Z"/></svg><svg class="hz-doodle f" style="left:8%;bottom:8%;width:36px;transform:rotate(22deg)" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></svg><div class="wrap grid"><div class="reveal"><span class="eyebrow">CRS 510 · W3 Sul</span><h1>Ninguém nasce sabendo. <em>Todo mundo pode dançar.</em></h1><p class="lead">Aulas de dança de salão para iniciantes e casais, num ambiente leve e acolhedor na Asa Sul. Venha fazer uma aula experimental.</p><div class="ctas"><a class="btn" data-wa="Olá! Vim pelo site e quero fazer uma aula experimental." href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Agendar aula experimental</a><a class="btn ghost" href="tel:+5561992606025">Ligar agora</a></div><div class="trust"><div><b>Iniciantes</b><span>bem-vindos</span></div><div><b>Casais</b><span>e solteiros</span></div><div><b>Wellhub</b><span>parceiro</span></div></div></div>
-<div class="hv reveal"><div class="blob hz-frame"></div><div class="main hz-tone"><img crossorigin="anonymous" data-hz data-hz-target=".hv" src="https://images.unsplash.com/photo-1765632814488-52e6d0653ebe?auto=format&fit=crop&w=1000&q=75" alt="Casal dançando em piso de madeira" fetchpriority="high"></div><div class="sub hz-tone"><img crossorigin="anonymous" data-hz src="https://images.unsplash.com/photo-1575448913281-98e9e5d3f193?auto=format&fit=crop&w=500&q=75" alt="Casal dançando"></div><div class="badge"><b>Aula</b>experimental</div></div></div></section>
-<section id="servicos" style="padding-top:40px"><div class="wrap"><div class="head reveal"><div><span class="eyebrow">Ritmos</span><h2>Escolha o seu <em>ritmo</em></h2></div><p>Turmas por nível, do primeiro passo aos giros mais bonitos.</p></div><div class="cards"><article class="card reveal"><div class="im hz-tone"><img crossorigin="anonymous" data-hz loading="lazy" src="https://images.unsplash.com/photo-1682839520077-686e4902d19e?auto=format&fit=crop&w=700&q=75" alt="Casal dançando"></div><div class="bd"><h3>Forró</h3><p>O ritmo mais querido para começar e se soltar.</p><p class="note">◆ ritmos e horários a confirmar</p><a class="lk" data-wa="Olá! Quero saber das aulas de forró." href="#">Quero experimentar →</a></div></article><article class="card reveal"><div class="im hz-tone"><img crossorigin="anonymous" data-hz loading="lazy" src="https://images.unsplash.com/photo-1498761560229-39e74b243558?auto=format&fit=crop&w=700&q=75" alt="Casal dançando"></div><div class="bd"><h3>Samba de gafieira</h3><p>Elegância, malandragem e muita musicalidade.</p><a class="lk" data-wa="Olá! Quero saber do samba de gafieira." href="#">Quero experimentar →</a></div></article><article class="card reveal"><div class="im hz-tone"><img crossorigin="anonymous" data-hz loading="lazy" src="https://images.unsplash.com/photo-1572029848405-42f2a2bc3ccd?auto=format&fit=crop&w=700&q=75" alt="Mulher e homem dançando"></div><div class="bd"><h3>Bolero e zouk</h3><p>Conexão e leveza para dançar a dois.</p><p class="note">◆ a confirmar</p><a class="lk" data-wa="Olá! Quero saber do bolero e zouk." href="#">Quero experimentar →</a></div></article></div><ul class="extras reveal"><li>Forró ◆</li><li>Samba ◆</li><li>Bolero ◆</li><li>Zouk ◆</li><li>Bailes ◆</li></ul></div></section>
-<section class="about" id="sobre"><svg class="hz-doodle " style="left:3%;top:14%;width:54px;transform:rotate(-18deg)" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8C19 15.6 12 20 12 20Z"/></svg><svg class="hz-doodle " style="right:4%;top:58%;width:40px;transform:rotate(14deg)" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></svg><svg class="hz-doodle f" style="left:46%;top:6%;width:30px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8C19 15.6 12 20 12 20Z"/></svg><svg class="hz-doodle f" style="left:8%;bottom:8%;width:36px;transform:rotate(22deg)" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></svg><div class="wrap grid"><div class="ph reveal hz-tone"><img crossorigin="anonymous" data-hz loading="lazy" src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=900&q=75" alt="Grupo dançando"></div><div class="reveal"><span class="eyebrow">Sobre</span><h2>Uma escola que é <em>encontro</em></h2><p>A Brito Dança de Salão ensina na W3 Sul quem quer aprender do zero ou evoluir, com turmas acolhedoras e um clima de festa em cada aula.</p><p class="note">◆ história, professores e grade a confirmar</p><div class="stats"><div><b>0</b><span>experiência necessária</span></div><div><b>2</b><span>para dançar</span></div><div><b>1</b><span>aula experimental</span></div></div></div></div></section>
-<section><div class="wrap"><div class="head reveal"><div><span class="eyebrow">Na pista</span><h2>Dois pra lá, <em>dois pra cá</em></h2></div></div><div class="gal reveal"><div class="hz-tone"><img crossorigin="anonymous" data-hz loading="lazy" src="https://images.unsplash.com/photo-1775469727319-4619fc2c5e58?auto=format&fit=crop&w=600&q=75" alt="Casal dançando tango"></div><div class="hz-tone"><img crossorigin="anonymous" data-hz loading="lazy" src="https://images.unsplash.com/photo-1760331339913-da9637154477?auto=format&fit=crop&w=600&q=75" alt="Pessoas dançando em evento"></div><div class="hz-tone"><img crossorigin="anonymous" data-hz loading="lazy" src="https://images.unsplash.com/photo-1767784097243-a3442bee2e9c?auto=format&fit=crop&w=600&q=75" alt="Casal dançando em salão"></div><div class="hz-tone"><img crossorigin="anonymous" data-hz loading="lazy" src="https://images.unsplash.com/photo-1682839520077-686e4902d19e?auto=format&fit=crop&w=600&q=75" alt="Casal na pista"></div></div><p class="gnote">◆ Fotos ilustrativas: no site final entram fotos reais.</p></div></section>
-<section style="padding-top:20px"><div class="wrap"><div class="head reveal"><div><span class="eyebrow">Como funciona</span><h2>Comece <em>esta semana</em></h2></div></div><div class="steps"><div class="step reveal"><b>1</b><h4>Chame no WhatsApp</h4><p>Diga o ritmo e o seu nível.</p></div><div class="step reveal"><b>2</b><h4>Escolha a turma</h4><p>A gente indica o melhor horário.</p></div><div class="step reveal"><b>3</b><h4>Venha dançar</h4><p>Sapato confortável e vontade.</p></div></div></div></section>
-<section class="visit" id="visite" style="padding-top:20px"><div class="wrap"><div class="head reveal"><div><span class="eyebrow">Visite</span><h2>Na <em>W3 Sul</em></h2></div></div><div class="grid"><div class="box reveal"><h3>Brito Dança de Salão</h3><div class="row"><span>Endereço</span><span>CRS 510, Bloco B · W3 Sul</span></div><div class="row"><span>Região</span><span>Asa Sul · Brasília</span></div><div class="row"><span>WhatsApp</span><span>(61) 99260-6025</span></div><div class="row"><span>Instagram</span><span><a href='https://www.instagram.com/britodanca/' target='_blank' rel='noopener'>@britodanca</a></span></div><div class="row"><span>Turmas e horários</span><span><span class='note'>◆ a confirmar</span></span></div><a class="btn" data-wa="Olá! Vim pelo site e quero fazer uma aula experimental." href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Agendar aula experimental</a></div><div class="map reveal"><iframe title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=CRS+510+Bloco+B+Asa+Sul+Brasilia&output=embed"></iframe></div></div></div></section>
-<section style="padding-top:20px"><div class="wrap"><div class="cta reveal"><h2>A sua primeira dança começa <em>aqui</em>.</h2><a class="btn" data-wa="Olá! Vim pelo site e quero fazer uma aula experimental." href="#">Agendar aula experimental</a></div></div></section>
-</main>
-<footer><div class="wrap"><span>© 2026 Brito Dança de Salão · Brasília/DF</span><span>Prévia desenvolvida pela VERO</span></div></footer>
-<a class="fab" aria-label="Falar no WhatsApp" data-wa="Olá! Vim pelo site e quero fazer uma aula experimental." href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg></a>
+
+<div class="pbar"><b>Prévia criada pela VERO</b> para Brito Dança de Salão · válida até 18/12/2026 · itens com ◆ dependem de confirmação · fotos ilustrativas</div>
+
+<header>
+<a class="logo" href="#">Brito <em>Dança</em></a>
+<div class="nav-r">
+<a class="nav-link" href="#aulas">Aulas</a>
+<a class="nav-link" href="#sobre">Sobre</a>
+<a class="hcta" data-wa="Olá! Vim pelo site e quero saber das aulas de dança." href="#">Aula experimental</a>
+</div>
+</header>
+
+<!-- ═══ HERO: centered dramatic serif ═══ -->
+<section class="hero">
+<!-- Dance couple illustration -->
+<div class="ilu" style="right:4%;top:30%;width:120px"><svg viewBox="0 0 80 140"><path d="M40 10C40 10 44 6 48 8C52 10 50 16 48 18"/><circle cx="40" cy="14" r="6"/><path d="M40 20V60"/><path d="M40 35L58 50"/><path d="M40 35L22 28"/><path d="M40 60L30 100L24 130"/><path d="M40 60L52 100L58 130"/><circle cx="60" cy="14" r="5"/><path d="M60 19V55"/><path d="M60 32L48 18"/><path d="M60 55L52 90L48 120"/><path d="M60 55L70 90L74 120"/></svg></div>
+<!-- Musical note -->
+<div class="ilu" style="left:6%;top:40%;width:50px"><svg viewBox="0 0 30 50"><circle cx="8" cy="42" r="6"/><path d="M14 42V8"/><path d="M14 8C14 8 24 4 24 12C24 18 14 16 14 16"/></svg></div>
+
+<div class="rv">
+<div class="ey"><span>CRS 510, W3 Sul · @britodanca</span></div>
+<h1>A dança começa com o <em>primeiro passo.</em></h1>
+<p class="sub">Escola de dança de salão na Asa Sul. Turmas para iniciantes, casais e quem quer voltar a dançar.</p>
+<div class="ctas">
+<a class="btn btn-p" data-wa="Olá! Vim pelo site e quero saber das aulas de dança." href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Aula experimental</a>
+<a class="btn btn-g" href="https://instagram.com/britodanca" target="_blank" rel="noopener">@britodanca</a>
+</div>
+</div>
+</section>
+
+<!-- ═══ Hero image band ═══ -->
+<div class="hero-band rv">
+<div class="arch"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=500&q=75" alt="Casal dançando"></div>
+<div class="arch"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=600&q=80" alt="Dança de salão" fetchpriority="high"></div>
+<div class="arch"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1547153760-18fc86c3b2ef?auto=format&fit=crop&w=500&q=75" alt="Sapatos de dança"></div>
+</div>
+
+<!-- ═══ Trust strip ═══ -->
+<div class="trust-strip rv">
+<div class="trust-grid">
+<div class="trust-item"><b>Forró</b><span>Samba · Bolero · Zouk</span></div>
+<div class="trust-item"><b>W3 Sul</b><span>CRS 510, Bloco B</span></div>
+<div class="trust-item"><b>Iniciantes</b><span>turmas abertas</span></div>
+</div>
+</div>
+
+<!-- ═══ SERVICES: alternating rows ═══ -->
+<section id="aulas"><div class="w">
+<div class="rv"><span class="stag">Modalidades</span>
+<h2>Encontre o seu <em>ritmo</em></h2>
+<p class="sdesc">Cada dança tem sua energia. Venha experimentar e descobrir a sua.</p></div>
+
+<div class="svc-row rv">
+<div class="arch-img"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=700&q=75" alt="Forró"></div>
+<div class="svc-txt">
+<div class="dance-icon"><svg viewBox="0 0 24 24"><path d="M12 3C12 3 14 5 14 8C14 11 12 13 12 13C12 13 10 11 10 8C10 5 12 3 12 3Z"/><path d="M12 13V21"/><path d="M8 17L12 13L16 17"/></svg></div>
+<h3>Forró</h3>
+<p>Pé de serra e universitário, em turmas para todos os níveis.</p>
+<a class="lk" data-wa="Olá! Quero saber das aulas de forró." href="#">Agendar aula →</a>
+</div>
+</div>
+
+<div class="svc-row rv">
+<div class="arch-img"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=700&q=75" alt="Samba de gafieira"></div>
+<div class="svc-txt">
+<div class="dance-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3C12 3 8 8 8 12C8 16 12 21 12 21C12 21 16 16 16 12C16 8 12 3 12 3Z"/></svg></div>
+<h3>Samba de gafieira</h3>
+<p>A elegância do samba a dois, do básico às variações.</p>
+<a class="lk" data-wa="Olá! Quero saber das aulas de samba de gafieira." href="#">Agendar aula →</a>
+</div>
+</div>
+
+<div class="svc-row rv">
+<div class="arch-img"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1547153760-18fc86c3b2ef?auto=format&fit=crop&w=700&q=75" alt="Bolero e zouk"></div>
+<div class="svc-txt">
+<div class="dance-icon"><svg viewBox="0 0 24 24"><path d="M12 2L15 9L22 9L16.5 13.5L18.5 21L12 17L5.5 21L7.5 13.5L2 9L9 9Z"/></svg></div>
+<h3>Bolero e zouk</h3>
+<p>Movimentos fluidos e conexão entre o casal.</p>
+<p class="note">◆ a confirmar</p>
+<a class="lk" data-wa="Olá! Quero saber das aulas de bolero e zouk." href="#">Agendar aula →</a>
+</div>
+</div>
+</div></section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="sobre"><div class="w">
+<div class="about-center rv">
+<span class="stag">Sobre</span>
+<h2>Dança de salão na <em>Asa Sul</em></h2>
+<p>A Brito Dança de Salão ensina na CRS 510, Bloco B, na W3 Sul. Turmas para quem nunca dançou e para quem quer evoluir.</p>
+<p class="note" style="color:var(--a);font-weight:700;font-size:13px">◆ história, professores e fotos reais a confirmar</p>
+<div class="stat-row">
+<div class="stat"><b>W3</b><span>Asa Sul</span></div>
+<div class="stat"><b>3+</b><span>modalidades</span></div>
+<div class="stat"><b>Sim</b><span>aula experimental</span></div>
+</div>
+</div>
+</div></section>
+
+<!-- ═══ STEPS ═══ -->
+<section><div class="w">
+<div class="rv"><span class="stag">Como funciona</span>
+<h2>Comece a dançar em <em>3 passos</em></h2></div>
+<div class="steps-line rv">
+<div class="sl-step"><div class="n">1</div><h4>Chame no WhatsApp</h4><p>Diga o ritmo que te interessa.</p></div>
+<div class="sl-step"><div class="n">2</div><h4>Agende a experimental</h4><p>Escolha dia e horário.</p></div>
+<div class="sl-step"><div class="n">3</div><h4>Venha dançar</h4><p>CRS 510, Bloco B, W3 Sul.</p></div>
+</div>
+</div></section>
+
+<!-- ═══ VISIT ═══ -->
+<section id="visite"><div class="w">
+<div class="rv"><span class="stag">Visite</span><h2>Na <em>W3 Sul</em></h2></div>
+<div class="visit-grid">
+<div class="vbox rv">
+<h3>Brito Dança</h3>
+<div class="vrow"><span>Endereço</span><span>CRS 510, Bloco B</span></div>
+<div class="vrow"><span>Região</span><span>W3 Sul · Brasília</span></div>
+<div class="vrow"><span>WhatsApp</span><span>(61) 99260-6025</span></div>
+<div class="vrow"><span>Instagram</span><span>@britodanca</span></div>
+<div class="vrow"><span>Horários</span><span style="color:var(--a);font-weight:700;font-size:13px">◆ a confirmar</span></div>
+<a class="btn btn-p" style="width:100%;justify-content:center;margin-top:20px" data-wa="Olá! Vim pelo site e quero saber das aulas de dança." href="#"><svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Aula experimental</a>
+</div>
+<div class="vmap rv"><iframe title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=CRS+510+Bloco+B+W3+Sul+Brasilia&output=embed"></iframe></div>
+</div>
+</div></section>
+
+<!-- ═══ CTA ═══ -->
+<section><div class="w">
+<div class="cta-sec rv">
+<h2>Pronto para o <em>primeiro passo</em>?</h2>
+<a class="btn" style="background:#fff;color:var(--ink)" data-wa="Olá! Vim pelo site e quero saber das aulas de dança." href="#">Agendar aula experimental</a>
+</div>
+</div></section>
+
+<footer><div class="w"><span>© 2026 Brito Dança de Salão · Brasília/DF</span><span>Prévia desenvolvida pela VERO</span></div></footer>
+
+<a class="fab" aria-label="WhatsApp" data-wa="Olá! Vim pelo site e quero saber das aulas de dança." href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg></a>
+
 <script>
-const WA='5561992606025';
-document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener'});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-</script>
-<script>
-(()=>{const sample=(img)=>{try{const c=document.createElement('canvas'),s=28;c.width=s;c.height=s;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,s,s);const d=x.getImageData(0,0,s,s).data;let r=0,g=0,b=0,n=0;for(let y=0;y<s;y++)for(let i=0;i<s;i++){if(y>3&&y<s-4&&i>3&&i<s-4)continue;const k=(y*s+i)*4;r+=d[k];g+=d[k+1];b+=d[k+2];n++}return `rgb(${r/n|0},${g/n|0},${b/n|0})`}catch(e){return null}};
-const apply=(img)=>{const col=sample(img);if(!col)return;const w=img.closest('.hz-tone');if(w)w.style.setProperty('--hz-edge',col);const t=img.dataset.hzTarget&&document.querySelector(img.dataset.hzTarget);if(t){t.style.setProperty('--hz-edge',col)}};
-document.querySelectorAll('img[data-hz]').forEach(img=>{if(img.complete&&img.naturalWidth)apply(img);else img.addEventListener('load',()=>apply(img),{once:true})});})();
+const W='5561992606025';
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+W+'?text='+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
 </body></html>
