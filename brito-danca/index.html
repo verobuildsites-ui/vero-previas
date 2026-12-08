@@ -11,223 +11,239 @@
 @font-face{font-family:S;src:url(assets/manrope-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:S;src:url(assets/manrope-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 
-/* ═══ BRITO: ELEGANT DANCE EDITORIAL ═══ */
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#FAF5F1;--paper:#FFFFFF;--a:#A3203A;--a2:#E8B96A;--soft:#F1E2DE;--ink:#1F1216;--muted:#6A5459;--line:rgba(31,18,22,.08)}
 html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font-family:S,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
 
-.pbar{background:var(--a);color:#fff;text-align:center;padding:8px 16px;font-size:12px;font-weight:500;letter-spacing:.02em}.pbar b{color:var(--a2)}
+/* ══ BACKGROUND: soft radial gradients + floating notes ══ */
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 20% 30%,rgba(163,32,58,.03),transparent 50%),radial-gradient(ellipse at 80% 70%,rgba(232,185,106,.04),transparent 50%)}
+.notes{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.note-float{position:absolute;font-size:24px;opacity:0;animation:noteRise linear infinite}
+@keyframes noteRise{0%{transform:translateY(100vh) rotate(0);opacity:0}10%{opacity:.08}50%{opacity:.05}100%{transform:translateY(-10vh) rotate(360deg);opacity:0}}
 
-/* ── Header: centered elegant ── */
-header{position:fixed;top:0;left:0;right:0;z-index:50;padding:20px 40px;display:flex;align-items:center;justify-content:space-between;background:rgba(250,245,241,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.logo{font-family:D;font-weight:700;font-size:28px;letter-spacing:.02em;color:var(--ink)}.logo em{color:var(--a);font-style:normal}
+.pbar{position:relative;z-index:2;background:var(--a);color:#fff;text-align:center;padding:8px 16px;font-size:12px;font-weight:500;letter-spacing:.02em}.pbar b{color:var(--a2)}
+
+/* ══ Header: minimal elegant ══ */
+header{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 40px;display:flex;align-items:center;justify-content:space-between;transition:all .5s}
+header.scrolled{background:rgba(250,245,241,.92);backdrop-filter:blur(20px);box-shadow:0 4px 20px rgba(31,18,22,.04);padding:14px 40px}
+.logo{font-family:D;font-weight:700;font-size:30px;font-style:italic;color:var(--a)}
 .nav-r{display:flex;align-items:center;gap:14px}
 .nav-link{font-size:14px;color:var(--muted);font-weight:500;transition:color .3s}.nav-link:hover{color:var(--a)}
-.hcta{background:var(--a);color:#fff;padding:12px 28px;border-radius:999px;font-size:14px;font-weight:600;transition:transform .2s;box-shadow:0 8px 20px -10px rgba(163,32,58,.3)}.hcta:hover{transform:translateY(-2px)}
+.hcta{background:var(--a);color:#fff;padding:12px 28px;border-radius:999px;font-size:14px;font-weight:600;transition:all .3s;box-shadow:0 6px 20px -6px rgba(163,32,58,.3)}.hcta:hover{transform:translateY(-2px);box-shadow:0 10px 28px -6px rgba(163,32,58,.4)}
 
-/* ── Hero: centered dramatic — big serif headline ── */
-.hero{position:relative;text-align:center;padding:160px 40px 100px;max-width:900px;margin:0 auto}
-.hero .ey{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--a);font-weight:700;margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:10px}
-.hero .ey::before,.hero .ey::after{content:"";width:30px;height:1px;background:var(--a)}
-h1{font-family:D;font-weight:700;font-size:clamp(52px,8vw,110px);line-height:.92;letter-spacing:-.02em;margin-bottom:24px}h1 em{color:var(--a);font-style:italic}
-.hero .sub{font-size:19px;color:var(--muted);max-width:440px;margin:0 auto 36px;line-height:1.5}
-.ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 32px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,filter .2s}
-.btn-p{background:var(--a);color:#fff;box-shadow:0 12px 24px -10px rgba(163,32,58,.35)}.btn-p:hover{transform:translateY(-2px);filter:brightness(1.1)}
-.btn-g{border:1.5px solid var(--muted);color:var(--ink);border-radius:999px}.btn-g:hover{border-color:var(--a);color:var(--a)}
+/* ══ HERO: full-screen with text centered over image ══ */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;z-index:1}
+.hero-bg{position:absolute;inset:0}.hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.35);transform:scale(1.05);animation:slowZoom 20s ease-in-out infinite alternate}
+@keyframes slowZoom{from{transform:scale(1.05)}to{transform:scale(1.12)}}
+.hero-content{position:relative;z-index:2;max-width:700px;padding:0 24px}
+.hero .ey{font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:var(--a2);font-weight:600;margin-bottom:28px;display:flex;align-items:center;justify-content:center;gap:14px}
+.hero .ey::before,.hero .ey::after{content:"";width:40px;height:1px;background:var(--a2)}
+h1{font-family:D;font-weight:700;font-size:clamp(40px,6vw,84px);line-height:.95;color:#fff;margin-bottom:24px;font-style:italic}
+h1 em{color:var(--a2);font-style:italic}
+.hero .sub{font-size:18px;color:rgba(255,255,255,.7);margin-bottom:36px;line-height:1.6;max-width:500px;margin-left:auto;margin-right:auto;opacity:0;animation:fadeIn .8s ease 1s forwards}
+@keyframes fadeIn{to{opacity:1}}
+.ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeIn .8s ease 1.2s forwards}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 32px;border-radius:999px;font-weight:600;font-size:15px;transition:all .3s}
+.btn-p{background:var(--a);color:#fff;box-shadow:0 12px 24px -10px rgba(163,32,58,.4)}.btn-p:hover{transform:translateY(-3px);box-shadow:0 16px 32px -10px rgba(163,32,58,.5)}
+.btn-g{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px)}.btn-g:hover{background:rgba(255,255,255,.2);transform:translateY(-3px)}
 .btn svg{width:18px;height:18px}
 
-/* ── Hero image band: arch-topped images ── */
-.hero-band{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:16px;max-width:1100px;margin:60px auto 0;padding:0 24px}
-.hero-band .arch{border-radius:200px 200px 20px 20px;overflow:hidden;box-shadow:0 20px 40px -12px rgba(31,18,22,.12);background:var(--soft)}
-.hero-band .arch img{width:100%;height:360px;object-fit:cover}
-.hero-band .arch:nth-child(2) img{height:400px}
+/* ══ Trust badges row ══ */
+.trust-row{display:flex;justify-content:center;gap:36px;flex-wrap:wrap;padding:36px 0;position:relative;z-index:1}
+.trust-badge{display:flex;align-items:center;gap:10px;padding:12px 24px;background:var(--paper);border:1px solid var(--line);border-radius:999px;transition:transform .3s,box-shadow .3s}
+.trust-badge:hover{transform:translateY(-4px);box-shadow:0 12px 24px -8px rgba(163,32,58,.1)}
+.trust-badge b{font-family:D;font-weight:700;font-size:18px;color:var(--a)}.trust-badge span{font-size:13px;color:var(--muted)}
 
-/* Dance illustrations */
-.ilu{position:absolute;pointer-events:none;opacity:.05;z-index:0}
-.ilu svg{width:100%;height:100%;stroke:var(--a);fill:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+/* ══ Sections ══ */
+.w{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+section{padding:110px 0;position:relative}
+.stag{font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:var(--a);font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.stag::before{content:"";width:30px;height:1px;background:var(--a)}
+h2{font-family:D;font-weight:700;font-size:clamp(34px,4.5vw,56px);line-height:1.05;font-style:italic;margin-bottom:16px}h2 em{color:var(--a)}
+.sdesc{color:var(--muted);max-width:440px;font-size:16px;margin-bottom:56px}
 
-/* ── Trust strip ── */
-.trust-strip{padding:36px 0;border-bottom:1px solid var(--line)}
-.trust-grid{display:flex;justify-content:center;gap:50px;flex-wrap:wrap}
-.trust-item{text-align:center}.trust-item b{display:block;font-family:D;font-weight:700;font-size:30px;color:var(--a);line-height:1}.trust-item span{font-size:12px;color:var(--muted);letter-spacing:.04em}
-
-/* ── Section styling ── */
-.w{max-width:1100px;margin:0 auto;padding:0 24px}
-section{padding:100px 0}
-.stag{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--a);font-weight:700;margin-bottom:14px;text-align:center}
-h2{font-family:D;font-weight:700;font-size:clamp(34px,4.5vw,58px);line-height:1.05;margin-bottom:14px;text-align:center}h2 em{color:var(--a);font-style:italic}
-.sdesc{color:var(--muted);max-width:440px;font-size:16px;margin:0 auto 48px;text-align:center}
-
-/* ── Services: elegant side-by-side alternating rows ── */
-.svc-row{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:60px}
+/* ══ SERVICES: alternating rows with arch images ══ */
+.svc-row{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:60px}
 .svc-row:nth-child(even){direction:rtl}.svc-row:nth-child(even)>*{direction:ltr}
-.svc-row .arch-img{border-radius:200px 200px 20px 20px;overflow:hidden;box-shadow:0 16px 36px -12px rgba(31,18,22,.1);background:var(--soft)}
-.svc-row .arch-img img{width:100%;height:380px;object-fit:cover;transition:transform .6s}.svc-row:hover .arch-img img{transform:scale(1.04)}
-.svc-txt{padding:20px 0}
-.svc-txt .dance-icon{width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin-bottom:16px}
-.svc-txt .dance-icon svg{width:20px;height:20px;stroke:var(--a);fill:none;stroke-width:1.5}
-.svc-txt h3{font-family:D;font-weight:700;font-size:32px;margin-bottom:10px}
-.svc-txt p{color:var(--muted);font-size:16px;margin-bottom:4px}
-.svc-txt .note{color:var(--a);font-weight:700;font-size:13px}
-.svc-txt .lk{display:inline-flex;align-items:center;gap:6px;margin-top:18px;color:var(--a);font-weight:700;font-size:14px;transition:gap .3s}.svc-txt .lk:hover{gap:12px}
+.svc-img{position:relative}.svc-img img{border-radius:200px 200px 20px 20px;width:100%;height:380px;object-fit:cover;box-shadow:0 20px 40px -10px rgba(163,32,58,.12);transition:transform .6s}.svc-row:hover .svc-img img{transform:scale(1.03)}
+/* Decorative circle behind image */
+.svc-img::before{content:"";position:absolute;width:80%;height:80%;border-radius:50%;border:1px solid var(--a);opacity:.1;top:10%;left:10%;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.svc-txt h3{font-family:D;font-weight:700;font-size:32px;font-style:italic;margin-bottom:12px}
+.svc-txt p{color:var(--muted);font-size:16px;line-height:1.6;margin-bottom:8px}
+.svc-txt .note{color:var(--a2);font-weight:600;font-size:12px}
+.svc-txt .lk{display:inline-flex;align-items:center;gap:8px;margin-top:16px;color:var(--a);font-weight:600;font-size:14px;transition:gap .3s}.svc-txt .lk:hover{gap:14px}
+/* Rhythm icon */
+.rhythm{width:48px;height:48px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin-bottom:16px}
+.rhythm svg{width:22px;height:22px;fill:var(--a)}
 
-/* ── About: centered editorial ── */
-.about-center{max-width:700px;margin:0 auto;text-align:center}
-.about-center p{color:var(--muted);font-size:17px;line-height:1.65;margin-bottom:14px}
-.about-center .note{color:var(--a);font-weight:700;font-size:13px}
-.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px;max-width:500px;margin-left:auto;margin-right:auto}
-.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 12px;text-align:center}.stat b{display:block;font-family:D;font-weight:700;font-size:34px;color:var(--a);line-height:1}.stat span{font-size:12px;color:var(--muted)}
+/* ══ ABOUT ══ */
+.about-sec{background:var(--paper);border-radius:32px;padding:80px;position:relative;overflow:hidden}
+.about-sec::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:var(--a);filter:blur(150px);opacity:.04;top:-80px;right:-60px}
+.about-inner{max-width:600px;margin:0 auto;text-align:center}
+.about-inner p{color:var(--muted);font-size:18px;line-height:1.7;margin-bottom:16px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.stat{background:var(--soft);border-radius:20px;padding:24px 16px;text-align:center;transition:transform .3s}.stat:hover{transform:translateY(-4px)}
+.stat b{display:block;font-family:D;font-weight:700;font-size:36px;color:var(--a);line-height:1;font-style:italic}.stat span{font-size:12px;color:var(--muted)}
 
-/* ── Steps: elegant numbered line ── */
-.steps-line{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;max-width:800px;margin:0 auto}
-.steps-line::before{content:"";position:absolute;top:28px;left:16%;right:16%;height:1px;background:var(--line)}
-.sl-step{text-align:center;position:relative;z-index:1}
-.sl-step .n{width:56px;height:56px;border-radius:50%;background:var(--paper);border:2px solid var(--a);display:grid;place-items:center;margin:0 auto 16px;font-family:D;font-weight:700;font-size:22px;color:var(--a);transition:background .3s,color .3s}
-.sl-step:hover .n{background:var(--a);color:#fff}
-.sl-step h4{font-family:D;font-weight:700;font-size:20px;margin-bottom:6px}.sl-step p{color:var(--muted);font-size:14px;max-width:200px;margin:0 auto}
+/* ══ GALLERY: 3 arch-top images ══ */
+.gal-arch{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:16px;align-items:end}
+.gal-arch>div{border-radius:200px 200px 20px 20px;overflow:hidden;position:relative;background:var(--soft)}
+.gal-arch>div:nth-child(1){height:300px}.gal-arch>div:nth-child(2){height:380px}.gal-arch>div:nth-child(3){height:300px}
+.gal-arch img{width:100%;height:100%;object-fit:cover;transition:transform .7s;filter:saturate(.9)}.gal-arch>div:hover img{transform:scale(1.06);filter:saturate(1)}
+.gal-arch>div::after{content:"";position:absolute;inset:0;border:1px solid rgba(163,32,58,.08);border-radius:200px 200px 20px 20px}
 
-/* ── Visit ── */
-.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.vbox{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:40px}
-.vbox h3{font-family:D;font-weight:700;font-size:28px;margin-bottom:20px}
-.vrow{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px dashed var(--line);font-size:15px}.vrow span:first-child{color:var(--muted)}.vrow:last-of-type{border-bottom:0}
-.vbox .btn{width:100%;justify-content:center;margin-top:24px}
-.vmap{border-radius:20px;overflow:hidden;border:1px solid var(--line);min-height:400px}.vmap iframe{width:100%;height:100%;min-height:400px;border:0}
+/* ══ STEPS: elegant numbered line ══ */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;position:relative}
+.steps::before{content:"";position:absolute;top:30px;left:50px;right:50px;height:1px;background:linear-gradient(90deg,var(--a),var(--a2),var(--a))}
+.step{text-align:center;position:relative;z-index:1}
+.step-num{width:60px;height:60px;border-radius:50%;background:var(--bg);border:2px solid var(--a);display:grid;place-items:center;margin:0 auto 20px;font-family:D;font-weight:700;font-size:24px;color:var(--a);font-style:italic;transition:all .4s}
+.step:hover .step-num{background:var(--a);color:#fff;transform:scale(1.1);box-shadow:0 8px 24px -6px rgba(163,32,58,.3)}
+.step h4{font-family:D;font-weight:700;font-size:22px;font-style:italic;margin-bottom:6px}.step p{color:var(--muted);font-size:14.5px;max-width:220px;margin:0 auto}
 
-/* ── CTA section ── */
+/* ══ VISIT ══ */
+.visit-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px}
+.vbox{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:40px}
+.vbox h3{font-family:D;font-weight:700;font-size:28px;font-style:italic;margin-bottom:24px}
+.vrow{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;transition:padding-left .3s}.vrow:hover{padding-left:8px}
+.vrow span:first-child{color:var(--muted)}.vrow:last-of-type{border-bottom:0}
+.vmap{border-radius:24px;overflow:hidden;border:1px solid var(--line);min-height:400px}.vmap iframe{width:100%;height:100%;min-height:400px;border:0}
+
+/* ══ CTA ══ */
 .cta-sec{background:var(--a);border-radius:24px;padding:80px 60px;text-align:center;position:relative;overflow:hidden}
-.cta-sec::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,rgba(232,185,106,.2),transparent 60%)}
-.cta-sec h2{color:#fff;max-width:560px;margin:0 auto 28px;text-align:center}.cta-sec h2 em{color:var(--a2);font-style:italic}
-.cta-sec .btn{background:#fff;color:var(--ink)}
+.cta-sec::before{content:"";position:absolute;width:400px;height:400px;border-radius:50%;background:var(--a2);filter:blur(120px);opacity:.2;top:-120px;right:-80px;animation:glowMove 7s ease-in-out infinite alternate}
+@keyframes glowMove{0%{transform:translate(0,0)}100%{transform:translate(30px,-20px)}}
+.cta-sec h2{color:#fff;font-style:italic;max-width:520px;margin:0 auto 28px;position:relative;z-index:1}.cta-sec h2 em{color:var(--a2)}
+.cta-sec .btn{background:#fff;color:var(--ink);position:relative;z-index:1}
 
-footer{border-top:1px solid var(--line);padding:28px 0;margin-top:80px}footer .w{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px 0;margin-top:80px}footer .w{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
 
-.fab{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.3)}.fab svg{width:28px;height:28px;fill:#fff}
+.fab{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.3);transition:transform .3s}.fab:hover{transform:scale(1.1)}.fab svg{width:28px;height:28px;fill:#fff}
 
-.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
+.rv-l{opacity:0;transform:translateX(-40px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}.rv-l.in{opacity:1;transform:none}
+.rv-r{opacity:0;transform:translateX(40px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}.rv-r.in{opacity:1;transform:none}
+.stagger .rv:nth-child(1){transition-delay:.05s}.stagger .rv:nth-child(2){transition-delay:.15s}.stagger .rv:nth-child(3){transition-delay:.25s}
 
 @media(max-width:900px){
 header{padding:14px 20px}.nav-link{display:none}
-.hero{padding:120px 24px 60px}h1{font-size:clamp(42px,12vw,64px)}
-.hero-band{grid-template-columns:1fr;gap:12px;max-width:400px}.hero-band .arch img,.hero-band .arch:nth-child(2) img{height:280px}.hero-band .arch:nth-child(3){display:none}
-.svc-row{grid-template-columns:1fr;gap:20px}.svc-row:nth-child(even){direction:ltr}.svc-row .arch-img img{height:260px}
-.steps-line{grid-template-columns:1fr;gap:28px}.steps-line::before{display:none}
+.hero{min-height:85vh}
+.svc-row{grid-template-columns:1fr;gap:28px}.svc-row:nth-child(even){direction:ltr}.svc-img img{height:280px}
+.about-sec{padding:40px 24px;border-radius:20px}
+.gal-arch{grid-template-columns:1fr;gap:12px}.gal-arch>div{height:260px!important}
+.steps{grid-template-columns:1fr;gap:20px}.steps::before{display:none}
 .visit-grid{grid-template-columns:1fr}
 section{padding:70px 0}.cta-sec{padding:50px 24px;border-radius:16px}
-.trust-grid{gap:24px}
-.ilu{display:none}
 }
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.rv,.rv-l,.rv-r{opacity:1;transform:none;transition:none}.hero-bg img{animation:none}.note-float{animation:none}}
 </style></head><body>
 
-<div class="pbar"><b>Prévia criada pela VERO</b> para Brito Dança de Salão · válida até 18/12/2026 · itens com ◆ dependem de confirmação · fotos ilustrativas</div>
+<!-- Floating musical notes -->
+<div class="notes" id="notes"></div>
 
-<header>
-<a class="logo" href="#">Brito <em>Dança</em></a>
+<div class="pbar"><b>Prévia criada pela VERO</b> para Brito Dança · válida até 18/12/2026 · itens com ◆ dependem de confirmação · fotos ilustrativas</div>
+
+<header id="hdr">
+<a class="logo" href="#">Brito</a>
 <div class="nav-r">
-<a class="nav-link" href="#aulas">Aulas</a>
+<a class="nav-link" href="#ritmos">Ritmos</a>
 <a class="nav-link" href="#sobre">Sobre</a>
-<a class="hcta" data-wa="Olá! Vim pelo site e quero saber das aulas de dança." href="#">Aula experimental</a>
+<a class="nav-link" href="#visite">Local</a>
+<a class="hcta" data-wa="Olá! Vim pelo site e quero fazer uma aula experimental." href="#">Aula experimental</a>
 </div>
 </header>
 
-<!-- ═══ HERO: centered dramatic serif ═══ -->
+<!-- ═══ HERO: full-screen dramatic ═══ -->
 <section class="hero">
-<!-- Dance couple illustration -->
-<div class="ilu" style="right:4%;top:30%;width:120px"><svg viewBox="0 0 80 140"><path d="M40 10C40 10 44 6 48 8C52 10 50 16 48 18"/><circle cx="40" cy="14" r="6"/><path d="M40 20V60"/><path d="M40 35L58 50"/><path d="M40 35L22 28"/><path d="M40 60L30 100L24 130"/><path d="M40 60L52 100L58 130"/><circle cx="60" cy="14" r="5"/><path d="M60 19V55"/><path d="M60 32L48 18"/><path d="M60 55L52 90L48 120"/><path d="M60 55L70 90L74 120"/></svg></div>
-<!-- Musical note -->
-<div class="ilu" style="left:6%;top:40%;width:50px"><svg viewBox="0 0 30 50"><circle cx="8" cy="42" r="6"/><path d="M14 42V8"/><path d="M14 8C14 8 24 4 24 12C24 18 14 16 14 16"/></svg></div>
-
-<div class="rv">
-<div class="ey"><span>CRS 510, W3 Sul · @britodanca</span></div>
-<h1>A dança começa com o <em>primeiro passo.</em></h1>
-<p class="sub">Escola de dança de salão na Asa Sul. Turmas para iniciantes, casais e quem quer voltar a dançar.</p>
+<div class="hero-bg"><img src="https://images.unsplash.com/photo-1682839520077-686e4902d19e?auto=format&fit=crop&w=1600&q=80" alt="Casal dançando" fetchpriority="high"></div>
+<div class="hero-content">
+<div class="ey">CRS 510 · W3 Sul · Brasília</div>
+<h1>Ninguém nasce sabendo. <em>Todo mundo pode dançar.</em></h1>
+<p class="sub">Aulas de dança de salão para iniciantes e casais, num ambiente leve e acolhedor na Asa Sul.</p>
 <div class="ctas">
-<a class="btn btn-p" data-wa="Olá! Vim pelo site e quero saber das aulas de dança." href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Aula experimental</a>
-<a class="btn btn-g" href="https://instagram.com/britodanca" target="_blank" rel="noopener">@britodanca</a>
+<a class="btn btn-p" data-wa="Olá! Vim pelo site e quero fazer uma aula experimental." href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .2-3.3-.7c-2.8-1.1-4.6-4-4.7-4.1s-1.1-1.5-1.1-2.9.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6s.8 1.3 1.7 2.1c1.2 1 2.2 1.4 2.5 1.5s.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Agendar aula</a>
+<a class="btn btn-g" href="tel:+5561992606025">Ligar</a>
 </div>
 </div>
 </section>
 
-<!-- ═══ Hero image band ═══ -->
-<div class="hero-band rv">
-<div class="arch"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=500&q=75" alt="Casal dançando"></div>
-<div class="arch"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=600&q=80" alt="Dança de salão" fetchpriority="high"></div>
-<div class="arch"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1547153760-18fc86c3b2ef?auto=format&fit=crop&w=500&q=75" alt="Sapatos de dança"></div>
-</div>
-
-<!-- ═══ Trust strip ═══ -->
-<div class="trust-strip rv">
-<div class="trust-grid">
-<div class="trust-item"><b>Forró</b><span>Samba · Bolero · Zouk</span></div>
-<div class="trust-item"><b>W3 Sul</b><span>CRS 510, Bloco B</span></div>
-<div class="trust-item"><b>Iniciantes</b><span>turmas abertas</span></div>
-</div>
+<!-- Trust badges -->
+<div class="trust-row rv">
+<div class="trust-badge"><b>Iniciantes</b><span>bem-vindos</span></div>
+<div class="trust-badge"><b>Casais</b><span>e solteiros</span></div>
+<div class="trust-badge"><b>Wellhub</b><span>parceiro</span></div>
 </div>
 
 <!-- ═══ SERVICES: alternating rows ═══ -->
-<section id="aulas"><div class="w">
-<div class="rv"><span class="stag">Modalidades</span>
-<h2>Encontre o seu <em>ritmo</em></h2>
-<p class="sdesc">Cada dança tem sua energia. Venha experimentar e descobrir a sua.</p></div>
+<section id="ritmos"><div class="w">
+<div class="rv"><span class="stag">Ritmos</span>
+<h2>Encontre o seu <em>passo</em></h2>
+<p class="sdesc">Do forró ao bolero, cada ritmo ensina um jeito diferente de se mover a dois.</p></div>
 
 <div class="svc-row rv">
-<div class="arch-img"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=700&q=75" alt="Forró"></div>
+<div class="svc-img"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1682839520077-686e4902d19e?auto=format&fit=crop&w=600&q=75" alt="Casal dançando"></div>
 <div class="svc-txt">
-<div class="dance-icon"><svg viewBox="0 0 24 24"><path d="M12 3C12 3 14 5 14 8C14 11 12 13 12 13C12 13 10 11 10 8C10 5 12 3 12 3Z"/><path d="M12 13V21"/><path d="M8 17L12 13L16 17"/></svg></div>
-<h3>Forró</h3>
-<p>Pé de serra e universitário, em turmas para todos os níveis.</p>
+<div class="rhythm"><svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55C7.79 13 6 14.79 6 17s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>
+<h3>Forró</h3><p>O ritmo mais querido para começar e se soltar.</p><p class="note">◆ ritmos e horários a confirmar</p>
 <a class="lk" data-wa="Olá! Quero saber das aulas de forró." href="#">Agendar aula →</a>
 </div>
 </div>
 
 <div class="svc-row rv">
-<div class="arch-img"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=700&q=75" alt="Samba de gafieira"></div>
+<div class="svc-img"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1498761560229-39e74b243558?auto=format&fit=crop&w=600&q=75" alt="Casal dançando"></div>
 <div class="svc-txt">
-<div class="dance-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3C12 3 8 8 8 12C8 16 12 21 12 21C12 21 16 16 16 12C16 8 12 3 12 3Z"/></svg></div>
-<h3>Samba de gafieira</h3>
-<p>A elegância do samba a dois, do básico às variações.</p>
-<a class="lk" data-wa="Olá! Quero saber das aulas de samba de gafieira." href="#">Agendar aula →</a>
+<div class="rhythm"><svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55C7.79 13 6 14.79 6 17s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>
+<h3>Samba de gafieira</h3><p>Elegância, malandragem e muita musicalidade.</p>
+<a class="lk" data-wa="Olá! Quero saber do samba de gafieira." href="#">Agendar aula →</a>
 </div>
 </div>
 
 <div class="svc-row rv">
-<div class="arch-img"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1547153760-18fc86c3b2ef?auto=format&fit=crop&w=700&q=75" alt="Bolero e zouk"></div>
+<div class="svc-img"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1572029848405-42f2a2bc3ccd?auto=format&fit=crop&w=600&q=75" alt="Dança a dois"></div>
 <div class="svc-txt">
-<div class="dance-icon"><svg viewBox="0 0 24 24"><path d="M12 2L15 9L22 9L16.5 13.5L18.5 21L12 17L5.5 21L7.5 13.5L2 9L9 9Z"/></svg></div>
-<h3>Bolero e zouk</h3>
-<p>Movimentos fluidos e conexão entre o casal.</p>
-<p class="note">◆ a confirmar</p>
-<a class="lk" data-wa="Olá! Quero saber das aulas de bolero e zouk." href="#">Agendar aula →</a>
+<div class="rhythm"><svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55C7.79 13 6 14.79 6 17s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>
+<h3>Bolero e zouk</h3><p>Conexão e leveza para dançar a dois.</p><p class="note">◆ a confirmar</p>
+<a class="lk" data-wa="Olá! Quero saber do bolero e zouk." href="#">Agendar aula →</a>
 </div>
 </div>
 </div></section>
 
 <!-- ═══ ABOUT ═══ -->
 <section id="sobre"><div class="w">
-<div class="about-center rv">
-<span class="stag">Sobre</span>
-<h2>Dança de salão na <em>Asa Sul</em></h2>
-<p>A Brito Dança de Salão ensina na CRS 510, Bloco B, na W3 Sul. Turmas para quem nunca dançou e para quem quer evoluir.</p>
-<p class="note" style="color:var(--a);font-weight:700;font-size:13px">◆ história, professores e fotos reais a confirmar</p>
-<div class="stat-row">
-<div class="stat"><b>W3</b><span>Asa Sul</span></div>
-<div class="stat"><b>3+</b><span>modalidades</span></div>
-<div class="stat"><b>Sim</b><span>aula experimental</span></div>
+<div class="about-sec rv">
+<div class="about-inner">
+<span class="stag" style="justify-content:center">Sobre</span>
+<h2>Uma escola que é <em>encontro</em></h2>
+<p>A Brito Dança de Salão ensina na W3 Sul quem quer aprender do zero ou evoluir, com turmas acolhedoras e um clima de festa em cada aula.</p>
+<p style="color:var(--a2);font-weight:600;font-size:13px">◆ história e fotos reais a confirmar</p>
+<div class="stat-row stagger">
+<div class="stat rv"><b>0</b><span>experiência necessária</span></div>
+<div class="stat rv"><b>2</b><span>para dançar</span></div>
+<div class="stat rv"><b>1</b><span>aula experimental</span></div>
+</div>
 </div>
 </div>
 </div></section>
 
+<!-- ═══ GALLERY ═══ -->
+<section><div class="w">
+<div class="rv"><span class="stag">Na aula ◆</span><h2>Movimentos que <em>conectam</em></h2></div>
+<div class="gal-arch rv">
+<div><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1682839520077-686e4902d19e?auto=format&fit=crop&w=400&q=75" alt="Dança"></div>
+<div><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1498761560229-39e74b243558?auto=format&fit=crop&w=500&q=75" alt="Ritmo"></div>
+<div><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1572029848405-42f2a2bc3ccd?auto=format&fit=crop&w=400&q=75" alt="Par"></div>
+</div>
+<p style="text-align:center;color:var(--muted);font-size:12px;margin-top:12px;font-style:italic">◆ fotos ilustrativas — no site final entram fotos reais da escola</p>
+</div></section>
+
 <!-- ═══ STEPS ═══ -->
 <section><div class="w">
-<div class="rv"><span class="stag">Como funciona</span>
-<h2>Comece a dançar em <em>3 passos</em></h2></div>
-<div class="steps-line rv">
-<div class="sl-step"><div class="n">1</div><h4>Chame no WhatsApp</h4><p>Diga o ritmo que te interessa.</p></div>
-<div class="sl-step"><div class="n">2</div><h4>Agende a experimental</h4><p>Escolha dia e horário.</p></div>
-<div class="sl-step"><div class="n">3</div><h4>Venha dançar</h4><p>CRS 510, Bloco B, W3 Sul.</p></div>
+<div class="rv" style="text-align:center"><span class="stag" style="justify-content:center">Como funciona</span><h2>Sua aula em <em>3 passos</em></h2></div>
+<div class="steps stagger">
+<div class="step rv"><div class="step-num">1</div><h4>Chame no WhatsApp</h4><p>Diga o ritmo e o seu nível.</p></div>
+<div class="step rv"><div class="step-num">2</div><h4>Escolha a turma</h4><p>A gente indica o melhor horário.</p></div>
+<div class="step rv"><div class="step-num">3</div><h4>Venha dançar</h4><p>Sapato confortável e vontade.</p></div>
 </div>
 </div></section>
 
@@ -235,35 +251,60 @@ section{padding:70px 0}.cta-sec{padding:50px 24px;border-radius:16px}
 <section id="visite"><div class="w">
 <div class="rv"><span class="stag">Visite</span><h2>Na <em>W3 Sul</em></h2></div>
 <div class="visit-grid">
-<div class="vbox rv">
+<div class="vbox rv-l">
 <h3>Brito Dança</h3>
 <div class="vrow"><span>Endereço</span><span>CRS 510, Bloco B</span></div>
 <div class="vrow"><span>Região</span><span>W3 Sul · Brasília</span></div>
 <div class="vrow"><span>WhatsApp</span><span>(61) 99260-6025</span></div>
 <div class="vrow"><span>Instagram</span><span>@britodanca</span></div>
-<div class="vrow"><span>Horários</span><span style="color:var(--a);font-weight:700;font-size:13px">◆ a confirmar</span></div>
-<a class="btn btn-p" style="width:100%;justify-content:center;margin-top:20px" data-wa="Olá! Vim pelo site e quero saber das aulas de dança." href="#"><svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Aula experimental</a>
+<div class="vrow"><span>Horários</span><span style="color:var(--a2);font-weight:600;font-size:13px">◆ a confirmar</span></div>
+<a class="btn btn-p" style="width:100%;justify-content:center;margin-top:24px" data-wa="Olá! Vim pelo site e quero fazer uma aula experimental." href="#"><svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .2-3.3-.7c-2.8-1.1-4.6-4-4.7-4.1s-1.1-1.5-1.1-2.9.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6s.8 1.3 1.7 2.1c1.2 1 2.2 1.4 2.5 1.5s.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Agendar aula</a>
 </div>
-<div class="vmap rv"><iframe title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=CRS+510+Bloco+B+W3+Sul+Brasilia&output=embed"></iframe></div>
+<div class="vmap rv-r"><iframe title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=CRS+510+Bloco+B+Asa+Sul+Brasilia&output=embed"></iframe></div>
 </div>
 </div></section>
 
 <!-- ═══ CTA ═══ -->
 <section><div class="w">
 <div class="cta-sec rv">
-<h2>Pronto para o <em>primeiro passo</em>?</h2>
-<a class="btn" style="background:#fff;color:var(--ink)" data-wa="Olá! Vim pelo site e quero saber das aulas de dança." href="#">Agendar aula experimental</a>
+<h2>Venha dar o <em>primeiro passo</em>.</h2>
+<a class="btn" data-wa="Olá! Vim pelo site e quero fazer uma aula experimental." href="#">Agendar aula experimental</a>
 </div>
 </div></section>
 
 <footer><div class="w"><span>© 2026 Brito Dança de Salão · Brasília/DF</span><span>Prévia desenvolvida pela VERO</span></div></footer>
 
-<a class="fab" aria-label="WhatsApp" data-wa="Olá! Vim pelo site e quero saber das aulas de dança." href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg></a>
+<a class="fab" aria-label="WhatsApp" data-wa="Olá! Vim pelo site e quero fazer uma aula experimental." href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .2-3.3-.7c-2.8-1.1-4.6-4-4.7-4.1s-1.1-1.5-1.1-2.9.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6s.8 1.3 1.7 2.1c1.2 1 2.2 1.4 2.5 1.5s.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg></a>
 
 <script>
 const W='5561992606025';
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+W+'?text='+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener'});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const hdr=document.getElementById('hdr');
+window.addEventListener('scroll',()=>{hdr.classList.toggle('scrolled',scrollY>60)},{passive:true});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el=>io.observe(el));
+
+/* Floating musical notes */
+const nc=document.getElementById('notes');
+const syms=['♪','♫','♩','♬'];
+for(let i=0;i<10;i++){const n=document.createElement('div');n.className='note-float';n.textContent=syms[i%4];n.style.cssText=`left:${Math.random()*100}%;font-size:${Math.random()*16+16}px;animation-duration:${Math.random()*12+10}s;animation-delay:${Math.random()*8}s;color:var(--a)`;nc.appendChild(n)}
+
+/* Counter animation */
+document.querySelectorAll('.stat b').forEach(el=>{
+const txt=el.textContent.trim();const m=txt.match(/^([\d,.]+)/);if(!m)return;
+const target=parseFloat(m[1].replace(',','.'));const suffix=txt.replace(m[1],'');const comma=m[1].includes(',');
+let counted=false;
+const cio=new IntersectionObserver(([e])=>{if(e.isIntersecting&&!counted){counted=true;cio.unobserve(el);
+let t0=performance.now();const dur=1000;
+(function step(now){const p=Math.min((now-t0)/dur,1);const ease=1-Math.pow(1-p,3);
+const v=ease*target;el.textContent=(comma?v.toFixed(1).replace('.',','):Math.round(v))+suffix;
+if(p<1)requestAnimationFrame(step)})(t0)}},{threshold:.5});cio.observe(el)});
+
+/* Parallax on hero background */
+const hb=document.querySelector('.hero-bg img');
+if(hb&&matchMedia('(min-width:901px)').matches){
+window.addEventListener('scroll',()=>{if(scrollY<window.innerHeight)hb.style.transform='scale('+(1.05+scrollY*.00008)+') translateY('+scrollY*.12+'px)'},{passive:true})}
 </script>
 </body></html>

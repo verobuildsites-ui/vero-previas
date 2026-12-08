@@ -11,255 +11,318 @@
 @font-face{font-family:S;src:url(assets/manrope-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:S;src:url(assets/manrope-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 
-/* ═══ MOSAIC: WARM CRAFT BEER EDITORIAL ═══ */
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#FBF6EC;--paper:#FFFFFF;--a:#C2701A;--a2:#2F5D50;--soft:#F2E5CC;--ink:#20160C;--muted:#6A5A47;--line:rgba(32,22,12,.1)}
+:root{--bg:#FBF6EC;--paper:#FFFFFF;--a:#C2701A;--a2:#2F5D50;--soft:#F2E5CC;--ink:#20160C;--muted:#6A5A47;--line:rgba(32,22,12,.08);--foam:#FEF9F0}
 html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font-family:S,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
 
-.pbar{background:var(--a2);color:#fff;text-align:center;padding:8px 16px;font-size:12px;font-weight:500;letter-spacing:.02em}.pbar b{color:#E8C97E}
+/* ══ BACKGROUND: grain texture + floating bubbles ══ */
+body::before{content:"";position:fixed;inset:0;z-index:0;opacity:.025;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none}
+.bubbles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bubble{position:absolute;border-radius:50%;border:1px solid var(--a);opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(100vh) scale(0);opacity:0}15%{opacity:.12}85%{opacity:.06}100%{transform:translateY(-10vh) scale(1);opacity:0}}
 
-header{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 40px;display:flex;align-items:center;justify-content:space-between;background:rgba(251,246,236,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);transition:padding .3s}
-.logo{font-family:D;font-weight:700;font-size:26px;color:var(--ink)}.logo em{color:var(--a);font-style:normal}
-.logo-sub{font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-left:8px}
+.pbar{position:relative;z-index:2;background:var(--a2);color:#fff;text-align:center;padding:8px 16px;font-size:12px;font-weight:500;letter-spacing:.02em}.pbar b{color:var(--a)}
+
+/* ══ Header: frosted cream glass ══ */
+header{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 40px;display:flex;align-items:center;justify-content:space-between;transition:all .5s}
+header.scrolled{background:rgba(251,246,236,.92);backdrop-filter:blur(20px);box-shadow:0 4px 20px rgba(32,22,12,.06);padding:14px 40px}
+.logo{font-family:D;font-weight:700;font-size:26px;display:flex;align-items:center;gap:10px}
+.logo-icon{width:36px;height:36px;border-radius:50%;background:var(--a);display:grid;place-items:center;color:#fff;font-size:18px;font-weight:700;animation:wobble 4s ease-in-out infinite}
+@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
 .nav-r{display:flex;align-items:center;gap:14px}
-.nav-pill{background:var(--soft);border-radius:999px;padding:10px 20px;font-size:13px;font-weight:600;color:var(--ink);transition:background .3s}.nav-pill:hover{background:var(--a);color:#fff}
-.hcta{background:var(--a);color:#fff;padding:12px 26px;border-radius:999px;font-size:14px;font-weight:600;transition:transform .2s,filter .2s;box-shadow:0 8px 20px -10px rgba(194,112,26,.4)}.hcta:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.nav-link{font-size:14px;color:var(--muted);font-weight:500;transition:color .3s}.nav-link:hover{color:var(--a)}
+.hcta{background:var(--a);color:#fff;padding:12px 28px;border-radius:999px;font-size:14px;font-weight:600;transition:all .3s;box-shadow:0 6px 20px -6px rgba(194,112,26,.3)}.hcta:hover{transform:translateY(-2px);box-shadow:0 10px 28px -6px rgba(194,112,26,.4)}
 
-.hero{padding:140px 60px 80px;display:grid;grid-template-columns:.55fr .45fr;gap:40px;align-items:center;max-width:1280px;margin:0 auto;position:relative}
-.hero-txt .ey{display:inline-flex;align-items:center;gap:8px;background:var(--soft);border-radius:999px;padding:8px 18px;font-size:12px;font-weight:600;color:var(--a);margin-bottom:24px}
-.hero-txt .ey svg{width:14px;height:14px;fill:var(--a)}
-h1{font-family:D;font-weight:700;font-size:clamp(44px,5.5vw,80px);line-height:.98;letter-spacing:-.02em;margin-bottom:20px}h1 em{color:var(--a);font-style:normal}
-.hero-txt .sub{font-size:18px;color:var(--muted);max-width:380px;margin-bottom:32px}
-.hero-imgs{position:relative}
-.hero-img-main{border-radius:24px;overflow:hidden;box-shadow:0 24px 48px -16px rgba(32,22,12,.18);position:relative;z-index:2}
-.hero-img-main img{width:100%;height:420px;object-fit:cover}
-.hero-img-float{position:absolute;width:55%;right:-30px;bottom:-40px;border-radius:20px;overflow:hidden;box-shadow:0 16px 36px -12px rgba(32,22,12,.22);z-index:3;border:5px solid var(--bg)}
-.hero-img-float img{width:100%;height:200px;object-fit:cover}
-.hop-deco{position:absolute;z-index:0;opacity:.08;pointer-events:none}
-.hop-deco svg{width:100%;height:100%;stroke:var(--a2);fill:none;stroke-width:1.2;stroke-linecap:round}
-
-.ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,filter .2s}
-.btn-p{background:var(--a);color:#fff;box-shadow:0 12px 28px -12px rgba(194,112,26,.4)}.btn-p:hover{transform:translateY(-2px);filter:brightness(1.1)}
-.btn-s{background:var(--a2);color:#fff;box-shadow:0 12px 28px -12px rgba(47,93,80,.3)}.btn-s:hover{transform:translateY(-2px);filter:brightness(1.1)}
+/* ══ HERO: centered with large image behind ══ */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;z-index:1}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.4)}
+.hero-overlay{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(251,246,236,.85) 0%,rgba(251,246,236,.92) 40%,rgba(251,246,236,.97) 70%)}
+.hero-content{position:relative;z-index:2;max-width:620px;padding:0 24px}
+.hero .badge{display:inline-block;background:var(--a);color:#fff;padding:8px 20px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:28px;animation:fadeDown .6s ease .3s both}
+@keyframes fadeDown{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}
+h1{font-family:D;font-weight:700;font-size:clamp(44px,6vw,76px);line-height:.95;letter-spacing:-.02em;margin-bottom:20px}
+h1 em{color:var(--a);font-style:normal}
+/* Animated text reveal */
+.txt-reveal{overflow:hidden;display:block}.txt-reveal span{display:block;animation:revealUp .7s cubic-bezier(.16,1,.3,1) both}
+@keyframes revealUp{from{transform:translateY(110%)}to{transform:none}}
+.hero .sub{font-size:18px;color:var(--muted);margin-bottom:36px;opacity:0;animation:fadeIn .8s ease 1.2s forwards}
+@keyframes fadeIn{to{opacity:1}}
+.ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeIn .8s ease 1.4s forwards}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 32px;border-radius:999px;font-weight:600;font-size:15px;transition:all .3s}
+.btn-p{background:var(--a);color:#fff;box-shadow:0 12px 24px -10px rgba(194,112,26,.4)}.btn-p:hover{transform:translateY(-3px);box-shadow:0 16px 32px -10px rgba(194,112,26,.5)}
+.btn-o{background:transparent;color:var(--ink);border:2px solid var(--ink)}.btn-o:hover{background:var(--ink);color:var(--bg);transform:translateY(-3px)}
 .btn svg{width:18px;height:18px}
 
-.badge-bar{background:var(--a);color:#fff;padding:16px 0;overflow:hidden;white-space:nowrap}
-.badge-track{display:inline-flex;gap:60px;animation:slide 20s linear infinite}
-.badge-track span{font-family:D;font-weight:700;font-size:15px;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
-.badge-track span::after{content:"✦";font-size:10px;opacity:.5}
-@keyframes slide{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+/* Decorative hop/wheat SVG scattered */
+.deco{position:absolute;pointer-events:none;z-index:0;opacity:.06}
+.deco svg{fill:var(--a)}
+.deco.sway svg{animation:sway 5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(8deg)}}
 
-.w{max-width:1100px;margin:0 auto;padding:0 24px}
-section{padding:100px 0}
-.stag{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--a2);font-weight:700;margin-bottom:14px}
-h2{font-family:D;font-weight:700;font-size:clamp(32px,4vw,52px);line-height:1.05;margin-bottom:14px}h2 em{color:var(--a);font-style:normal}
-.sdesc{color:var(--muted);max-width:440px;font-size:16px;margin-bottom:48px}
+/* ══ Wavy section dividers ══ */
+.wave{width:100%;overflow:hidden;line-height:0;position:relative;z-index:1}
+.wave svg{width:100%;height:40px;fill:var(--paper)}
+.wave-down svg{transform:rotate(180deg)}
 
-.menu-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.mc{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .4s,box-shadow .4s}.mc:hover{transform:translateY(-6px);box-shadow:0 20px 40px -16px rgba(32,22,12,.14)}
-.mc-img{height:200px;overflow:hidden;position:relative}.mc-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.mc:hover .mc-img img{transform:scale(1.06)}
-.mc-img::after{content:"";position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(transparent,rgba(32,22,12,.3))}
-.mc-body{padding:24px 22px 28px}
-.mc-body h3{font-family:D;font-weight:700;font-size:22px;margin-bottom:8px}
-.mc-body p{color:var(--muted);font-size:14.5px;margin-bottom:4px}
-.mc-body .note{color:var(--a);font-weight:700;font-size:12px}
-.mc-body .lk{display:inline-flex;align-items:center;gap:6px;margin-top:14px;color:var(--a2);font-weight:700;font-size:14px;transition:gap .3s}.mc-body .lk:hover{gap:12px}
-.mc-body .lk svg{width:16px;height:16px;fill:var(--a2)}
+/* ══ Sections ══ */
+.w{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+section{padding:100px 0;position:relative}
+.stag{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--a);font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.stag::before{content:"";width:30px;height:2px;background:var(--a)}
+h2{font-family:D;font-weight:700;font-size:clamp(32px,4.5vw,52px);line-height:1.05;margin-bottom:16px}h2 em{color:var(--a);font-style:normal}
+.sdesc{color:var(--muted);max-width:440px;font-size:16px;margin-bottom:56px}
 
-.style-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;justify-content:center}
-.style-tags span{background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:10px 22px;font-size:14px;font-weight:600;color:var(--muted);transition:border-color .3s,color .3s}.style-tags span:hover{border-color:var(--a);color:var(--a)}
+/* ══ SERVICES: 3 tall cards with hover flip effect ══ */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc-card{background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:all .5s cubic-bezier(.4,0,.2,1);position:relative}
+.svc-card:hover{transform:translateY(-10px);box-shadow:0 28px 56px -16px rgba(194,112,26,.15)}
+.svc-img{height:280px;overflow:hidden;position:relative}
+.svc-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.svc-card:hover .svc-img img{transform:scale(1.08)}
+.svc-img::after{content:"";position:absolute;bottom:0;left:0;right:0;height:80px;background:linear-gradient(transparent,var(--paper))}
+/* Ribbon number */
+.svc-num{position:absolute;top:16px;left:16px;width:40px;height:40px;border-radius:50%;background:var(--a);color:#fff;font-family:D;font-weight:700;font-size:18px;display:grid;place-items:center;z-index:2;box-shadow:0 4px 12px rgba(194,112,26,.3)}
+.svc-body{padding:0 24px 28px;position:relative}
+.svc-body h3{font-family:D;font-weight:700;font-size:24px;margin-bottom:8px}
+.svc-body p{color:var(--muted);font-size:14.5px;margin-bottom:4px;line-height:1.5}
+.svc-body .note{color:var(--a);font-weight:600;font-size:12px}
+.svc-body .lk{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:var(--a2);font-weight:600;font-size:14px;transition:gap .3s}.svc-body .lk:hover{gap:14px}
 
-.about-layout{display:grid;grid-template-columns:.45fr .55fr;gap:48px;align-items:center}
-.about-img{border-radius:24px;overflow:hidden;box-shadow:0 20px 40px -14px rgba(32,22,12,.14);position:relative}
-.about-img img{width:100%;height:420px;object-fit:cover}
-.about-img .badge-float{position:absolute;top:20px;left:20px;background:var(--a);color:#fff;border-radius:999px;padding:10px 20px;font-family:D;font-weight:700;font-size:14px;box-shadow:0 8px 20px -8px rgba(194,112,26,.4)}
+/* Style tags */
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:36px;justify-content:center}
+.tag{padding:8px 18px;border-radius:999px;font-size:13px;font-weight:500;border:1px solid var(--line);background:var(--paper);transition:all .3s;cursor:default}
+.tag:hover{background:var(--a);color:#fff;border-color:var(--a)}
+
+/* ══ ABOUT: editorial with offset columns ══ */
+.about-sec{background:var(--paper);position:relative}
+.about-grid{display:grid;grid-template-columns:.5fr .5fr;gap:60px;align-items:center}
+.about-img{position:relative}.about-img .main{border-radius:24px;overflow:hidden;box-shadow:0 20px 48px -16px rgba(32,22,12,.12)}.about-img .main img{width:100%;height:440px;object-fit:cover}
+/* Floating counter badge */
+.counter-badge{position:absolute;top:-20px;right:-10px;background:var(--a);color:#fff;width:100px;height:100px;border-radius:50%;display:grid;place-items:center;text-align:center;box-shadow:0 12px 28px -6px rgba(194,112,26,.4);z-index:2;animation:float 5s ease-in-out infinite}
+.counter-badge b{display:block;font-family:D;font-weight:700;font-size:32px;line-height:1}.counter-badge span{font-size:10px;opacity:.8}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(3deg)}}
 .about-txt p{color:var(--muted);font-size:17px;line-height:1.65;margin-bottom:14px}
-.about-note{color:var(--a);font-weight:700;font-size:13px}
 .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
-.stat{text-align:center;background:var(--soft);border-radius:16px;padding:20px 12px}.stat b{display:block;font-family:D;font-weight:700;font-size:34px;color:var(--a);line-height:1}.stat span{font-size:12px;color:var(--muted)}
+.stat{text-align:center;background:var(--soft);border-radius:16px;padding:20px 12px;transition:transform .3s}.stat:hover{transform:scale(1.05)}
+.stat b{display:block;font-family:D;font-weight:700;font-size:30px;color:var(--a);line-height:1}.stat span{font-size:12px;color:var(--muted)}
 
-.film{overflow-x:auto;display:flex;gap:14px;padding:0 24px 20px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
-.film::-webkit-scrollbar{height:6px}.film::-webkit-scrollbar-track{background:var(--soft);border-radius:3px}.film::-webkit-scrollbar-thumb{background:var(--a);border-radius:3px}
-.film-frame{flex:0 0 320px;scroll-snap-align:start;border-radius:20px;overflow:hidden;box-shadow:0 12px 28px -10px rgba(32,22,12,.12);position:relative}
-.film-frame img{width:100%;height:280px;object-fit:cover;transition:transform .5s}.film-frame:hover img{transform:scale(1.04)}
-.film-frame .cap{position:absolute;bottom:0;left:0;right:0;padding:16px 20px;background:linear-gradient(transparent,rgba(32,22,12,.6));color:#fff;font-size:13px;font-weight:600}
+/* ══ GALLERY: film strip scroll ══ */
+.gal-strip{display:flex;gap:14px;overflow-x:auto;padding:0 24px 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}.gal-strip::-webkit-scrollbar{display:none}
+.gal-frame{flex-shrink:0;width:280px;height:340px;border-radius:20px;overflow:hidden;scroll-snap-align:start;position:relative;background:var(--soft)}
+.gal-frame img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .4s;filter:saturate(.9)}.gal-frame:hover img{transform:scale(1.06);filter:saturate(1.1)}
+.gal-frame::after{content:"";position:absolute;inset:0;border:1px solid rgba(194,112,26,.1);border-radius:20px}
 
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;text-align:center}
-.step-circle{width:72px;height:72px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin:0 auto 16px;font-family:D;font-weight:700;font-size:28px;color:var(--a);border:2px solid var(--line);transition:background .3s,color .3s}
-.step:hover .step-circle{background:var(--a);color:#fff}
-.step h4{font-family:D;font-weight:700;font-size:20px;margin-bottom:8px}
-.step p{color:var(--muted);font-size:14.5px;max-width:240px;margin:0 auto}
+/* ══ STEPS: horizontal with connecting line ══ */
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
+.steps-grid::before{content:"";position:absolute;top:35px;left:60px;right:60px;height:2px;background:linear-gradient(90deg,var(--a),var(--a2),var(--a))}
+.step{text-align:center;position:relative;z-index:1}
+.step-circle{width:70px;height:70px;border-radius:50%;background:var(--bg);border:3px solid var(--a);display:grid;place-items:center;margin:0 auto 20px;font-family:D;font-weight:700;font-size:24px;color:var(--a);transition:all .4s}
+.step:hover .step-circle{background:var(--a);color:#fff;transform:scale(1.1);box-shadow:0 8px 24px -6px rgba(194,112,26,.4)}
+.step h4{font-family:D;font-weight:700;font-size:20px;margin-bottom:6px}.step p{color:var(--muted);font-size:14.5px;max-width:220px;margin:0 auto}
 
-.visit-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
-.vbox{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:40px}
-.vbox h3{font-family:D;font-weight:700;font-size:28px;margin-bottom:20px}
-.vrow{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px dashed var(--line);font-size:15px}.vrow span:first-child{color:var(--muted)}.vrow:last-of-type{border-bottom:0}
-.vbox .btn{width:100%;justify-content:center;margin-top:24px}
-.vmap{border-radius:20px;overflow:hidden;border:1px solid var(--line);min-height:400px}.vmap iframe{width:100%;height:100%;min-height:400px;border:0}
+/* ══ VISIT ══ */
+.visit-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px}
+.vbox{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:40px}
+.vbox h3{font-family:D;font-weight:700;font-size:28px;margin-bottom:24px}
+.vrow{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px dashed var(--line);font-size:15px;transition:padding-left .3s}.vrow:hover{padding-left:8px}
+.vrow span:first-child{color:var(--muted)}.vrow:last-of-type{border-bottom:0}
+.vmap{border-radius:24px;overflow:hidden;border:1px solid var(--line);min-height:400px}.vmap iframe{width:100%;height:100%;min-height:400px;border:0}
 
+/* ══ CTA ══ */
 .cta-sec{background:var(--a2);border-radius:24px;padding:80px 60px;text-align:center;position:relative;overflow:hidden}
-.cta-sec::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(194,112,26,.15),transparent 60%)}
-.cta-sec h2{color:#fff;max-width:560px;margin:0 auto 28px}.cta-sec h2 em{color:#E8C97E}
-.cta-sec .btn{background:#fff;color:var(--ink)}
+.cta-sec::before{content:"";position:absolute;width:400px;height:400px;border-radius:50%;background:var(--a);filter:blur(120px);opacity:.15;top:-120px;right:-80px;animation:glowMove 7s ease-in-out infinite alternate}
+.cta-sec::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:#fff;filter:blur(100px);opacity:.05;bottom:-80px;left:-60px;animation:glowMove 9s ease-in-out infinite alternate-reverse}
+@keyframes glowMove{0%{transform:translate(0,0)}100%{transform:translate(30px,-20px)}}
+.cta-sec h2{color:#fff;max-width:520px;margin:0 auto 28px;position:relative;z-index:1}
+.cta-sec .btn{background:#fff;color:var(--ink);position:relative;z-index:1;box-shadow:0 12px 32px -10px rgba(0,0,0,.2)}.cta-sec .btn:hover{box-shadow:0 16px 40px -10px rgba(0,0,0,.3)}
 
-footer{border-top:1px solid var(--line);padding:28px 0;margin-top:80px}footer .w{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px 0;margin-top:80px}footer .w{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
 
-.fab{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.3)}.fab svg{width:28px;height:28px;fill:#fff}
+.fab{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.3);transition:transform .3s}.fab:hover{transform:scale(1.1)}.fab svg{width:28px;height:28px;fill:#fff}
 
-.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
+.rv-l{opacity:0;transform:translateX(-40px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}.rv-l.in{opacity:1;transform:none}
+.rv-r{opacity:0;transform:translateX(40px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}.rv-r.in{opacity:1;transform:none}
+.stagger .rv:nth-child(1){transition-delay:.05s}.stagger .rv:nth-child(2){transition-delay:.15s}.stagger .rv:nth-child(3){transition-delay:.25s}
 
 @media(max-width:900px){
-header{padding:12px 20px}.logo-sub{display:none}.nav-pill{display:none}
-.hero{grid-template-columns:1fr;padding:120px 24px 60px;gap:24px}.hero-imgs{max-width:400px;margin:0 auto}
-.hero-img-float{right:-10px;bottom:-24px;width:50%}
-.menu-cards{grid-template-columns:1fr}
-.about-layout{grid-template-columns:1fr;gap:28px}.about-img img{height:280px}
-.film-frame{flex:0 0 260px}.film-frame img{height:220px}
-.steps{grid-template-columns:1fr;gap:20px}
+header{padding:14px 20px}.nav-link{display:none}
+.hero{min-height:85vh}
+.svc-grid{grid-template-columns:1fr}.svc-img{height:220px}
+.about-grid{grid-template-columns:1fr;gap:28px}.about-img .main img{height:300px}.counter-badge{right:10px;top:-10px;width:80px;height:80px}.counter-badge b{font-size:24px}
+.gal-frame{width:220px;height:260px}
+.steps-grid{grid-template-columns:1fr;gap:20px}.steps-grid::before{display:none}
 .visit-grid{grid-template-columns:1fr}
 section{padding:70px 0}.cta-sec{padding:50px 24px;border-radius:16px}
-.hop-deco{display:none}
+.deco{display:none}
 }
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.badge-track{animation:none}}
+@media(prefers-reduced-motion:reduce){.rv,.rv-l,.rv-r{opacity:1;transform:none;transition:none}.bubble{animation:none}}
 </style></head><body>
 
-<div class="pbar"><b>Prévia criada pela VERO</b> para Mosaic Cervejas Especiais · válida até 18/12/2026 · itens com ◆ dependem de confirmação · fotos ilustrativas</div>
+<!-- Floating bubbles -->
+<div class="bubbles" id="bubbles"></div>
 
-<header>
-<div style="display:flex;align-items:baseline;gap:4px">
-<a class="logo" href="#">Mosaic<em>.</em></a>
-<span class="logo-sub">Cervejas especiais</span>
-</div>
+<div class="pbar"><b>Prévia criada pela VERO</b> para Mosaic Cervejas · válida até 18/12/2026 · itens com ◆ dependem de confirmação · fotos ilustrativas</div>
+
+<header id="hdr">
+<a class="logo" href="#"><span class="logo-icon">M</span>Mosaic</a>
 <div class="nav-r">
-<a class="nav-pill" href="#rotulos">Rótulos</a>
+<a class="nav-link" href="#rotulos">Rótulos</a>
+<a class="nav-link" href="#sobre">Sobre</a>
+<a class="nav-link" href="#visite">Local</a>
 <a class="hcta" data-wa="Olá! Vim pelo site e quero saber dos rótulos disponíveis." href="#">Ver rótulos</a>
 </div>
 </header>
 
-<section class="hero">
-<div class="hop-deco" style="right:5%;top:20%;width:140px"><svg viewBox="0 0 80 120"><ellipse cx="40" cy="50" rx="22" ry="30"/><ellipse cx="40" cy="40" rx="18" ry="24"/><ellipse cx="40" cy="30" rx="14" ry="18"/><path d="M40 80V115"/><path d="M34 90L28 100"/><path d="M46 90L52 100"/></svg></div>
-<div class="hop-deco" style="left:2%;bottom:8%;width:80px"><svg viewBox="0 0 50 120"><path d="M25 115V30"/><ellipse cx="25" cy="26" rx="6" ry="12"/><ellipse cx="16" cy="40" rx="5" ry="10" transform="rotate(-20 16 40)"/><ellipse cx="34" cy="40" rx="5" ry="10" transform="rotate(20 34 40)"/><ellipse cx="14" cy="58" rx="5" ry="10" transform="rotate(-25 14 58)"/><ellipse cx="36" cy="58" rx="5" ry="10" transform="rotate(25 36 58)"/></svg></div>
+<!-- Decorative hops -->
+<div class="deco sway" style="top:30%;right:3%;width:80px"><svg viewBox="0 0 80 100"><ellipse cx="40" cy="30" rx="18" ry="22"/><ellipse cx="25" cy="50" rx="14" ry="18"/><ellipse cx="55" cy="50" rx="14" ry="18"/><ellipse cx="40" cy="65" rx="16" ry="20"/><path d="M40 85V100" stroke="currentColor" stroke-width="2" fill="none"/></svg></div>
+<div class="deco" style="bottom:25%;left:2%;width:60px"><svg viewBox="0 0 60 100"><path d="M30 100V10" stroke="currentColor" stroke-width="2" fill="none"/><path d="M30 60L10 40M30 50L50 30M30 35L15 20M30 25L45 10" stroke="currentColor" stroke-width="2" fill="none"/></svg></div>
 
-<div class="hero-txt rv">
-<div class="ey"><svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26Z"/></svg>4,8 ★ · 73 avaliações</div>
-<h1>Mais de <em>70 rótulos</em> esperando por você.</h1>
-<p class="sub">Cervejas especiais em lata e na torneira, para levar ou beber aqui. Pergunte o que chegou de novo pelo WhatsApp.</p>
+<!-- ═══ HERO: centered dramatic ═══ -->
+<section class="hero">
+<div class="hero-bg"><img src="https://images.unsplash.com/photo-1774109049275-6b6fa2f7cd4a?auto=format&fit=crop&w=1600&q=80" alt="Torneiras de chope" fetchpriority="high"></div>
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<div class="badge">Shopping Multiplus · Sudoeste</div>
+<h1><span class="txt-reveal"><span style="animation-delay:.4s">Mais de</span></span> <span class="txt-reveal"><span style="animation-delay:.6s"><em>70 rótulos</em></span></span> <span class="txt-reveal"><span style="animation-delay:.8s">esperando por você.</span></span></h1>
+<p class="sub">Cervejas especiais em lata e na torneira, para levar ou beber aqui. Pergunte o que chegou de novo.</p>
 <div class="ctas">
-<a class="btn btn-p" data-wa="Olá! Vim pelo site e quero saber dos rótulos disponíveis." href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Pedir pelo WhatsApp</a>
-<a class="btn btn-s" href="tel:+5561982015454">Ligar</a>
+<a class="btn btn-p" data-wa="Olá! Vim pelo site e quero saber dos rótulos disponíveis." href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .2-3.3-.7c-2.8-1.1-4.6-4-4.7-4.1s-1.1-1.5-1.1-2.9.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6s.8 1.3 1.7 2.1c1.2 1 2.2 1.4 2.5 1.5s.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Ver rótulos</a>
+<a class="btn btn-o" href="tel:+5561982015454">Ligar</a>
 </div>
-</div>
-<div class="hero-imgs rv">
-<div class="hero-img-main"><img src="https://images.unsplash.com/photo-1687771454203-97d0b08bbeb2?auto=format&fit=crop&w=800&q=80" alt="Copos de degustação" fetchpriority="high"></div>
-<div class="hero-img-float"><img src="https://images.unsplash.com/photo-1764146275574-00ec68c1fe9e?auto=format&fit=crop&w=500&q=80" alt="Cerveja âmbar"></div>
 </div>
 </section>
 
-<div class="badge-bar">
-<div class="badge-track">
-<span>70+ rótulos</span><span>Torneira e latas</span><span>4,8 ★ · 73 avaliações</span><span>Shopping Multiplus</span><span>Sudoeste · Brasília</span>
-<span>70+ rótulos</span><span>Torneira e latas</span><span>4,8 ★ · 73 avaliações</span><span>Shopping Multiplus</span><span>Sudoeste · Brasília</span>
+<!-- Wave divider -->
+<div class="wave"><svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path d="M0 20C240 0 480 40 720 20S1200 0 1440 20V40H0Z"/></svg></div>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="rotulos" style="background:var(--paper)"><div class="w">
+<div class="rv" style="text-align:center"><span class="stag" style="justify-content:center">Rótulos</span>
+<h2>O que tem na <em>casa</em></h2>
+<p class="sdesc" style="margin-left:auto;margin-right:auto">Do chope artesanal às latas importadas, tem cerveja pra todo gosto.</p></div>
+
+<div class="svc-grid stagger">
+<div class="svc-card rv">
+<div class="svc-num">1</div>
+<div class="svc-img"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1774109049275-6b6fa2f7cd4a?auto=format&fit=crop&w=500&q=75" alt="Torneiras de chope"></div>
+<div class="svc-body"><h3>Na torneira</h3><p>Chopes especiais servidos na hora, com rodízio de estilos.</p><p class="note">◆ rótulos da semana a confirmar</p><a class="lk" data-wa="Olá! Quais chopes estão na torneira hoje?" href="#">Pedir →</a></div>
+</div>
+<div class="svc-card rv">
+<div class="svc-num">2</div>
+<div class="svc-img"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1627627045944-a6171e94783a?auto=format&fit=crop&w=500&q=75" alt="Garrafa de cerveja"></div>
+<div class="svc-body"><h3>Latas para levar</h3><p>Seleção de cervejas nacionais e importadas para levar pra casa.</p><a class="lk" data-wa="Olá! Quero saber das latas para levar." href="#">Pedir →</a></div>
+</div>
+<div class="svc-card rv">
+<div class="svc-num">3</div>
+<div class="svc-img"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1613412596744-93641adbb8e6?auto=format&fit=crop&w=500&q=75" alt="Taça de cerveja escura"></div>
+<div class="svc-body"><h3>Degustação</h3><p>Prove estilos diferentes e descubra a sua favorita.</p><p class="note">◆ a confirmar</p><a class="lk" data-wa="Olá! Quero saber da degustação." href="#">Pedir →</a></div>
 </div>
 </div>
 
-<section id="rotulos"><div class="w">
-<div class="rv" style="text-align:center"><span class="stag">Rótulos</span>
-<h2>Uma cerveja para cada <em>momento</em></h2>
-<p class="sdesc" style="margin:0 auto 48px">Do lager leve à IPA mais lupulada: a gente te ajuda a escolher.</p></div>
-
-<div class="menu-cards">
-<div class="mc rv">
-<div class="mc-img"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1774109049275-6b6fa2f7cd4a?auto=format&fit=crop&w=600&q=75" alt="Torneiras de chope"></div>
-<div class="mc-body"><h3>Na torneira</h3><p>Chopes especiais servidos na hora, com rodízio de estilos.</p><p class="note">◆ rótulos da semana a confirmar</p><a class="lk" data-wa="Olá! Quais chopes estão na torneira hoje?" href="#">Perguntar <svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" stroke="currentColor" fill="none" stroke-width="2"/></svg></a></div>
+<div class="tags rv">
+<span class="tag">IPA</span><span class="tag">Lager</span><span class="tag">Stout</span><span class="tag">Sour</span><span class="tag">Pilsen</span><span class="tag">Weiss</span><span class="tag">Amber</span><span class="tag">Porter</span>
 </div>
-<div class="mc rv">
-<div class="mc-img"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1627627045944-a6171e94783a?auto=format&fit=crop&w=600&q=75" alt="Garrafa de cerveja"></div>
-<div class="mc-body"><h3>Latas para levar</h3><p>Seleção de cervejas nacionais e importadas para levar pra casa.</p><a class="lk" data-wa="Olá! Quero saber das latas para levar." href="#">Perguntar <svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" stroke="currentColor" fill="none" stroke-width="2"/></svg></a></div>
-</div>
-<div class="mc rv">
-<div class="mc-img"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1613412596744-93641adbb8e6?auto=format&fit=crop&w=600&q=75" alt="Taça de cerveja escura"></div>
-<div class="mc-body"><h3>Degustação</h3><p>Prove estilos diferentes e descubra a sua favorita.</p><p class="note">◆ a confirmar</p><a class="lk" data-wa="Olá! Quero saber da degustação." href="#">Perguntar <svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" stroke="currentColor" fill="none" stroke-width="2"/></svg></a></div>
-</div>
-</div>
-
-<div class="style-tags rv"><span>IPA</span><span>Lager</span><span>Stout</span><span>Sour</span><span>Nacionais e importadas</span></div>
 </div></section>
 
+<div class="wave wave-down"><svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path d="M0 20C240 0 480 40 720 20S1200 0 1440 20V40H0Z"/></svg></div>
+
+<!-- ═══ ABOUT ═══ -->
 <section id="sobre"><div class="w">
-<div class="about-layout">
-<div class="about-img rv">
-<img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1649798511342-b468e770c222?auto=format&fit=crop&w=700&q=75" alt="Servindo chope">
-<div class="badge-float">70+ rótulos</div>
+<div class="about-grid">
+<div class="about-img rv-l">
+<div class="main"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1627627045944-a6171e94783a?auto=format&fit=crop&w=600&q=75" alt="Cervejas"></div>
+<div class="counter-badge"><b id="ctr">70</b><span>rótulos</span></div>
 </div>
-<div class="about-txt rv">
+<div class="about-txt rv-r">
 <span class="stag">Sobre</span>
 <h2>O point da cerveja no <em>Sudoeste</em></h2>
 <p>A Mosaic reúne mais de 70 rótulos de cervejas especiais no Shopping Multiplus. Os clientes dão nota 4,8.</p>
-<p class="about-note">◆ história, horários e fotos reais a confirmar</p>
-<div class="stat-row">
-<div class="stat"><b>70+</b><span>rótulos</span></div>
-<div class="stat"><b>4,8</b><span>nota média</span></div>
-<div class="stat"><b>73</b><span>avaliações</span></div>
+<p style="color:var(--a);font-weight:600;font-size:13px">◆ história e fotos reais a confirmar</p>
+<div class="stat-row stagger">
+<div class="stat rv"><b>70+</b><span>rótulos</span></div>
+<div class="stat rv"><b>4,8</b><span>nota média</span></div>
+<div class="stat rv"><b>73</b><span>avaliações</span></div>
 </div>
 </div>
 </div>
 </div></section>
 
-<section><div class="w rv">
-<span class="stag">No balcão</span>
-<h2 style="margin-bottom:32px">Copo <em>cheio</em></h2>
+<!-- ═══ GALLERY ═══ -->
+<section><div class="w">
+<div class="rv"><span class="stag">Na casa ◆</span><h2>Clima de <em>boteco</em> premium</h2></div>
 </div>
-<div class="film rv">
-<div class="film-frame"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1710757753582-205287ce872d?auto=format&fit=crop&w=500&q=75" alt="Copo de cerveja na mesa"><div class="cap">Na mesa</div></div>
-<div class="film-frame"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1649798584143-11549c12a7ea?auto=format&fit=crop&w=500&q=75" alt="Homem com copo de cerveja"><div class="cap">Pra curtir</div></div>
-<div class="film-frame"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1764146275574-00ec68c1fe9e?auto=format&fit=crop&w=500&q=75" alt="Cerveja âmbar"><div class="cap">Âmbar na medida</div></div>
-<div class="film-frame"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1687771454203-97d0b08bbeb2?auto=format&fit=crop&w=500&q=75" alt="Copos de degustação"><div class="cap">Degustação</div></div>
+<div class="gal-strip rv">
+<div class="gal-frame"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1774109049275-6b6fa2f7cd4a?auto=format&fit=crop&w=400&q=75" alt="Torneiras"></div>
+<div class="gal-frame"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1627627045944-a6171e94783a?auto=format&fit=crop&w=400&q=75" alt="Garrafa"></div>
+<div class="gal-frame"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1613412596744-93641adbb8e6?auto=format&fit=crop&w=400&q=75" alt="Taça"></div>
+<div class="gal-frame"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1774109049275-6b6fa2f7cd4a?auto=format&fit=crop&w=400&q=75" alt="Ambiente"></div>
 </div>
-<p style="text-align:center;color:var(--muted);font-size:12px;margin-top:12px;font-style:italic">◆ fotos ilustrativas — no site final entram fotos reais da loja</p>
+<p style="text-align:center;color:var(--muted);font-size:12px;margin-top:12px;font-style:italic">◆ fotos ilustrativas — no site final entram fotos reais</p>
 </section>
 
+<!-- ═══ STEPS ═══ -->
 <section><div class="w">
-<div class="rv" style="text-align:center"><span class="stag">Como funciona</span>
-<h2>Peça em <em>1 mensagem</em></h2></div>
-<div class="steps rv">
-<div class="step"><div class="step-circle">1</div><h4>Chame no WhatsApp</h4><p>Pergunte os rótulos da semana.</p></div>
-<div class="step"><div class="step-circle">2</div><h4>Escolha a sua</h4><p>A gente indica pelo seu gosto.</p></div>
-<div class="step"><div class="step-circle">3</div><h4>Retire ou beba aqui</h4><p>No Shopping Multiplus, Sudoeste.</p></div>
+<div class="rv" style="text-align:center"><span class="stag" style="justify-content:center">Como funciona</span><h2>Sua cerveja em <em>3 passos</em></h2></div>
+<div class="steps-grid stagger">
+<div class="step rv"><div class="step-circle">1</div><h4>Chame no WhatsApp</h4><p>Pergunte os rótulos da semana.</p></div>
+<div class="step rv"><div class="step-circle">2</div><h4>Escolha a sua</h4><p>A gente indica pelo seu gosto.</p></div>
+<div class="step rv"><div class="step-circle">3</div><h4>Retire ou beba aqui</h4><p>No Shopping Multiplus, Sudoeste.</p></div>
 </div>
 </div></section>
 
+<!-- ═══ VISIT ═══ -->
 <section id="visite"><div class="w">
 <div class="rv"><span class="stag">Visite</span><h2>No <em>Sudoeste</em></h2></div>
 <div class="visit-grid">
-<div class="vmap rv"><iframe title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Shopping+Multiplus+SQSW+101+Sudoeste+Brasilia&output=embed"></iframe></div>
-<div class="vbox rv">
+<div class="vbox rv-l">
 <h3>Mosaic Cervejas</h3>
 <div class="vrow"><span>Endereço</span><span>Shopping Multiplus, SQSW 101</span></div>
 <div class="vrow"><span>Região</span><span>Sudoeste · Brasília</span></div>
 <div class="vrow"><span>WhatsApp</span><span>(61) 98201-5454</span></div>
-<div class="vrow"><span>Horários</span><span style="color:var(--a);font-weight:700;font-size:13px">◆ a confirmar</span></div>
-<a class="btn btn-p" style="width:100%;justify-content:center;margin-top:20px" data-wa="Olá! Vim pelo site e quero saber dos rótulos disponíveis." href="#"><svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Pedir pelo WhatsApp</a>
+<div class="vrow"><span>Horários</span><span style="color:var(--a);font-weight:600;font-size:13px">◆ a confirmar</span></div>
+<a class="btn btn-p" style="width:100%;justify-content:center;margin-top:24px" data-wa="Olá! Vim pelo site e quero saber dos rótulos disponíveis." href="#"><svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .2-3.3-.7c-2.8-1.1-4.6-4-4.7-4.1s-1.1-1.5-1.1-2.9.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6s.8 1.3 1.7 2.1c1.2 1 2.2 1.4 2.5 1.5s.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Ver rótulos</a>
 </div>
+<div class="vmap rv-r"><iframe title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Shopping+Multiplus+SQSW+101+Sudoeste+Brasilia&output=embed"></iframe></div>
 </div>
 </div></section>
 
+<!-- ═══ CTA ═══ -->
 <section><div class="w">
 <div class="cta-sec rv">
-<h2>Bora conhecer o <em>rótulo novo</em>?</h2>
-<a class="btn" style="background:#fff;color:var(--ink)" data-wa="Olá! Vim pelo site e quero saber dos rótulos disponíveis." href="#">Chamar no WhatsApp</a>
+<h2>Sua <em>próxima cerveja</em> está aqui.</h2>
+<a class="btn" data-wa="Olá! Vim pelo site e quero saber dos rótulos disponíveis." href="#">Pedir pelo WhatsApp</a>
 </div>
 </div></section>
 
 <footer><div class="w"><span>© 2026 Mosaic Cervejas Especiais · Brasília/DF</span><span>Prévia desenvolvida pela VERO</span></div></footer>
 
-<a class="fab" aria-label="WhatsApp" data-wa="Olá! Vim pelo site e quero saber dos rótulos disponíveis." href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg></a>
+<a class="fab" aria-label="WhatsApp" data-wa="Olá! Vim pelo site e quero saber dos rótulos disponíveis." href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .2-3.3-.7c-2.8-1.1-4.6-4-4.7-4.1s-1.1-1.5-1.1-2.9.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6s.8 1.3 1.7 2.1c1.2 1 2.2 1.4 2.5 1.5s.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg></a>
 
 <script>
 const W='5561982015454';
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+W+'?text='+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener'});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const hdr=document.getElementById('hdr');
+window.addEventListener('scroll',()=>{hdr.classList.toggle('scrolled',scrollY>60)},{passive:true});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el=>io.observe(el));
+
+/* Bubbles */
+const bc=document.getElementById('bubbles');
+for(let i=0;i<12;i++){const b=document.createElement('div');b.className='bubble';const s=Math.random()*10+4;b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${Math.random()*10+8}s;animation-delay:${Math.random()*6}s`;bc.appendChild(b)}
+
+/* Counter animation */
+document.querySelectorAll('.stat b,.counter-badge b').forEach(el=>{
+const txt=el.textContent.trim();const m=txt.match(/^([\d,.]+)/);if(!m)return;
+const target=parseFloat(m[1].replace(',','.'));const suffix=txt.replace(m[1],'');const comma=m[1].includes(',');
+let counted=false;
+const cio=new IntersectionObserver(([e])=>{if(e.isIntersecting&&!counted){counted=true;cio.unobserve(el);
+let t0=performance.now();const dur=1400;
+(function step(now){const p=Math.min((now-t0)/dur,1);const ease=1-Math.pow(1-p,3);
+const v=ease*target;el.textContent=(comma?v.toFixed(1).replace('.',','):Math.round(v))+suffix;
+if(p<1)requestAnimationFrame(step)})(t0)}},{threshold:.5});cio.observe(el)});
 </script>
 </body></html>

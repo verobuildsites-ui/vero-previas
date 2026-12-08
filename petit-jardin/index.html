@@ -11,256 +11,340 @@
 @font-face{font-family:S;src:url(assets/manrope-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:S;src:url(assets/manrope-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 
-/* ═══ PETIT JARDIN: ORGANIC BOTANICAL EDITORIAL ═══ */
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#F5F6EF;--paper:#FFFFFF;--a:#3F6B3A;--a2:#E7A46A;--soft:#E3EAD8;--ink:#18221A;--muted:#5B6659;--line:rgba(24,34,26,.08)}
+:root{--bg:#F5F6EF;--paper:#FFFFFF;--a:#3F6B3A;--a2:#E7A46A;--soft:#E3EAD8;--ink:#18221A;--muted:#5B6659;--line:rgba(24,34,26,.07);--leaf:rgba(63,107,58,.06)}
 html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font-family:S,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
 
-.pbar{background:var(--a);color:#fff;text-align:center;padding:8px 16px;font-size:12px;font-weight:500;letter-spacing:.02em}.pbar b{color:var(--a2)}
+/* ══ BG: leaf-dappled light + floating leaves ══ */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(ellipse at 15% 20%,rgba(63,107,58,.04),transparent 45%),
+  radial-gradient(ellipse at 85% 75%,rgba(231,164,106,.04),transparent 45%),
+  radial-gradient(circle at 50% 50%,rgba(227,234,216,.3),transparent 70%)}
+.leaves{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.leaf{position:absolute;opacity:0;animation:leafFall linear infinite}
+@keyframes leafFall{0%{transform:translateY(-5vh) rotate(0) scale(.8);opacity:0}8%{opacity:.06}60%{opacity:.04}100%{transform:translateY(105vh) rotate(360deg) scale(1);opacity:0}}
 
-/* ── Header: organic, left-aligned with leaf motif ── */
-header{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 40px;display:flex;align-items:center;justify-content:space-between;background:rgba(245,246,239,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.logo{font-family:D;font-weight:700;font-size:28px;display:flex;align-items:center;gap:8px}.logo em{color:var(--a);font-style:italic}
-.logo svg{width:22px;height:22px;fill:var(--a)}
+.pbar{position:relative;z-index:2;background:var(--a);color:#fff;text-align:center;padding:8px 16px;font-size:12px;font-weight:500;letter-spacing:.02em}.pbar b{color:var(--a2)}
+
+/* ══ Header ══ */
+header{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 40px;display:flex;align-items:center;justify-content:space-between;transition:all .5s}
+header.scrolled{background:rgba(245,246,239,.92);backdrop-filter:blur(20px);box-shadow:0 4px 20px rgba(24,34,26,.04);padding:14px 40px}
+.logo{font-family:D;font-weight:700;font-size:28px;color:var(--a)}.logo em{color:var(--a2);font-style:italic}
 .nav-r{display:flex;align-items:center;gap:14px}
-.nav-link{font-size:14px;color:var(--muted);font-weight:500;transition:color .3s}.nav-link:hover{color:var(--a)}
-.hcta{background:var(--a);color:#fff;padding:12px 28px;border-radius:999px;font-size:14px;font-weight:600;transition:transform .2s;box-shadow:0 8px 20px -10px rgba(63,107,58,.3)}.hcta:hover{transform:translateY(-2px)}
+.nav-link{font-size:14px;color:var(--muted);font-weight:500;transition:color .3s;position:relative}.nav-link:hover{color:var(--a)}
+.nav-link::after{content:"";position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:var(--a);transition:width .3s}.nav-link:hover::after{width:100%}
+.hcta{background:var(--a);color:#fff;padding:12px 28px;border-radius:999px;font-size:14px;font-weight:600;transition:all .3s;box-shadow:0 6px 20px -6px rgba(63,107,58,.3)}.hcta:hover{transform:translateY(-2px);box-shadow:0 10px 28px -6px rgba(63,107,58,.4)}
 
-/* ── Hero: full-width image with overlaid text panel ── */
-.hero{position:relative;min-height:85vh;display:flex;align-items:center;overflow:hidden}
-.hero-bg{position:absolute;inset:0}.hero-bg img{width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(245,246,239,.92) 0%,rgba(245,246,239,.7) 45%,transparent 70%)}
-.hero-content{position:relative;z-index:2;padding:0 60px;max-width:580px}
-.hero .ey{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--a);font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:10px}
-.hero .ey svg{width:16px;height:16px;fill:var(--a)}
-h1{font-family:D;font-weight:700;font-size:clamp(48px,6vw,88px);line-height:.95;letter-spacing:-.01em;margin-bottom:20px}h1 em{color:var(--a);font-style:italic}
-.hero .sub{font-size:18px;color:var(--muted);max-width:380px;margin-bottom:32px;line-height:1.5}
+/* ══ HERO: asymmetric 2-col with offset overlapping images ══ */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;z-index:1;padding:120px 0 80px}
+.hero .w{display:grid;grid-template-columns:.52fr .48fr;gap:40px;align-items:center}
+.hero-txt .ey{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--a);font-weight:600;margin-bottom:24px;display:flex;align-items:center;gap:10px}
+.hero-txt .ey::before{content:"";width:28px;height:1px;background:var(--a)}
+h1{font-family:D;font-weight:700;font-size:clamp(42px,5.5vw,80px);line-height:.95;color:var(--ink);margin-bottom:20px;font-style:italic}
+h1 em{color:var(--a);font-style:italic}
+.hero-txt .sub{font-size:17px;color:var(--muted);margin-bottom:32px;line-height:1.6;max-width:400px}
 .ctas{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,filter .2s}
-.btn-p{background:var(--a);color:#fff;box-shadow:0 12px 24px -10px rgba(63,107,58,.35)}.btn-p:hover{transform:translateY(-2px);filter:brightness(1.1)}
-.btn-w{background:var(--a2);color:var(--ink);box-shadow:0 12px 24px -10px rgba(231,164,106,.3)}.btn-w:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 32px;border-radius:999px;font-weight:600;font-size:15px;transition:all .3s}
+.btn-p{background:var(--a);color:#fff;box-shadow:0 12px 24px -10px rgba(63,107,58,.35)}.btn-p:hover{transform:translateY(-3px);box-shadow:0 16px 32px -10px rgba(63,107,58,.45)}
+.btn-o{border:1.5px solid var(--a);color:var(--a)}.btn-o:hover{background:var(--a);color:#fff;transform:translateY(-3px)}
 .btn svg{width:18px;height:18px}
 
-/* Botanical illustrations */
-.ilu{position:absolute;pointer-events:none;opacity:.06;z-index:0}
-.ilu svg{width:100%;height:100%;stroke:var(--a);fill:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+/* Hero images: stacked offset composition */
+.hero-imgs{position:relative;height:520px}
+.hero-imgs .img-main{position:absolute;top:0;right:0;width:75%;height:380px;border-radius:180px 180px 22px 22px;overflow:hidden;box-shadow:0 24px 48px -12px rgba(24,34,26,.12)}
+.hero-imgs .img-main img{width:100%;height:100%;object-fit:cover;animation:softZoom 18s ease-in-out infinite alternate}
+@keyframes softZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+.hero-imgs .img-sm{position:absolute;bottom:0;left:0;width:55%;height:220px;border-radius:22px;overflow:hidden;box-shadow:0 16px 36px -8px rgba(24,34,26,.1);border:4px solid var(--bg);z-index:2}
+.hero-imgs .img-sm img{width:100%;height:100%;object-fit:cover}
+/* Decorative circle */
+.hero-imgs::before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;border:1.5px solid var(--a);opacity:.12;top:60%;right:5%;animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.12}50%{transform:scale(1.08);opacity:.06}}
+/* Badge */
+.hero-badge{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;background:var(--paper);border-radius:50%;width:90px;height:90px;display:grid;place-items:center;box-shadow:0 8px 24px -6px rgba(24,34,26,.1);animation:floatBadge 5s ease-in-out infinite}
+@keyframes floatBadge{0%,100%{transform:translate(-50%,-50%) translateY(0)}50%{transform:translate(-50%,-50%) translateY(-8px)}}
+.hero-badge span{font-family:D;font-weight:700;font-size:11px;text-align:center;color:var(--a);line-height:1.2;font-style:italic}
 
-/* ── Trust strip ── */
-.trust-strip{padding:32px 0;border-bottom:1px solid var(--line)}
-.trust-grid{display:flex;justify-content:center;gap:50px;flex-wrap:wrap}
-.trust-item{text-align:center}.trust-item b{display:block;font-family:D;font-weight:700;font-size:30px;color:var(--a);line-height:1}.trust-item span{font-size:12px;color:var(--muted)}
+/* ══ Trust pills ══ */
+.trust-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;padding:30px 0;position:relative;z-index:1}
+.trust-pill{padding:10px 22px;background:var(--soft);border-radius:999px;font-size:13px;color:var(--a);font-weight:600;transition:all .3s}.trust-pill:hover{background:var(--a);color:#fff;transform:translateY(-3px)}
 
-/* ── Section styling ── */
-.w{max-width:1100px;margin:0 auto;padding:0 24px}
-section{padding:100px 0}
-.stag{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--a);font-weight:700;margin-bottom:14px}
-h2{font-family:D;font-weight:700;font-size:clamp(34px,4.5vw,56px);line-height:1.05;margin-bottom:14px}h2 em{color:var(--a);font-style:italic}
-.sdesc{color:var(--muted);max-width:440px;font-size:16px;margin-bottom:48px}
+/* ══ Sections ══ */
+.w{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+section{padding:110px 0;position:relative}
+.stag{font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:var(--a2);font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.stag::before{content:"";width:28px;height:1px;background:var(--a2)}
+h2{font-family:D;font-weight:700;font-size:clamp(34px,4.5vw,54px);line-height:1.05;font-style:italic;margin-bottom:16px}h2 em{color:var(--a)}
+.sdesc{color:var(--muted);max-width:440px;font-size:16px;margin-bottom:56px}
 
-/* ── Services: organic "shelf" cards ── */
-.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.shelf-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .4s,box-shadow .4s;position:relative}.shelf-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px -14px rgba(24,34,26,.12)}
-.shelf-img{height:240px;overflow:hidden;border-radius:180px 180px 22px 22px}.shelf-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.shelf-card:hover .shelf-img img{transform:scale(1.05)}
-.shelf-body{padding:24px 22px 28px;text-align:center}
-.shelf-body h3{font-family:D;font-weight:700;font-size:24px;margin-bottom:8px}
-.shelf-body p{color:var(--muted);font-size:14.5px;margin-bottom:4px}
-.shelf-body .note{color:var(--a2);font-weight:700;font-size:12px}
-.shelf-body .lk{display:inline-flex;align-items:center;gap:6px;margin-top:14px;color:var(--a);font-weight:700;font-size:14px;transition:gap .3s}.shelf-body .lk:hover{gap:12px}
+/* ══ SERVICES: horizontal cards with arch-top images ══ */
+.svc-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sc{background:var(--paper);border-radius:22px;overflow:hidden;border:1px solid var(--line);transition:transform .4s,box-shadow .4s}
+.sc:hover{transform:translateY(-6px);box-shadow:0 20px 40px -12px rgba(63,107,58,.1)}
+.sc-img{height:220px;overflow:hidden;border-radius:180px 180px 0 0;margin:12px 12px 0;position:relative}
+.sc-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.sc:hover .sc-img img{transform:scale(1.06)}
+.sc-body{padding:20px 24px 28px}
+.sc-body h3{font-family:D;font-weight:700;font-size:26px;font-style:italic;margin-bottom:8px}
+.sc-body p{color:var(--muted);font-size:15px;line-height:1.5;margin-bottom:6px}
+.sc-body .note{color:var(--a2);font-weight:600;font-size:12px}
+.sc-body .lk{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:var(--a);font-weight:600;font-size:14px;transition:gap .3s}.sc-body .lk:hover{gap:14px}
 
-/* ── About: narrative with offset image ── */
-.about-layout{display:grid;grid-template-columns:.55fr .45fr;gap:48px;align-items:center}
-.about-img{position:relative}.about-img .main{border-radius:180px 180px 22px 22px;overflow:hidden;box-shadow:0 20px 40px -14px rgba(24,34,26,.12)}.about-img .main img{width:100%;height:440px;object-fit:cover}
-.about-img .float{position:absolute;width:45%;right:-20px;bottom:-30px;border-radius:16px;overflow:hidden;box-shadow:0 12px 28px -10px rgba(24,34,26,.14);border:5px solid var(--bg);z-index:2}.about-img .float img{width:100%;height:160px;object-fit:cover}
-.about-txt{padding:20px 0}
-.about-txt p{color:var(--muted);font-size:17px;line-height:1.65;margin-bottom:14px}
-.about-txt .note{color:var(--a2);font-weight:700;font-size:13px}
+/* extras row */
+.extras{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px;justify-content:center}
+.ext{padding:8px 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--muted);transition:all .3s}.ext:hover{border-color:var(--a);color:var(--a);background:var(--soft)}
+
+/* ══ ABOUT: full-width card with organic shape ══ */
+.about-card{background:var(--paper);border-radius:28px;padding:60px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;position:relative;overflow:hidden;border:1px solid var(--line)}
+.about-card::before{content:"";position:absolute;width:400px;height:400px;border-radius:50%;background:var(--soft);filter:blur(80px);opacity:.5;top:-100px;right:-100px}
+.about-txt p{color:var(--muted);font-size:17px;line-height:1.7;margin-bottom:12px}
+.about-img{position:relative;border-radius:180px 180px 22px 22px;overflow:hidden;height:400px}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.about-img::after{content:"";position:absolute;inset:0;border:1px solid rgba(63,107,58,.08);border-radius:180px 180px 22px 22px}
 .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
-.stat{text-align:center;background:var(--soft);border-radius:16px;padding:20px 12px}.stat b{display:block;font-family:D;font-weight:700;font-size:30px;color:var(--a);line-height:1}.stat span{font-size:12px;color:var(--muted)}
+.stat{background:var(--soft);border-radius:16px;padding:20px 12px;text-align:center;transition:transform .3s}.stat:hover{transform:translateY(-4px)}
+.stat b{display:block;font-family:D;font-weight:700;font-size:32px;color:var(--a);line-height:1;font-style:italic}.stat span{font-size:12px;color:var(--muted)}
 
-/* ── Gallery: organic masonry ── */
-.gal{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:200px 200px;gap:12px}
-.gal>div{border-radius:16px;overflow:hidden;background:var(--soft)}.gal>div:first-child{grid-row:span 2;border-radius:180px 180px 16px 16px}
-.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.gal>div:hover img{transform:scale(1.04)}
+/* ══ GALLERY: masonry-style with 2 large + 2 small ══ */
+.gal-mosaic{display:grid;grid-template-columns:1.2fr .8fr;grid-template-rows:200px 200px;gap:14px}
+.gal-mosaic>div{border-radius:22px;overflow:hidden;position:relative;background:var(--soft)}
+.gal-mosaic>div:first-child{grid-row:1/3}
+.gal-mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .7s;filter:saturate(.9)}.gal-mosaic>div:hover img{transform:scale(1.06);filter:saturate(1)}
+.gal-mosaic>div::after{content:"";position:absolute;inset:0;border:1px solid rgba(63,107,58,.06);border-radius:22px}
 
-/* ── Steps: leaf-numbered ── */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;text-align:center}
-.step-leaf{width:60px;height:60px;border-radius:50% 50% 50% 10px;background:var(--soft);display:grid;place-items:center;margin:0 auto 16px;font-family:D;font-weight:700;font-size:24px;color:var(--a);border:2px solid var(--line);transition:background .3s,color .3s}
-.step:hover .step-leaf{background:var(--a);color:#fff}
-.step h4{font-family:D;font-weight:700;font-size:20px;margin-bottom:6px}.step p{color:var(--muted);font-size:14.5px;max-width:220px;margin:0 auto}
+/* ══ STEPS: organic numbered circles ══ */
+.steps-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative}
+.steps-wrap::before{content:"";position:absolute;top:40px;left:60px;right:60px;height:2px;background:linear-gradient(90deg,var(--soft),var(--a),var(--a2),var(--soft))}
+.stp{text-align:center;position:relative;z-index:1}
+.stp-num{width:80px;height:80px;border-radius:50%;background:var(--paper);border:2px solid var(--soft);display:grid;place-items:center;margin:0 auto 20px;transition:all .4s;box-shadow:0 4px 16px -4px rgba(63,107,58,.08)}
+.stp-num span{font-family:D;font-weight:700;font-size:28px;color:var(--a);font-style:italic}
+.stp:hover .stp-num{background:var(--a);border-color:var(--a);transform:scale(1.1);box-shadow:0 12px 28px -8px rgba(63,107,58,.2)}.stp:hover .stp-num span{color:#fff}
+/* Leaf icon inside circle */
+.stp-num svg{width:18px;height:18px;fill:var(--a);position:absolute;bottom:-4px;right:-4px;opacity:.4}
+.stp h4{font-family:D;font-weight:700;font-size:22px;font-style:italic;margin-bottom:6px}.stp p{color:var(--muted);font-size:14.5px;max-width:220px;margin:0 auto}
 
-/* ── Visit ── */
-.visit-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:20px}
+/* ══ VISIT ══ */
+.visit-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px}
 .vbox{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:40px}
-.vbox h3{font-family:D;font-weight:700;font-size:28px;margin-bottom:20px}
-.vrow{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px dashed var(--line);font-size:15px}.vrow span:first-child{color:var(--muted)}.vrow:last-of-type{border-bottom:0}
-.vbox .btn{width:100%;justify-content:center;margin-top:24px}
+.vbox h3{font-family:D;font-weight:700;font-size:28px;font-style:italic;margin-bottom:24px}
+.vrow{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;transition:padding-left .3s}.vrow:hover{padding-left:8px}
+.vrow span:first-child{color:var(--muted)}.vrow:last-of-type{border-bottom:0}
 .vmap{border-radius:22px;overflow:hidden;border:1px solid var(--line);min-height:400px}.vmap iframe{width:100%;height:100%;min-height:400px;border:0}
 
-/* ── CTA section ── */
-.cta-sec{background:linear-gradient(135deg,var(--a),#2C4A28);border-radius:24px;padding:80px 60px;text-align:center;position:relative;overflow:hidden}
-.cta-sec::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,rgba(231,164,106,.15),transparent 50%)}
-.cta-sec h2{color:#fff;max-width:560px;margin:0 auto 28px}.cta-sec h2 em{color:var(--a2);font-style:italic}
-.cta-sec .btn{background:#fff;color:var(--ink)}
+/* ══ CTA ══ */
+.cta-sec{position:relative;border-radius:28px;padding:80px 60px;text-align:center;overflow:hidden;background:linear-gradient(135deg,var(--a) 0%,#2D5428 100%)}
+.cta-sec::before{content:"";position:absolute;width:350px;height:350px;border-radius:50%;background:var(--a2);filter:blur(120px);opacity:.18;bottom:-80px;left:-60px;animation:glowMove 8s ease-in-out infinite alternate}
+.cta-sec::after{content:"";position:absolute;width:250px;height:250px;border-radius:50%;background:rgba(255,255,255,.08);filter:blur(80px);top:-40px;right:-20px;animation:glowMove 8s ease-in-out infinite alternate-reverse}
+@keyframes glowMove{0%{transform:translate(0,0)}100%{transform:translate(25px,-20px)}}
+.cta-sec h2{color:#fff;font-style:italic;max-width:520px;margin:0 auto 28px;position:relative;z-index:1}.cta-sec h2 em{color:var(--a2)}
+.cta-sec .btn{background:#fff;color:var(--ink);position:relative;z-index:1}
 
-footer{border-top:1px solid var(--line);padding:28px 0;margin-top:80px}footer .w{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+/* ══ Decorative vine divider ══ */
+.vine-div{text-align:center;padding:20px 0;position:relative;z-index:1}
+.vine-div svg{width:200px;height:20px;fill:none;stroke:var(--a);stroke-width:1.5;opacity:.15}
 
-.fab{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.3)}.fab svg{width:28px;height:28px;fill:#fff}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px 0;margin-top:80px}footer .w{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
 
-.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+.fab{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.3);transition:transform .3s}.fab:hover{transform:scale(1.1)}.fab svg{width:28px;height:28px;fill:#fff}
+
+.rv{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
+.rv-l{opacity:0;transform:translateX(-40px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}.rv-l.in{opacity:1;transform:none}
+.rv-r{opacity:0;transform:translateX(40px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}.rv-r.in{opacity:1;transform:none}
+.stagger .rv:nth-child(1){transition-delay:.05s}.stagger .rv:nth-child(2){transition-delay:.15s}.stagger .rv:nth-child(3){transition-delay:.25s}
 
 @media(max-width:900px){
 header{padding:14px 20px}.nav-link{display:none}
-.hero{min-height:auto;padding-top:80px}.hero-bg{position:relative;height:300px}.hero::after{background:linear-gradient(0deg,var(--bg) 10%,rgba(245,246,239,.5) 60%,transparent)}.hero-content{padding:24px;max-width:100%}
-.hero{flex-direction:column}.hero-bg{position:relative;width:100%}
-.shelf{grid-template-columns:1fr}
-.about-layout{grid-template-columns:1fr;gap:28px}.about-img .main img{height:300px}.about-img .float{display:none}
-.gal{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px 180px}.gal>div:first-child{grid-row:span 1;grid-column:span 2;border-radius:16px}
-.steps{grid-template-columns:1fr;gap:20px}
+.hero .w{grid-template-columns:1fr;gap:24px}.hero-imgs{height:360px}.hero-imgs .img-main{width:70%}.hero-imgs .img-sm{width:50%;height:160px}
+.svc-cards{grid-template-columns:1fr}
+.about-card{grid-template-columns:1fr;padding:32px 24px;border-radius:20px}.about-img{height:280px}
+.gal-mosaic{grid-template-columns:1fr;grid-template-rows:auto}.gal-mosaic>div{height:220px!important}.gal-mosaic>div:first-child{grid-row:auto}
+.steps-wrap{grid-template-columns:1fr;gap:20px}.steps-wrap::before{display:none}
 .visit-grid{grid-template-columns:1fr}
 section{padding:70px 0}.cta-sec{padding:50px 24px;border-radius:16px}
-.ilu{display:none}
 }
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.rv,.rv-l,.rv-r{opacity:1;transform:none;transition:none}.hero-imgs .img-main img{animation:none}.leaf{animation:none}}
 </style></head><body>
+
+<!-- Floating leaves -->
+<div class="leaves" id="leaves"></div>
 
 <div class="pbar"><b>Prévia criada pela VERO</b> para Petit Jardin · válida até 18/12/2026 · itens com ◆ dependem de confirmação · fotos ilustrativas</div>
 
-<header>
-<a class="logo" href="#"><svg viewBox="0 0 24 24"><path d="M12 2C8 6 4 10 4 14C4 18.4 7.6 22 12 22C16.4 22 20 18.4 20 14C20 10 16 6 12 2Z" fill="currentColor" opacity=".8"/></svg><em>Petit</em> Jardin</a>
+<header id="hdr">
+<a class="logo" href="#">Petit <em>Jardin</em></a>
 <div class="nav-r">
-<a class="nav-link" href="#produtos">Produtos</a>
+<a class="nav-link" href="#plantas">Plantas</a>
 <a class="nav-link" href="#sobre">Sobre</a>
-<a class="hcta" data-wa="Olá! Vim pelo site e quero saber das plantas disponíveis." href="#">Ver plantas</a>
+<a class="nav-link" href="#visite">Local</a>
+<a class="hcta" data-wa="Olá! Vim pelo site e quero saber das plantas disponíveis." href="#">Pedir pelo WhatsApp</a>
 </div>
 </header>
 
-<!-- ═══ HERO: full image with text overlay ═══ -->
+<!-- ═══ HERO: asymmetric with offset images ═══ -->
 <section class="hero">
-<div class="hero-bg"><img src="https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=1600&q=80" alt="Plantas em vaso" fetchpriority="high"></div>
-<!-- Monstera leaf illustration -->
-<div class="ilu" style="right:4%;bottom:20%;width:140px"><svg viewBox="0 0 100 130"><path d="M50 125V60"/><path d="M50 60C50 60 20 50 10 25C5 14 15 5 30 10C40 13 50 25 50 25"/><path d="M50 60C50 60 80 50 90 25C95 14 85 5 70 10C60 13 50 25 50 25"/><path d="M30 40C38 38 44 42 50 50"/><path d="M70 40C62 38 56 42 50 50"/><path d="M25 25C35 28 42 35 46 44"/><path d="M75 25C65 28 58 35 54 44"/></svg></div>
-
-<div class="hero-content rv">
-<div class="ey"><svg viewBox="0 0 24 24"><path d="M12 2C8 6 4 10 4 14C4 18.4 7.6 22 12 22C16.4 22 20 18.4 20 14C20 10 16 6 12 2Z" fill="currentColor"/></svg>SCRN 714/715 · Asa Norte</div>
-<h1>Um verde que faz <em>bem.</em></h1>
-<p class="sub">Plantas, vasos e presentes verdes na Asa Norte. Peça pelo WhatsApp ou visite a loja.</p>
+<div class="w">
+<div class="hero-txt rv-l">
+<div class="ey">SCRN 714/715 · Asa Norte</div>
+<h1>Leve o <em>verde</em> para dentro de casa.</h1>
+<p class="sub">Plantas, vasos e cachepôs para deixar a casa e o escritório mais vivos. Mande uma mensagem e a gente te ajuda a escolher.</p>
 <div class="ctas">
-<a class="btn btn-p" data-wa="Olá! Vim pelo site e quero saber das plantas disponíveis." href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Pedir pelo WhatsApp</a>
-<a class="btn btn-w" href="tel:+5561981340723">Ligar</a>
+<a class="btn btn-p" data-wa="Olá! Vim pelo site e quero saber das plantas disponíveis." href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .2-3.3-.7c-2.8-1.1-4.6-4-4.7-4.1s-1.1-1.5-1.1-2.9.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6s.8 1.3 1.7 2.1c1.2 1 2.2 1.4 2.5 1.5s.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Pedir agora</a>
+<a class="btn btn-o" href="tel:+5561981340723">Ligar</a>
+</div>
+</div>
+<div class="hero-imgs rv-r">
+<div class="img-main"><img src="https://images.unsplash.com/photo-1601985705806-5b9a71f6004f?auto=format&fit=crop&w=600&q=80" alt="Vitrine com plantas" fetchpriority="high"></div>
+<div class="img-sm"><img src="https://images.unsplash.com/photo-1625740697475-0b22e749e9bd?auto=format&fit=crop&w=400&q=75" alt="Planta verde"></div>
+<div class="hero-badge"><span>Ajuda<br>para<br>escolher</span></div>
 </div>
 </div>
 </section>
 
-<!-- ═══ Trust strip ═══ -->
-<div class="trust-strip rv">
-<div class="trust-grid">
-<div class="trust-item"><b>Plantas</b><span>de interior e exterior</span></div>
-<div class="trust-item"><b>Vasos</b><span>e cachepôs</span></div>
-<div class="trust-item"><b>Asa Norte</b><span>SCRN 714/715</span></div>
-</div>
+<!-- Trust pills -->
+<div class="trust-row rv">
+<span class="trust-pill">Plantas e vasos</span>
+<span class="trust-pill">Cachepôs decorativos</span>
+<span class="trust-pill">Asa Norte 714/715</span>
 </div>
 
-<!-- ═══ SERVICES: organic shelf cards ═══ -->
-<section id="produtos"><div class="w">
-<div class="rv"><span class="stag">Produtos</span>
+<div class="vine-div"><svg viewBox="0 0 200 20"><path d="M0 10 Q25 2,50 10 T100 10 T150 10 T200 10" /></svg></div>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="plantas"><div class="w">
+<div class="rv"><span class="stag">Plantas</span>
 <h2>Verde para cada <em>cantinho</em></h2>
-<p class="sdesc">Da suculenta discreta à árvore de destaque, a gente ajuda a escolher.</p></div>
+<p class="sdesc">Conte o espaço e a luz que você tem: a gente indica a planta certa.</p></div>
 
-<div class="shelf">
-<div class="shelf-card rv">
-<div class="shelf-img"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=500&q=75" alt="Plantas variadas"></div>
-<div class="shelf-body"><h3>Plantas</h3><p>De interior e exterior, com orientação de cuidados.</p><a class="lk" data-wa="Olá! Quero ver as plantas disponíveis." href="#">Ver opções →</a></div>
+<div class="svc-cards stagger">
+<div class="sc rv">
+<div class="sc-img"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1773090861661-edf3069861eb?auto=format&fit=crop&w=500&q=75" alt="Plantas em prateleiras"></div>
+<div class="sc-body">
+<h3>Plantas</h3><p>Folhagens, suculentas e flores para cada tipo de luz.</p><p class="note">◆ catálogo e preços a confirmar</p>
+<a class="lk" data-wa="Olá! Quero saber das plantas disponíveis." href="#">Pedir →</a>
 </div>
-<div class="shelf-card rv">
-<div class="shelf-img"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=500&q=75" alt="Vasos decorativos"></div>
-<div class="shelf-body"><h3>Vasos e cachepôs</h3><p>Em cerâmica, barro e cimento, de vários tamanhos.</p><a class="lk" data-wa="Olá! Quero ver os vasos e cachepôs." href="#">Ver opções →</a></div>
 </div>
-<div class="shelf-card rv">
-<div class="shelf-img"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=500&q=75" alt="Presente verde"></div>
-<div class="shelf-body"><h3>Presentes verdes</h3><p>Kits prontos e arranjos para presentear.</p><p class="note">◆ a confirmar</p><a class="lk" data-wa="Olá! Quero saber dos presentes verdes." href="#">Ver opções →</a></div>
+
+<div class="sc rv">
+<div class="sc-img"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1613375772563-af532af5cef9?auto=format&fit=crop&w=500&q=75" alt="Vasos e cachepôs"></div>
+<div class="sc-body">
+<h3>Vasos e cachepôs</h3><p>Peças decorativas para combinar com o seu ambiente.</p>
+<a class="lk" data-wa="Olá! Quero saber dos vasos e cachepôs." href="#">Pedir →</a>
 </div>
+</div>
+
+<div class="sc rv">
+<div class="sc-img"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1693086913434-96cb7f64729e?auto=format&fit=crop&w=500&q=75" alt="Sala com plantas"></div>
+<div class="sc-body">
+<h3>Presentes verdes</h3><p>Uma planta é um presente que dura: montamos com carinho.</p><p class="note">◆ a confirmar</p>
+<a class="lk" data-wa="Olá! Quero montar um presente com plantas." href="#">Pedir →</a>
+</div>
+</div>
+</div>
+
+<div class="extras rv">
+<span class="ext">Folhagens</span><span class="ext">Suculentas</span><span class="ext">Flores</span><span class="ext">Vasos</span><span class="ext">Cachepôs</span>
 </div>
 </div></section>
 
+<div class="vine-div"><svg viewBox="0 0 200 20"><path d="M0 10 Q25 18,50 10 T100 10 T150 10 T200 10" /></svg></div>
+
 <!-- ═══ ABOUT ═══ -->
 <section id="sobre"><div class="w">
-<div class="about-layout">
-<div class="about-txt rv">
+<div class="about-card rv">
+<div class="about-txt">
 <span class="stag">Sobre</span>
-<h2>Verde na <em>Asa Norte</em></h2>
-<p>A Petit Jardin fica na SCRN 714/715, Bloco H, e oferece plantas, vasos e presentes verdes para quem quer mais natureza em casa ou no escritório.</p>
-<p class="note" style="color:var(--a2);font-weight:700;font-size:13px">◆ história, horários e fotos reais a confirmar</p>
-<div class="stat-row">
-<div class="stat"><b>714</b><span>SCRN · Asa Norte</span></div>
-<div class="stat"><b>3+</b><span>categorias</span></div>
-<div class="stat"><b>WhatsApp</b><span>atendimento</span></div>
+<h2>Um pequeno <em>jardim</em> na Asa Norte</h2>
+<p>A Petit Jardin reúne plantas, vasos e cachepôs na 714/715 Norte, com atendimento que ajuda cada cliente a escolher a planta certa para o seu espaço.</p>
+<p style="color:var(--a2);font-weight:600;font-size:13px">◆ história, horários e fotos reais a confirmar</p>
+<div class="stat-row stagger">
+<div class="stat rv"><b>Muitas</b><span>espécies ◆</span></div>
+<div class="stat rv"><b>Vasos</b><span>e cachepôs</span></div>
+<div class="stat rv"><b>1</b><span>mensagem para pedir</span></div>
 </div>
 </div>
-<div class="about-img rv">
-<div class="main"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=600&q=75" alt="Vaso com planta"></div>
-<div class="float"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=400&q=75" alt="Arranjo verde"></div>
-</div>
+<div class="about-img rv-r"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1774446931753-5c28039f1a41?auto=format&fit=crop&w=500&q=75" alt="Estufa com plantas"></div>
 </div>
 </div></section>
 
 <!-- ═══ GALLERY ═══ -->
 <section><div class="w">
-<div class="rv"><span class="stag">Na loja ◆</span><h2>Natureza em <em>casa</em></h2></div>
-<div class="gal rv">
-<div><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=600&q=75" alt="Plantas"></div>
-<div><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=400&q=75" alt="Vasos"></div>
-<div><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=400&q=75" alt="Presente verde"></div>
-<div><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1463936575829-25148e1db1b8?auto=format&fit=crop&w=400&q=75" alt="Planta decorativa"></div>
+<div class="rv"><span class="stag">Na loja ◆</span><h2>Cheio de <em>vida</em></h2></div>
+<div class="gal-mosaic rv">
+<div style="grid-row:1/3"><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1763792207507-de48ef19c217?auto=format&fit=crop&w=600&q=75" alt="Sala com plantas"></div>
+<div><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1760243875202-33362e231a38?auto=format&fit=crop&w=400&q=75" alt="Fachada com plantas"></div>
+<div><img crossorigin="anonymous" loading="lazy" src="https://images.unsplash.com/photo-1713998595322-3611914833b6?auto=format&fit=crop&w=400&q=75" alt="Folha verde"></div>
 </div>
-<p style="text-align:center;color:var(--muted);font-size:12px;margin-top:12px;font-style:italic">◆ fotos ilustrativas — no site final entram fotos reais da loja</p>
+<p style="text-align:center;color:var(--muted);font-size:12px;margin-top:12px;font-style:italic">◆ fotos ilustrativas — no site final entram fotos reais</p>
 </div></section>
 
 <!-- ═══ STEPS ═══ -->
 <section><div class="w">
-<div class="rv"><span class="stag">Como funciona</span>
-<h2>Sua planta em <em>3 passos</em></h2></div>
-<div class="steps rv">
-<div class="step"><div class="step-leaf">1</div><h4>Chame no WhatsApp</h4><p>Diga o que procura ou peça sugestões.</p></div>
-<div class="step"><div class="step-leaf">2</div><h4>Escolha a planta</h4><p>A gente envia fotos e valores.</p></div>
-<div class="step"><div class="step-leaf">3</div><h4>Retire na loja</h4><p>SCRN 714/715, Bloco H, Asa Norte.</p></div>
+<div class="rv" style="text-align:center"><span class="stag" style="justify-content:center">Como funciona</span><h2>Pedir é <em>simples</em></h2></div>
+<div class="steps-wrap stagger">
+<div class="stp rv"><div class="stp-num"><span>1</span></div><h4>Chame no WhatsApp</h4><p>Conte o espaço e a luz.</p></div>
+<div class="stp rv"><div class="stp-num"><span>2</span></div><h4>Receba sugestões</h4><p>Fotos e valores das opções.</p></div>
+<div class="stp rv"><div class="stp-num"><span>3</span></div><h4>Retire na loja</h4><p>Na 714/715 Norte ◆</p></div>
 </div>
 </div></section>
 
+<div class="vine-div"><svg viewBox="0 0 200 20"><path d="M0 10 Q25 2,50 10 T100 10 T150 10 T200 10" /></svg></div>
+
 <!-- ═══ VISIT ═══ -->
 <section id="visite"><div class="w">
-<div class="rv"><span class="stag">Visite</span><h2>Na <em>Asa Norte</em></h2></div>
+<div class="rv"><span class="stag">Visite</span><h2>Na <em>714/715 Norte</em></h2></div>
 <div class="visit-grid">
-<div class="vbox rv">
+<div class="vbox rv-l">
 <h3>Petit Jardin</h3>
 <div class="vrow"><span>Endereço</span><span>SCRN 714/715, Bloco H</span></div>
 <div class="vrow"><span>Região</span><span>Asa Norte · Brasília</span></div>
 <div class="vrow"><span>WhatsApp</span><span>(61) 98134-0723</span></div>
-<div class="vrow"><span>Horários</span><span style="color:var(--a2);font-weight:700;font-size:13px">◆ a confirmar</span></div>
-<a class="btn btn-p" style="width:100%;justify-content:center;margin-top:20px" data-wa="Olá! Vim pelo site e quero saber das plantas disponíveis." href="#"><svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Pedir pelo WhatsApp</a>
+<div class="vrow"><span>Horários</span><span style="color:var(--a2);font-weight:600;font-size:13px">◆ a confirmar</span></div>
+<a class="btn btn-p" style="width:100%;justify-content:center;margin-top:24px" data-wa="Olá! Vim pelo site e quero saber das plantas disponíveis." href="#"><svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .2-3.3-.7c-2.8-1.1-4.6-4-4.7-4.1s-1.1-1.5-1.1-2.9.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6s.8 1.3 1.7 2.1c1.2 1 2.2 1.4 2.5 1.5s.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Pedir pelo WhatsApp</a>
 </div>
-<div class="vmap rv"><iframe title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=SCRN+714+715+Bloco+H+Asa+Norte+Brasilia&output=embed"></iframe></div>
+<div class="vmap rv-r"><iframe title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=SCRN+714+715+Bloco+H+Asa+Norte+Brasilia&output=embed"></iframe></div>
 </div>
 </div></section>
 
 <!-- ═══ CTA ═══ -->
 <section><div class="w">
 <div class="cta-sec rv">
-<!-- Leaf SVG -->
-<div class="ilu" style="left:-20px;top:-20px;width:140px;opacity:.1"><svg viewBox="0 0 100 130"><path d="M50 125V60" stroke="#fff"/><path d="M50 60C50 60 20 50 10 25C5 14 15 5 30 10C40 13 50 25 50 25" stroke="#fff"/><path d="M50 60C50 60 80 50 90 25C95 14 85 5 70 10C60 13 50 25 50 25" stroke="#fff"/></svg></div>
-<h2>Traga mais <em>verde</em> pra sua vida.</h2>
-<a class="btn" style="background:#fff;color:var(--ink)" data-wa="Olá! Vim pelo site e quero saber das plantas disponíveis." href="#">Chamar no WhatsApp</a>
+<h2>Sua casa merece <em>mais verde</em>.</h2>
+<a class="btn" data-wa="Olá! Vim pelo site e quero saber das plantas disponíveis." href="#">Pedir pelo WhatsApp</a>
 </div>
 </div></section>
 
 <footer><div class="w"><span>© 2026 Petit Jardin · Brasília/DF</span><span>Prévia desenvolvida pela VERO</span></div></footer>
 
-<a class="fab" aria-label="WhatsApp" data-wa="Olá! Vim pelo site e quero saber das plantas disponíveis." href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg></a>
+<a class="fab" aria-label="WhatsApp" data-wa="Olá! Vim pelo site e quero saber das plantas disponíveis." href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .2-3.3-.7c-2.8-1.1-4.6-4-4.7-4.1s-1.1-1.5-1.1-2.9.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6s.8 1.3 1.7 2.1c1.2 1 2.2 1.4 2.5 1.5s.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg></a>
 
 <script>
 const W='5561981340723';
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+W+'?text='+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener'});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const hdr=document.getElementById('hdr');
+window.addEventListener('scroll',()=>{hdr.classList.toggle('scrolled',scrollY>60)},{passive:true});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el=>io.observe(el));
+
+/* Floating leaves */
+const lc=document.getElementById('leaves');
+const leafSvgs=['🍃','🌿','☘️','🌱'];
+for(let i=0;i<8;i++){const l=document.createElement('div');l.className='leaf';l.textContent=leafSvgs[i%4];l.style.cssText=`left:${Math.random()*100}%;font-size:${Math.random()*14+14}px;animation-duration:${Math.random()*15+12}s;animation-delay:${Math.random()*10}s`;lc.appendChild(l)}
+
+/* Counter animation */
+document.querySelectorAll('.stat b').forEach(el=>{
+const txt=el.textContent.trim();const m=txt.match(/^([\d,.]+)/);if(!m)return;
+const target=parseFloat(m[1].replace(',','.'));const suffix=txt.replace(m[1],'');const comma=m[1].includes(',');
+let counted=false;
+const cio=new IntersectionObserver(([e])=>{if(e.isIntersecting&&!counted){counted=true;cio.unobserve(el);
+let t0=performance.now();const dur=1000;
+(function step(now){const p=Math.min((now-t0)/dur,1);const ease=1-Math.pow(1-p,3);
+const v=ease*target;el.textContent=(comma?v.toFixed(1).replace('.',','):Math.round(v))+suffix;
+if(p<1)requestAnimationFrame(step)})(t0)}},{threshold:.5});cio.observe(el)});
+
+/* Parallax on hero main image */
+const hm=document.querySelector('.hero-imgs .img-main img');
+if(hm&&matchMedia('(min-width:901px)').matches){
+window.addEventListener('scroll',()=>{if(scrollY<window.innerHeight)hm.style.transform='scale('+(1+scrollY*.00006)+') translateY('+scrollY*.06+'px)'},{passive:true})}
 </script>
 </body></html>
