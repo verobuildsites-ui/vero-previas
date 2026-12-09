@@ -72,24 +72,33 @@ h1{font-family:var(--disp);font-weight:600;font-size:clamp(44px,5.5vw,80px);line
 /* ── EYEBROW GLOBAL ── */
 .eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--a);font-weight:700}
 
-/* ── MENU HIGHLIGHTS — overlapping cards on marble texture ── */
+/* ── MENU FULL ── */
 section{padding:100px 0;position:relative}
 .head{margin-bottom:56px}
 .head-row{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
 h2{font-family:var(--disp);font-weight:600;font-size:clamp(36px,4.5vw,58px);line-height:1.04;margin-top:14px}h2 em{color:var(--a);font-style:italic}
 .head p{max-width:440px;color:var(--muted);font-size:16px;line-height:1.7}
 
-.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
-.menu-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;transition:transform .4s ease,box-shadow .4s ease}
-.menu-card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -20px rgba(200,117,51,.12)}
-.menu-card .im{overflow:hidden;position:relative;min-height:240px}
-.menu-card .im img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}.menu-card:hover .im img{transform:scale(1.06)}
-.menu-card .bd{padding:36px 32px;display:flex;flex-direction:column;justify-content:center}
-.menu-card h3{font-family:var(--disp);font-weight:600;font-size:26px;line-height:1.15;margin-bottom:10px}
-.menu-card p{color:var(--muted);font-size:15px;line-height:1.65}
-.menu-card .price{font-family:var(--disp);font-weight:600;font-size:22px;color:var(--a);margin-top:14px}
-.menu-card .lk{display:inline-block;margin-top:16px;font-weight:700;font-size:14px;text-decoration:none;color:var(--a);letter-spacing:.02em}
-.extras{margin-top:32px;display:flex;flex-wrap:wrap;gap:10px;list-style:none;justify-content:center}.extras li{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:10px 22px;font-size:14px;font-weight:600;transition:border-color .3s,background .3s}.extras li:hover{border-color:var(--a);background:rgba(200,117,51,.06)}
+/* Menu tabs */
+.menu-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px;justify-content:center}
+.menu-tabs button{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px 24px;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .3s}
+.menu-tabs button.active,.menu-tabs button:hover{background:var(--a);color:#fff;border-color:var(--a)}
+.menu-panel{display:none}.menu-panel.active{display:block}
+
+/* Menu category */
+.menu-cat{margin-bottom:48px}
+.menu-cat h3{font-family:var(--disp);font-weight:600;font-size:28px;color:var(--a2);margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.menu-list{display:flex;flex-direction:column;gap:4px}
+.menu-item{display:grid;grid-template-columns:1fr auto;gap:16px;padding:16px 20px;border-radius:8px;transition:background .3s}
+.menu-item:hover{background:rgba(200,117,51,.04)}
+.menu-item h4{font-family:var(--disp);font-weight:600;font-size:19px;line-height:1.3}
+.menu-item .desc{color:var(--muted);font-size:13.5px;line-height:1.55;margin-top:4px;max-width:600px}
+.menu-item .pr{font-family:var(--disp);font-weight:600;font-size:20px;color:var(--a);white-space:nowrap;padding-top:2px}
+/* drink grid for beverages */
+.drink-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.drink-row{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-radius:6px;font-size:14.5px;transition:background .3s}
+.drink-row:hover{background:rgba(200,117,51,.04)}
+.drink-row span:last-child{font-family:var(--disp);font-weight:600;color:var(--a);font-size:16px}
 
 /* ── ABOUT — full-width image with text overlay ── */
 .about{position:relative;overflow:hidden;padding:0}
@@ -213,34 +222,216 @@ section{padding:72px 0}.cta-banner{padding:48px 24px}
 <!-- Branch divider -->
 <div class="branch-div" aria-hidden="true"><svg viewBox="0 0 200 20"><path d="M0 10 Q50 2 100 10 Q150 18 200 10" stroke-width=".7"/><ellipse cx="80" cy="7" rx="6" ry="3" transform="rotate(-10 80 7)" stroke-width=".5"/><ellipse cx="120" cy="13" rx="6" ry="3" transform="rotate(10 120 13)" stroke-width=".5"/><circle cx="100" cy="10" r="2" fill="#C87533" opacity=".3"/></svg></div>
 
-<!-- ═══ CARDÁPIO DESTAQUES ═══ -->
+<!-- ═══ CARDÁPIO COMPLETO ═══ -->
 <section id="cardapio">
 <div class="wrap">
 <div class="head rv"><div class="head-row"><div><span class="eyebrow">Cardápio</span><h2>Pratos que contam <em>histórias</em></h2></div><p>Cozinha italiana moderna com ingredientes selecionados e técnicas que valorizam cada sabor.</p></div></div>
-<div class="menu-grid stagger">
 
-<div class="menu-card rv" style="--i:0">
-<div class="im"><img loading="lazy" src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=600&q=75" alt="Triangolini de bacalhau"></div>
-<div class="bd"><h3>Triangolini de Bacalhau</h3><p>Massa fresca recheada com bacalhau desfiado, finalizada com azeite trufado e ervas frescas.</p><span class="price">◆ R$ 87</span><a class="lk" href="#visite">Reservar →</a></div>
+<div class="menu-tabs rv" role="tablist">
+<button class="active" onclick="showTab('comida')" role="tab">Menu</button>
+<button onclick="showTab('drinks')" role="tab">Carta de Drinks</button>
+<button onclick="showTab('bebidas')" role="tab">Bebidas &amp; Destilados</button>
 </div>
 
-<div class="menu-card rv" style="--i:1">
-<div class="im"><img loading="lazy" src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=600&q=75" alt="Nhoque frito com pomodoro"></div>
-<div class="bd"><h3>Nhoque Frito</h3><p>Nhoque crocante com molho pomodoro artesanal e parmesão reggiano ralado na hora.</p><span class="price">◆ R$ 48</span><a class="lk" href="#visite">Reservar →</a></div>
+<!-- ══ TAB: MENU (COMIDA) ══ -->
+<div class="menu-panel active" id="tab-comida">
+
+<div class="menu-cat rv">
+<h3>Antipasti</h3>
+<div class="menu-list">
+<div class="menu-item"><div><h4>Pane Italiano della Casa</h4><div class="desc">Pães artesanais de fermentação natural (clássico e cacau) com manteiga noisette, flor de sal e pasta da casa.</div></div><div class="pr">R$ 26</div></div>
+<div class="menu-item"><div><h4>Burrata Cremosa</h4><div class="desc">Burrata com tomatinhos assados, presunto de Parma, redução balsâmica e pesto de brócolis.</div></div><div class="pr">R$ 84</div></div>
+<div class="menu-item"><div><h4>Sfoglia al Brie e Prosciutto di Parma</h4><div class="desc">Massa folhada crocante com brie, presunto de Parma e mel trufado.</div></div><div class="pr">R$ 62</div></div>
+<div class="menu-item"><div><h4>Bruschetta al Caprino e Pera al Vino</h4><div class="desc">Pão de cacau tostado com queijo de cabra cremoso, pera ao vinho, pistache crocante e mel trufado.</div></div><div class="pr">R$ 59</div></div>
+<div class="menu-item"><div><h4>Selezione di Salumi</h4><div class="desc">Seleção de embutidos artesanais com azeitonas e geleia de laranja.</div></div><div class="pr">R$ 89</div></div>
+<div class="menu-item"><div><h4>Carpaccio di Barbabietola</h4><div class="desc">Carpaccio de beterraba com raspas de limão siciliano, queijo de cabra e pistache crocante.</div></div><div class="pr">R$ 49</div></div>
+<div class="menu-item"><div><h4>Carpaccio di Manzo al Parmigiano Tartufato</h4><div class="desc">Finas fatias de filé mignon com creme de parmesão trufado e tuile de manjericão.</div></div><div class="pr">R$ 89</div></div>
+<div class="menu-item"><div><h4>Tartare di Manzo</h4><div class="desc">Filé mignon cortado à faca com mostarda Dijon, alcaparras, cebola roxa, azeite, ervas frescas e gema caramelizada. Servido com pão italiano.</div></div><div class="pr">R$ 79</div></div>
+<div class="menu-item"><div><h4>Gnocchi Fritti al Pomodoro</h4><div class="desc">Nhoque frito com molho pomodoro e parmesão.</div></div><div class="pr">R$ 48</div></div>
+<div class="menu-item"><div><h4>Polenta Cremosa al Ragù</h4><div class="desc">Polenta cremosa com ragú de linguiça artesanal e fonduta de parmesão.</div></div><div class="pr">R$ 62</div></div>
+</div></div>
+
+<div class="menu-cat rv">
+<h3>Pasta Fresca</h3>
+<div class="menu-list">
+<div class="menu-item"><div><h4>Spaghetti alla Chitarra Nero Profondo Mare</h4><div class="desc">Spaghetti negro com frutos do mar, salteados em vinho branco com molho de tomate.</div></div><div class="pr">R$ 132</div></div>
+<div class="menu-item"><div><h4>Paccheri ai Funghi Porcini e Polpo</h4><div class="desc">Paccheri com creme de funghi porcini e polvo.</div></div><div class="pr">R$ 129</div></div>
+<div class="menu-item"><div><h4>Spaghetti alla Carbonara Tartufata</h4><div class="desc">Carbonara com creme de gema, parmesão, pancetta e trufas negras.</div></div><div class="pr">R$ 79</div></div>
+<div class="menu-item"><div><h4>Triangolini Neri Ripieni di Baccalà</h4><div class="desc">Massa fresca negra recheada com bacalhau, creme de parmesão, brócolis e tapenade de azeitona preta.</div></div><div class="pr">R$ 87</div></div>
+<div class="menu-item"><div><h4>Ravioli d'Anatra</h4><div class="desc">Ravioli de pato com creme de abóbora e queijo de ovelha.</div></div><div class="pr">R$ 89</div></div>
+<div class="menu-item"><div><h4>Pappardelle Verde alla Stracciatella e Pomodoro</h4><div class="desc">Pappardelle verde com molho de tomate, stracciatella cremosa e fonduta de parmesão.</div></div><div class="pr">R$ 74</div></div>
+<div class="menu-item"><div><h4>Gnocchi di Patate alla Fonduta di Parmigiano e Ragù di Ossobuco</h4><div class="desc">Nhoque de batata em fonduta de parmesão com ragú de ossobuco cozido lentamente.</div></div><div class="pr">R$ 85</div></div>
+<div class="menu-item"><div><h4>Lasagna della Nonna</h4><div class="desc">Massa verde com bolonhesa, mozzarella de búfala, bechamel e parmesão gratinado.</div></div><div class="pr">R$ 79</div></div>
+</div></div>
+
+<div class="menu-cat rv">
+<h3>Secondi</h3>
+<div class="menu-list">
+<div class="menu-item"><div><h4>Cotoletta alla Milanese con Stracciatella</h4><div class="desc">Cotoleta milanesa crocante com stracciatella, verdes, tomate e tagliolini na manteiga.</div></div><div class="pr">R$ 102</div></div>
+<div class="menu-item"><div><h4>Tournedos di Filetto ai Funghi</h4><div class="desc">Tournedo de filé com cremoso de cogumelos e ravioli de parmesão.</div></div><div class="pr">R$ 128</div></div>
+<div class="menu-item"><div><h4>Scaloppine di Filetto al Marsala</h4><div class="desc">Escalope de filé ao molho Marsala com risoto trufado.</div></div><div class="pr">R$ 118</div></div>
+<div class="menu-item"><div><h4>Stinco d'Agnello</h4><div class="desc">Pernil de cordeiro braseado com risoto de alho-poró e provolone de búfala.</div></div><div class="pr">R$ 124</div></div>
+<div class="menu-item"><div><h4>Branzino alla Griglia in Crosta di Erbe</h4><div class="desc">Robalo grelhado em crosta de ervas com risoto negro.</div></div><div class="pr">R$ 124</div></div>
+</div></div>
+
+<div class="menu-cat rv">
+<h3>Dolci</h3>
+<div class="menu-list">
+<div class="menu-item"><div><h4>Tiramisù Classico</h4><div class="desc">Creme de mascarpone, café e cacau.</div></div><div class="pr">R$ 42</div></div>
+<div class="menu-item"><div><h4>Cannoli Siciliani</h4><div class="desc">Cannoli crocante com ricota doce, pistache e chocolate.</div></div><div class="pr">R$ 39</div></div>
+<div class="menu-item"><div><h4>Crostata al Cioccolato e Gianduia</h4><div class="desc">Massa crocante com creme de chocolate-gianduia, praliné de avelã, flor de sal e sorbet de laranja.</div></div><div class="pr">R$ 42</div></div>
+<div class="menu-item"><div><h4>Gelato Artigianale</h4><div class="desc">Gelato artesanal com merengues crocantes, nos sabores selecionados da casa.</div></div><div class="pr">R$ 32</div></div>
+</div></div>
+
 </div>
 
-<div class="menu-card rv" style="--i:2">
-<div class="im"><img loading="lazy" src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=75" alt="Risoto cremoso"></div>
-<div class="bd"><h3>Risotos Autorais</h3><p>Risotos com técnicas clássicas e combinações criativas — do açafrão com polvo a sabores da estação.</p><span class="price">◆ a partir de R$ 65</span><a class="lk" href="#visite">Reservar →</a></div>
+<!-- ══ TAB: CARTA DE DRINKS ══ -->
+<div class="menu-panel" id="tab-drinks">
+
+<div class="menu-cat rv">
+<h3>Clássicos</h3>
+<div class="menu-list">
+<div class="menu-item"><div><h4>Aperol Spritz</h4><div class="desc">Aperol com espumante e soda.</div></div><div class="pr">R$ 46</div></div>
+<div class="menu-item"><div><h4>Bloody Mary</h4><div class="desc">Vodka com suco de tomate e limão, temperos e molho picante.</div></div><div class="pr">R$ 45</div></div>
+<div class="menu-item"><div><h4>Cosmopolitan</h4><div class="desc">Vodka, licor de laranja, cranberry e limão.</div></div><div class="pr">R$ 47</div></div>
+<div class="menu-item"><div><h4>Dry Martini</h4><div class="desc">Gin e vermute seco, guarnecido com azeitonas.</div></div><div class="pr">R$ 49</div></div>
+<div class="menu-item"><div><h4>Fitzgerald</h4><div class="desc">Gin, suco de limão siciliano, xarope simples e bitters.</div></div><div class="pr">R$ 48</div></div>
+<div class="menu-item"><div><h4>Gin Tônica Clássico</h4><div class="desc">Gin, água tônica e limão siciliano.</div></div><div class="pr">R$ 46</div></div>
+<div class="menu-item"><div><h4>Margarita</h4><div class="desc">Tequila, licor de laranja e suco de limão, com borda salgada.</div></div><div class="pr">R$ 47</div></div>
+<div class="menu-item"><div><h4>Moscow Mule</h4><div class="desc">Vodka, suco de limão, ginger ale e espuma de gengibre.</div></div><div class="pr">R$ 45</div></div>
+<div class="menu-item"><div><h4>Negroni</h4><div class="desc">Gin, Campari e vermute tinto doce.</div></div><div class="pr">R$ 49</div></div>
+<div class="menu-item"><div><h4>Penicillin</h4><div class="desc">Scotch blended, limão siciliano, mel e gengibre.</div></div><div class="pr">R$ 49</div></div>
+<div class="menu-item"><div><h4>Pisco Sour</h4><div class="desc">Pisco, suco de limão, xarope, emulsificante e bitters.</div></div><div class="pr">R$ 49</div></div>
+</div></div>
+
+<div class="menu-cat rv">
+<h3>Autorais</h3>
+<div class="menu-list">
+<div class="menu-item"><div><h4>Ape-Cointreau</h4><div class="desc">Aperol, licor de laranja e limonada pink.</div></div><div class="pr">R$ 49</div></div>
+<div class="menu-item"><div><h4>Aroma 43</h4><div class="desc">Licor 43 com infusão de limão.</div></div><div class="pr">consulte</div></div>
+<div class="menu-item"><div><h4>Gin Apple Green</h4><div class="desc">Gin, limão, hortelã, cordial de maçã verde e infusão cítrica gaseificada.</div></div><div class="pr">R$ 53</div></div>
+<div class="menu-item"><div><h4>Gin Grapefruit</h4><div class="desc">Gin, água tônica e suco de grapefruit.</div></div><div class="pr">R$ 50</div></div>
+<div class="menu-item"><div><h4>Solimões</h4><div class="desc">Vodka, infusão de caju, limão siciliano e rapadura macerada.</div></div><div class="pr">R$ 48</div></div>
+<div class="menu-item"><div><h4>Volare</h4><div class="desc">Vodka, infusão de maracujá e abacaxi, espuma de gengibre e flor de sal.</div></div><div class="pr">R$ 52</div></div>
+<div class="menu-item"><div><h4>Whisky Infuso</h4><div class="desc">Whisky infusionado com canela e maracujá, suco de abacaxi e tônica.</div></div><div class="pr">R$ 54</div></div>
+<div class="menu-item"><div><h4>Italian Rum</h4><div class="desc">Rum envelhecido, Aperol, xarope de maracujá, limão e espumante.</div></div><div class="pr">R$ 50</div></div>
+</div></div>
+
+<div class="menu-cat rv">
+<h3>Drinks Não Alcoólicos</h3>
+<div class="menu-list">
+<div class="menu-item"><div><h4>Dry Peterson</h4><div class="desc">Maracujá, morango, infusão de tamarindo, xarope de rosas e limão.</div></div><div class="pr">R$ 36</div></div>
+<div class="menu-item"><div><h4>Grape Refreshment</h4><div class="desc">Suco de uva, maracujá, hortelã, gengibre, limão e tônica.</div></div><div class="pr">R$ 34</div></div>
+<div class="menu-item"><div><h4>Italian Summer</h4><div class="desc">Melancia, hortelã, xarope de maracujá e limonada pink.</div></div><div class="pr">R$ 34</div></div>
+</div></div>
+
 </div>
 
-<div class="menu-card rv" style="--i:3">
-<div class="im"><img loading="lazy" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=75" alt="Carnes nobres"></div>
-<div class="bd"><h3>Carnes & Peixes</h3><p>Cortes selecionados e frutos do mar preparados com a assinatura do chef Ronny Peterson.</p><span class="price">◆ consulte</span><a class="lk" href="#visite">Reservar →</a></div>
-</div>
+<!-- ══ TAB: BEBIDAS & DESTILADOS ══ -->
+<div class="menu-panel" id="tab-bebidas">
+
+<div class="menu-cat rv"><h3>Cervejas</h3><div class="drink-grid">
+<div class="drink-row"><span>Cerppa Export</span><span>R$ 30</span></div>
+<div class="drink-row"><span>Heineken</span><span>R$ 22</span></div>
+<div class="drink-row"><span>Heineken Zero</span><span>R$ 22</span></div>
+<div class="drink-row"><span>Stella sem Glúten</span><span>R$ 24</span></div>
+</div></div>
+
+<div class="menu-cat rv"><h3>Cachaças</h3><div class="drink-grid">
+<div class="drink-row"><span>Espírito de Minas</span><span>R$ 30</span></div>
+<div class="drink-row"><span>Sagatiba</span><span>R$ 18</span></div>
+<div class="drink-row"><span>Ypióca 5 Chaves</span><span>R$ 42</span></div>
+</div></div>
+
+<div class="menu-cat rv"><h3>Tequila</h3><div class="drink-grid">
+<div class="drink-row"><span>1800 Reposado</span><span>R$ 78</span></div>
+<div class="drink-row"><span>1800 Silver</span><span>R$ 78</span></div>
+<div class="drink-row"><span>José Cuervo Oro</span><span>R$ 38</span></div>
+<div class="drink-row"><span>José Cuervo Prata</span><span>R$ 38</span></div>
+<div class="drink-row"><span>Maestro Dobel Diamante</span><span>R$ 98</span></div>
+</div></div>
+
+<div class="menu-cat rv"><h3>Cognac</h3><div class="drink-grid">
+<div class="drink-row"><span>Hennessy VS</span><span>R$ 82</span></div>
+<div class="drink-row"><span>Hennessy VSOP</span><span>R$ 110</span></div>
+</div></div>
+
+<div class="menu-cat rv"><h3>Rum</h3><div class="drink-grid">
+<div class="drink-row"><span>Havana Club 3 Anos</span><span>R$ 48</span></div>
+<div class="drink-row"><span>Zacapa 23</span><span>R$ 109</span></div>
+<div class="drink-row"><span>Zacapa XO</span><span>R$ 209</span></div>
+</div></div>
+
+<div class="menu-cat rv"><h3>Grappa</h3><div class="drink-grid">
+<div class="drink-row"><span>Grappa</span><span>R$ 69</span></div>
+</div></div>
+
+<div class="menu-cat rv"><h3>Licores</h3><div class="drink-grid">
+<div class="drink-row"><span>Amaretto Disaronno</span><span>R$ 65</span></div>
+<div class="drink-row"><span>Baileys</span><span>R$ 50</span></div>
+<div class="drink-row"><span>Cointreau</span><span>R$ 54</span></div>
+<div class="drink-row"><span>Drambuie</span><span>R$ 59</span></div>
+<div class="drink-row"><span>Frangelico</span><span>R$ 55</span></div>
+<div class="drink-row"><span>Licor 43</span><span>R$ 48</span></div>
+<div class="drink-row"><span>Limoncello (Villa Massa)</span><span>R$ 52</span></div>
+<div class="drink-row"><span>Peachtree</span><span>R$ 56</span></div>
+<div class="drink-row"><span>Pravda Espresso</span><span>R$ 59</span></div>
+</div></div>
+
+<div class="menu-cat rv"><h3>Whiskies — Blended Scotch</h3><div class="drink-grid">
+<div class="drink-row"><span>Buchanan's 12 Anos</span><span>R$ 46</span></div>
+<div class="drink-row"><span>Buchanan's 18 Anos</span><span>R$ 200</span></div>
+<div class="drink-row"><span>JW Black Label 12</span><span>R$ 42</span></div>
+<div class="drink-row"><span>JW Blue Label</span><span>R$ 196</span></div>
+<div class="drink-row"><span>JW Red Label</span><span>R$ 30</span></div>
+<div class="drink-row"><span>Old Parr 12 Anos</span><span>R$ 38</span></div>
+<div class="drink-row"><span>Old Parr 18 Anos</span><span>R$ 120</span></div>
+</div></div>
+
+<div class="menu-cat rv"><h3>Whisky — Single Malt</h3><div class="drink-grid">
+<div class="drink-row"><span>Glenlivet 15 Anos</span><span>R$ 150</span></div>
+<div class="drink-row"><span>Glenmorangie 12 Anos</span><span>R$ 94</span></div>
+<div class="drink-row"><span>Glenmorangie 15 Anos</span><span>R$ 128</span></div>
+</div></div>
+
+<div class="menu-cat rv"><h3>Whiskey — Bourbon</h3><div class="drink-grid">
+<div class="drink-row"><span>Buffalo Trace</span><span>R$ 50</span></div>
+<div class="drink-row"><span>Jack Daniel's</span><span>R$ 45</span></div>
+<div class="drink-row"><span>Wild Turkey 101</span><span>R$ 68</span></div>
+</div></div>
+
+<div class="menu-cat rv"><h3>Vodka</h3><div class="drink-grid">
+<div class="drink-row"><span>Absolut</span><span>R$ 58</span></div>
+<div class="drink-row"><span>Ketel One</span><span>R$ 48</span></div>
+<div class="drink-row"><span>Pravda</span><span>R$ 72</span></div>
+<div class="drink-row"><span>Smirnoff</span><span>R$ 34</span></div>
+</div></div>
+
+<div class="menu-cat rv"><h3>Gin</h3><div class="drink-grid">
+<div class="drink-row"><span>Buldogue</span><span>R$ 42</span></div>
+<div class="drink-row"><span>Tanqueray</span><span>R$ 48</span></div>
+</div></div>
+
+<div class="menu-cat rv"><h3>Bebidas sem Álcool</h3><div class="drink-grid">
+<div class="drink-row"><span>Água de Coco</span><span>R$ 17</span></div>
+<div class="drink-row"><span>Água Panna</span><span>R$ 41</span></div>
+<div class="drink-row"><span>Água Prata Mineral</span><span>R$ 14</span></div>
+<div class="drink-row"><span>Água S.Pellegrino</span><span>R$ 44</span></div>
+<div class="drink-row"><span>Água Tônica</span><span>R$ 18</span></div>
+<div class="drink-row"><span>Café Espresso</span><span>R$ 13</span></div>
+<div class="drink-row"><span>Café Descafeinado</span><span>R$ 13</span></div>
+<div class="drink-row"><span>Limonada Suíça</span><span>R$ 22</span></div>
+<div class="drink-row"><span>Red Bull</span><span>R$ 28</span></div>
+<div class="drink-row"><span>Refrigerantes</span><span>R$ 16</span></div>
+<div class="drink-row"><span>Soda Italiana Maçã Verde</span><span>R$ 30</span></div>
+<div class="drink-row"><span>Suco Frutas Vermelhas</span><span>R$ 28</span></div>
+<div class="drink-row"><span>Suco de Tomate Temperado</span><span>R$ 39</span></div>
+<div class="drink-row"><span>Suco de Uva</span><span>R$ 25</span></div>
+<div class="drink-row"><span>Suco Natural (laranja/limão)</span><span>R$ 17</span></div>
+</div></div>
 
 </div>
-<ul class="extras rv"><li>Massas Frescas ◆</li><li>Antepastos ◆</li><li>Carta de Vinhos ◆</li><li>Sobremesas ◆</li><li>Menu Compartilhar ◆</li></ul>
+
 </div>
 
 <!-- Olive bottle illustration -->
@@ -369,5 +560,8 @@ document.querySelectorAll('[data-to]').forEach(el=>cio.observe(el));
 
 /* ── Smooth scroll anchors ── */
 document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}})});
+
+/* ── Menu tabs ── */
+function showTab(id){document.querySelectorAll('.menu-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.menu-tabs button').forEach(b=>b.classList.remove('active'));document.getElementById('tab-'+id).classList.add('active');event.target.classList.add('active');document.querySelectorAll('#tab-'+id+' .rv').forEach(el=>{el.classList.remove('in');setTimeout(()=>io.observe(el),50)})}
 </script>
 </body></html>
