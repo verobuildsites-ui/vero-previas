@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Colmeia Fotografia · Asa Norte</title><meta name="description" content="Estúdio fotográfico na CLN 112, Asa Norte. Ensaios, headshots, casamentos e fotografia de produto.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23D4A054'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='serif'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+@font-face{font-family:"Disp";src:url(assets/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Disp";src:url(assets/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Disp";src:url(assets/cormorant-garamond-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Manrope";src:url(assets/manrope-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Manrope";src:url(assets/manrope-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Manrope";src:url(assets/manrope-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--bg:#0A0A0F;--paper:#131318;--a:#D4A054;--a2:#F0D6A2;--soft:#16161D;--ink:#F0ECE4;--muted:#8A8690;--line:rgba(240,236,228,.08);--disp:"Disp",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;--sh:0 30px 60px -20px rgba(0,0,0,.6)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}
+.wrap{width:min(1180px,calc(100% - 40px));margin-inline:auto}
+
+/* ── GRAIN TEXTURE ── */
+body::before{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")}
+
+/* ── PREVIEW BAR ── */
+.preview{background:var(--a);color:#fff;font-size:12px;text-align:center;padding:7px 14px}.preview b{color:#fff;font-weight:700}
+
+/* ── HEADER with glass morphism ── */
+header{position:sticky;top:0;z-index:30;background:rgba(10,10,15,.75);backdrop-filter:blur(20px) saturate(1.4);border-bottom:1px solid var(--line);transition:background .4s}
+header.scrolled{background:rgba(10,10,15,.95)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.logo{text-decoration:none;line-height:1;display:flex;align-items:center;gap:12px}
+.logo-icon{width:38px;height:38px;border:2px solid var(--a);border-radius:50%;display:grid;place-items:center}
+.logo-icon svg{width:20px;height:20px;fill:none;stroke:var(--a);stroke-width:1.5}
+.logo-text b{font-family:var(--disp);font-weight:600;font-size:26px;letter-spacing:.01em;display:block}.logo-text b em{color:var(--a);font-style:italic}
+.logo-text small{display:block;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:14px;font-weight:500}.nav ul a{text-decoration:none;color:var(--muted);transition:color .3s}.nav ul a:hover{color:var(--a)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--a);color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,filter .2s,box-shadow .2s;box-shadow:0 14px 28px -14px rgba(212,160,84,.4)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 20px 40px -14px rgba(212,160,84,.5)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(240,236,228,.2)}.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--a);color:var(--a)}
+
+/* ── HERO — full-width cinematic layout ── */
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.35) contrast(1.1)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,10,15,.92) 0%,rgba(10,10,15,.5) 50%,rgba(10,10,15,.8) 100%)}
+.hero-content{position:relative;z-index:2;width:min(680px,100%);padding:0 0 0 max(calc((100vw - 1180px)/2),20px)}
+.hero .eyebrow{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--a);font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.hero .eyebrow::before{content:"";width:40px;height:1px;background:var(--a)}
+h1{font-family:var(--disp);font-weight:600;font-size:clamp(48px,7vw,96px);line-height:.95;letter-spacing:-.02em}h1 em{color:var(--a);font-style:italic}
+.lead{font-size:18px;color:var(--muted);max-width:480px;margin-top:24px;line-height:1.7}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.trust{display:flex;gap:36px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line);flex-wrap:wrap}
+.trust b{display:block;font-family:var(--disp);font-weight:600;font-size:30px;line-height:1.1;color:var(--a2)}.trust span{font-size:13px;color:var(--muted)}
+
+/* ── Floating aperture SVG decoration ── */
+.hero-deco{position:absolute;right:8%;top:50%;transform:translateY(-50%);z-index:1;opacity:.08;pointer-events:none}
+.hero-deco svg{width:clamp(300px,30vw,500px);height:auto;animation:apertureSpin 60s linear infinite}
+@keyframes apertureSpin{from{transform:translateY(-50%) rotate(0)}to{transform:translateY(-50%) rotate(360deg)}}
+
+/* ── Floating light bokeh particles ── */
+.bokeh{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bokeh i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(212,160,84,.25) 0%,transparent 70%);animation:bokehFloat linear infinite}
+@keyframes bokehFloat{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-100px) scale(1);opacity:0}}
+
+/* ── SECTION DIVIDERS — film strip ── */
+.film-strip{height:48px;background:var(--soft);display:flex;align-items:center;overflow:hidden;position:relative}
+.film-strip::before,.film-strip::after{content:"";position:absolute;top:4px;bottom:4px;width:100%;background:repeating-linear-gradient(90deg,transparent 0,transparent 50px,rgba(212,160,84,.1) 50px,rgba(212,160,84,.1) 52px);animation:filmScroll 20s linear infinite}
+@keyframes filmScroll{from{transform:translateX(0)}to{transform:translateX(-104px)}}
+.film-holes{position:absolute;top:0;left:0;width:100%;height:100%;background:repeating-linear-gradient(90deg,transparent 0,transparent 42px,var(--bg) 42px,var(--bg) 50px,transparent 50px,transparent 52px)}
+
+/* ── EYEBROW GLOBAL ── */
+.eyebrow{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--a);font-weight:700}
+
+/* ── SERVICES — horizontal scroll cards with cinematic aspect ── */
+section{padding:100px 0}
+.head{margin-bottom:56px}
+.head-row{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
+h2{font-family:var(--disp);font-weight:600;font-size:clamp(38px,5vw,60px);line-height:1.04;margin-top:14px}h2 em{color:var(--a);font-style:italic}
+.head p{max-width:420px;color:var(--muted);font-size:16px}
+
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.svc-card{position:relative;border-radius:20px;overflow:hidden;background:var(--paper);border:1px solid var(--line);transition:transform .4s ease,box-shadow .4s ease}
+.svc-card:hover{transform:translateY(-8px) scale(1.01);box-shadow:0 30px 60px -20px rgba(212,160,84,.15)}
+.svc-card .im{aspect-ratio:16/10;overflow:hidden;position:relative}
+.svc-card .im img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}.svc-card:hover .im img{transform:scale(1.08)}
+.svc-card .im::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--paper) 0%,transparent 50%)}
+.svc-card .bd{padding:0 28px 28px;position:relative;z-index:2;margin-top:-20px}
+.svc-card h3{font-family:var(--disp);font-weight:600;font-size:28px;line-height:1.1}
+.svc-card p{color:var(--muted);font-size:15px;margin-top:8px;line-height:1.6}
+.svc-card .lk{display:inline-block;margin-top:16px;font-weight:700;font-size:14px;text-decoration:none;color:var(--a);transition:gap .3s}
+.extras{margin-top:32px;display:flex;flex-wrap:wrap;gap:10px;list-style:none}.extras li{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:10px 20px;font-size:14px;font-weight:600;transition:border-color .3s}.extras li:hover{border-color:var(--a)}
+
+/* ── ABOUT — split layout with decorative elements ── */
+.about{background:var(--soft);position:relative;overflow:hidden}
+.about::before{content:"";position:absolute;top:-200px;right:-200px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(212,160,84,.06),transparent 70%)}
+.about .grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about .ph{position:relative}
+.about .ph-frame{border-radius:16px;overflow:hidden;aspect-ratio:4/5;box-shadow:var(--sh);position:relative}
+.about .ph-frame img{width:100%;height:100%;object-fit:cover}
+.about .ph-frame::before{content:"";position:absolute;inset:0;border:1px solid rgba(212,160,84,.15);border-radius:16px;z-index:2;pointer-events:none}
+.about .ph-accent{position:absolute;width:120px;height:120px;border:2px solid rgba(212,160,84,.2);border-radius:50%;top:-30px;right:-30px;animation:pulseRing 4s ease-in-out infinite}
+@keyframes pulseRing{0%,100%{transform:scale(1);opacity:.4}50%{transform:scale(1.15);opacity:.1}}
+.about p{color:var(--muted);font-size:17px;margin-top:18px;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.stats div{background:var(--paper);border-radius:16px;padding:20px;border:1px solid var(--line);text-align:center;transition:border-color .3s}
+.stats div:hover{border-color:rgba(212,160,84,.3)}
+.stats b{display:block;font-family:var(--disp);font-weight:600;font-size:32px;color:var(--a);line-height:1.1}.stats span{font-size:12px;color:var(--muted);margin-top:4px;display:block}
+
+/* ── GALLERY — masonry-style with lightbox feel ── */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.gal-item{position:relative;border-radius:14px;overflow:hidden;background:var(--soft);cursor:pointer}
+.gal-item:nth-child(1){aspect-ratio:3/4;grid-row:span 2}
+.gal-item:nth-child(2){aspect-ratio:4/3}
+.gal-item:nth-child(3){aspect-ratio:4/3}
+.gal-item:nth-child(4){aspect-ratio:3/4;grid-row:span 2}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,filter .4s ease;filter:grayscale(.15)}
+.gal-item:hover img{transform:scale(1.06);filter:grayscale(0)}
+.gal-item::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,15,.5) 0%,transparent 40%);opacity:0;transition:opacity .4s}.gal-item:hover::after{opacity:1}
+.gnote{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+
+/* ── STEPS — timeline layout ── */
+.steps-wrap{position:relative;display:flex;gap:0;justify-content:center}
+.steps-wrap::before{content:"";position:absolute;top:30px;left:16.6%;right:16.6%;height:2px;background:linear-gradient(90deg,var(--a),rgba(212,160,84,.2))}
+.step{flex:1;text-align:center;position:relative;padding:0 20px}
+.step-num{width:60px;height:60px;border-radius:50%;background:var(--paper);border:2px solid var(--a);display:grid;place-items:center;margin:0 auto 24px;position:relative;z-index:2;font-family:var(--disp);font-weight:600;font-size:24px;color:var(--a);transition:background .3s,color .3s}
+.step:hover .step-num{background:var(--a);color:#fff}
+.step h4{font-family:var(--disp);font-weight:600;font-size:22px;margin-bottom:6px}.step p{color:var(--muted);font-size:15px;line-height:1.5}
+
+/* ── VISIT ── */
+.visit .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:24px}
+.box{background:var(--paper);border-radius:20px;padding:40px;border:1px solid var(--line)}
+.box h3{font-family:var(--disp);font-weight:600;font-size:30px;margin-bottom:16px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}.row span:first-child{color:var(--muted)}.box .btn{width:100%;margin-top:24px}
+.map{border-radius:20px;overflow:hidden;min-height:380px;border:1px solid var(--line);background:var(--soft)}.map iframe{width:100%;height:100%;min-height:380px;border:0}
+
+/* ── CTA with radial glow ── */
+.cta-sec{position:relative;overflow:hidden}
+.cta{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:72px 56px;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;top:50%;left:50%;width:600px;height:600px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(212,160,84,.08),transparent 60%);pointer-events:none}
+.cta h2{color:var(--ink);max-width:700px;margin:0 auto 28px;position:relative;z-index:2}.cta h2 em{color:var(--a)}
+.cta .btn{position:relative;z-index:2}
+
+/* ── SVG camera illustration decorations ── */
+.illust{position:absolute;pointer-events:none;opacity:.06}
+.illust svg{fill:none;stroke:var(--a);stroke-width:1}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--line);padding:32px 0;margin-top:80px;font-size:13px;color:var(--muted)}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.note{color:#D4A054!important;font-weight:700;font-size:13px!important}
+
+/* ── FAB (phone since no WA) ── */
+.fab{position:fixed;right:20px;bottom:20px;z-index:40;width:60px;height:60px;border-radius:50%;background:var(--a);display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(212,160,84,.5);color:#fff;transition:transform .3s}.fab:hover{transform:scale(1.1)}.fab svg{width:28px;height:28px}
+
+/* ── REVEAL ANIMATIONS ── */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}.rv.in{opacity:1;transform:none}
+.rv-l{opacity:0;transform:translateX(-40px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}.rv-l.in{opacity:1;transform:none}
+.rv-r{opacity:0;transform:translateX(40px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}.rv-r.in{opacity:1;transform:none}
+.stagger>*{transition-delay:calc(var(--i,0) * .12s)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+.nav ul{display:none}.nav .btn{padding:11px 18px;font-size:14px}
+.hero{min-height:auto;padding:60px 0 80px}
+.hero-content{width:100%;padding:0 20px}
+.hero-deco{display:none}
+.svc-grid{grid-template-columns:1fr}
+.about .grid,.visit .grid{grid-template-columns:1fr;gap:48px}
+.about .ph{max-width:400px;margin:0 auto}
+.gal{grid-template-columns:1fr 1fr}.gal-item:nth-child(1),.gal-item:nth-child(4){grid-row:auto;aspect-ratio:3/4}
+.gal-item:nth-child(2),.gal-item:nth-child(3){aspect-ratio:3/4}
+.steps-wrap{flex-direction:column;gap:32px}.steps-wrap::before{display:none}
+section{padding:72px 0}.cta{padding:48px 24px}
+.logo-text small{display:none}
+.stats{grid-template-columns:1fr 1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){.rv,.rv-l,.rv-r{opacity:1;transform:none;transition:none}.bokeh,.hero-deco svg{animation:none}}
+</style></head><body>
+
+<!-- Bokeh particles container -->
+<div class="bokeh" aria-hidden="true"></div>
+
+<div class="preview"><b>Prévia criada pela VERO</b> para Colmeia Fotografia · válida até 18/12/2026 · itens com ◆ dependem de confirmação · fotos ilustrativas</div>
+
+<header id="hdr"><div class="wrap nav">
+<a class="logo" href="#">
+<span class="logo-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="2"/><line x1="12" y1="3" x2="12" y2="1"/><line x1="12" y1="23" x2="12" y2="21"/><line x1="3" y1="12" x2="1" y2="12"/><line x1="23" y1="12" x2="21" y2="12"/></svg></span>
+<span class="logo-text"><b>Colmeia <em>Fotografia</em></b><small>Estúdio · Asa Norte</small></span>
+</a>
+<ul><li><a href="#servicos">Serviços</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#visite">Contato</a></li></ul>
+<a class="btn" href="#visite">Agendar sessão</a>
+</div></header>
+
+<main>
+
+<!-- ═══ HERO — Cinematic full-width ═══ -->
+<section class="hero">
+<div class="hero-bg"><img src="https://images.unsplash.com/photo-1542038784456-1ea5df88b4b8?auto=format&fit=crop&w=1600&q=75" alt="Fotógrafo profissional em estúdio" fetchpriority="high"></div>
+<div class="hero-deco" aria-hidden="true"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width=".5" opacity=".5" color="#D4A054"/><circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" stroke-width=".3" opacity=".4" color="#D4A054"/><circle cx="100" cy="100" r="50" fill="none" stroke="currentColor" stroke-width=".3" opacity=".3" color="#D4A054"/><circle cx="100" cy="100" r="30" fill="none" stroke="currentColor" stroke-width=".3" opacity=".2" color="#D4A054"/><path d="M100 10 L100 30 M100 170 L100 190 M10 100 L30 100 M170 100 L190 100" stroke="currentColor" stroke-width=".4" opacity=".3" color="#D4A054"/><path d="M36 36 L50 50 M150 150 L164 164 M164 36 L150 50 M36 164 L50 150" stroke="currentColor" stroke-width=".3" opacity=".2" color="#D4A054"/></svg></div>
+<div class="hero-content rv">
+<span class="eyebrow">CLN 112 · Asa Norte</span>
+<h1>Cada momento merece ser <em>eternizado.</em></h1>
+<p class="lead">Estúdio fotográfico profissional na Asa Norte. Retratos, ensaios e coberturas com técnica e sensibilidade.</p>
+<div class="ctas"><a class="btn" href="#visite">Agendar sua sessão</a><a class="btn ghost" href="#servicos">Ver serviços</a></div>
+<div class="trust"><div><b>4,9 ★</b><span>no Google</span></div><div><b>112+</b><span>avaliações</span></div><div><b>Asa Norte</b><span>CLN 112</span></div></div>
+</div>
+</section>
+
+<!-- Film strip divider -->
+<div class="film-strip" aria-hidden="true"><div class="film-holes"></div></div>
+
+<!-- ═══ SERVIÇOS ═══ -->
+<section id="servicos">
+<div class="wrap">
+<div class="head rv"><div class="head-row"><div><span class="eyebrow">Serviços</span><h2>O que <em>fotografamos</em></h2></div><p>Do retrato corporativo ao grande dia — cada projeto recebe atenção e direção de arte.</p></div></div>
+<div class="svc-grid stagger">
+<article class="svc-card rv" style="--i:0"><div class="im"><img loading="lazy" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=75" alt="Retrato profissional em estúdio"></div><div class="bd"><h3>Retrato & Headshot</h3><p>Fotos profissionais para perfil, currículo e redes sociais, com direção de pose e iluminação de estúdio.</p><p class="note">◆ valores a confirmar</p><a class="lk" href="#visite">Quero agendar →</a></div></article>
+<article class="svc-card rv" style="--i:1"><div class="im"><img loading="lazy" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=75" alt="Ensaio fotográfico feminino"></div><div class="bd"><h3>Ensaio Pessoal</h3><p>Sessões em estúdio ou externas para registrar sua essência com naturalidade e beleza.</p><a class="lk" href="#visite">Quero agendar →</a></div></article>
+<article class="svc-card rv" style="--i:2"><div class="im"><img loading="lazy" src="https://images.unsplash.com/photo-1519741347686-c1e331ec5a43?auto=format&fit=crop&w=800&q=75" alt="Fotografia de casamento ao ar livre"></div><div class="bd"><h3>Casamento & Eventos</h3><p>Cobertura completa do seu grande dia, do making of à festa, com olhar documental e artístico.</p><p class="note">◆ pacotes a confirmar</p><a class="lk" href="#visite">Quero agendar →</a></div></article>
+</div>
+<ul class="extras rv"><li>Corporativo ◆</li><li>Produto ◆</li><li>Gestante ◆</li><li>Família ◆</li><li>Formatura ◆</li></ul>
+</div>
+
+<!-- Camera SVG decoration -->
+<div class="illust" style="right:3%;top:40px;width:160px" aria-hidden="true"><svg viewBox="0 0 100 80"><rect x="15" y="20" width="70" height="50" rx="8"/><circle cx="50" cy="45" r="16"/><circle cx="50" cy="45" r="10"/><circle cx="50" cy="45" r="4"/><rect x="35" y="12" width="30" height="12" rx="4"/><circle cx="22" cy="30" r="3"/></svg></div>
+</section>
+
+<!-- ═══ SOBRE ═══ -->
+<section class="about" id="sobre">
+<div class="wrap grid">
+<div class="ph rv-l"><div class="ph-frame"><img loading="lazy" src="https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea?auto=format&fit=crop&w=900&q=75" alt="Interior de estúdio fotográfico"></div><div class="ph-accent" aria-hidden="true"></div></div>
+<div class="rv-r"><span class="eyebrow">Sobre</span><h2>Um olhar que <em>conta histórias</em></h2>
+<p>A Colmeia Fotografia é referência em Brasília, com nota 4,9 no Google e mais de 112 avaliações. Localizado no subsolo da CLN 112, o estúdio reúne profissionais como Arthur, Guilherme e Sara, que cuidam de cada detalhe para entregar imagens que emocionam.</p>
+<p class="note">◆ informações complementares a confirmar</p>
+<div class="stats stagger"><div class="rv" style="--i:0"><b class="counter" data-to="49">4,9</b><span>nota no Google</span></div><div class="rv" style="--i:1"><b class="counter" data-to="112">112+</b><span>avaliações</span></div><div class="rv" style="--i:2"><b>CLN 112</b><span>Asa Norte</span></div></div></div>
+</div>
+
+<!-- Tripod SVG decoration -->
+<div class="illust" style="left:2%;bottom:40px;width:100px" aria-hidden="true"><svg viewBox="0 0 60 80"><rect x="18" y="5" width="24" height="18" rx="3"/><circle cx="30" cy="14" r="6"/><circle cx="30" cy="14" r="3"/><line x1="30" y1="23" x2="30" y2="35"/><line x1="30" y1="35" x2="10" y2="75"/><line x1="30" y1="35" x2="50" y2="75"/><line x1="30" y1="35" x2="30" y2="75"/></svg></div>
+</section>
+
+<!-- ═══ GALERIA ═══ -->
+<section>
+<div class="wrap">
+<div class="head rv"><div class="head-row"><div><span class="eyebrow">Portfólio</span><h2>Instantes que <em>permanecem</em></h2></div></div></div>
+<div class="gal stagger">
+<div class="gal-item rv" style="--i:0"><img loading="lazy" src="https://images.unsplash.com/photo-1554048612-b6a83d2e3e63?auto=format&fit=crop&w=600&q=75" alt="Retrato em estúdio"></div>
+<div class="gal-item rv" style="--i:1"><img loading="lazy" src="https://images.unsplash.com/photo-1552374196-c4e7fec3e329?auto=format&fit=crop&w=600&q=75" alt="Ensaio fotográfico"></div>
+<div class="gal-item rv" style="--i:2"><img loading="lazy" src="https://images.unsplash.com/photo-1511285560-067b79581691?auto=format&fit=crop&w=600&q=75" alt="Noivos em sessão externa"></div>
+<div class="gal-item rv" style="--i:3"><img loading="lazy" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=75" alt="Retrato masculino profissional"></div>
+</div>
+<p class="gnote">◆ Fotos ilustrativas: no site final entram fotos reais.</p>
+</div>
+</section>
+
+<!-- ═══ COMO FUNCIONA (Steps Timeline) ═══ -->
+<section style="padding-top:20px">
+<div class="wrap">
+<div class="head rv"><div class="head-row"><div><span class="eyebrow">Como funciona</span><h2>Como funciona a <em>sua sessão</em></h2></div></div></div>
+<div class="steps-wrap rv">
+<div class="step"><div class="step-num">1</div><h4>Entre em contato</h4><p>Fale sobre o tipo de ensaio e a data desejada.</p></div>
+<div class="step"><div class="step-num">2</div><h4>Planejamento</h4><p>Definimos locação, figurino e direção de arte juntos.</p></div>
+<div class="step"><div class="step-num">3</div><h4>Sessão & entrega</h4><p>Fotos tratadas em alta resolução, prontas para você.</p></div>
+</div>
+</div>
+</section>
+
+<!-- ═══ CONTATO ═══ -->
+<section class="visit" id="visite" style="padding-top:20px">
+<div class="wrap">
+<div class="head rv"><div class="head-row"><div><span class="eyebrow">Visite</span><h2>Visite o <em>estúdio</em></h2></div></div></div>
+<div class="grid">
+<div class="box rv-l">
+<h3>Colmeia Fotografia</h3>
+<div class="row"><span>Endereço</span><span>CLN 112, Bloco D, Salas 7 e 13 · Subsolo</span></div>
+<div class="row"><span>Região</span><span>Asa Norte · Brasília/DF</span></div>
+<div class="row"><span>Telefone</span><span><span class="note">◆ a confirmar</span></span></div>
+<div class="row"><span>Instagram</span><span><span class="note">◆ a confirmar</span></span></div>
+<div class="row"><span>Avaliações</span><span>4,9 ★ no Google (112+)</span></div>
+<a class="btn" href="#" style="pointer-events:none;opacity:.7">Contato em breve ◆</a>
+</div>
+<div class="map rv-r"><iframe title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=CLN+112+Bloco+D+Asa+Norte+Brasilia&output=embed"></iframe></div>
+</div>
+</div>
+</section>
+
+<!-- ═══ CTA FINAL ═══ -->
+<section class="cta-sec" style="padding-top:20px">
+<div class="wrap">
+<div class="cta rv">
+<h2>Seu próximo retrato começa <em>aqui</em>.</h2>
+<a class="btn" href="#visite">Fale com o estúdio</a>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer><div class="wrap"><span>© 2026 Colmeia Fotografia · Brasília/DF</span><span>Prévia desenvolvida pela VERO</span></div></footer>
+
+<!-- FAB phone -->
+<a class="fab" aria-label="Contato" href="#visite"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></a>
+
+<script>
+/* ── Header glass on scroll ── */
+const hdr=document.getElementById('hdr');
+window.addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>60),{passive:true});
+
+/* ── Scroll-triggered reveals ── */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el=>io.observe(el));
+
+/* ── Bokeh particles ── */
+(function(){const c=document.querySelector('.bokeh');if(!c)return;for(let j=0;j<18;j++){const b=document.createElement('i');const s=Math.random()*80+20;b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${Math.random()*12+10}s;animation-delay:${Math.random()*10}s`;c.appendChild(b)}})();
+
+/* ── Parallax hero bg ── */
+const hbg=document.querySelector('.hero-bg img');
+if(hbg){window.addEventListener('scroll',()=>{const y=scrollY;if(y<window.innerHeight)hbg.style.transform='translateY('+y*.3+'px) scale(1.05)';},{passive:true})}
+
+/* ── Counter animation ── */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;const to=parseInt(el.dataset.to);if(!to)return;let cur=0;const inc=Math.ceil(to/40);const t=setInterval(()=>{cur+=inc;if(cur>=to){cur=to;clearInterval(t)}el.textContent=el.dataset.to>=100?cur+'+':cur/10+'';},30);cio.unobserve(el);}),{threshold:.5});
+document.querySelectorAll('.counter').forEach(el=>cio.observe(el));
+</script>
+</body></html>
