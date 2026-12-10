@@ -186,24 +186,123 @@ section,.hero{position:relative}
 .vote-cta{text-align:center;margin-top:30px}
 .vote-cta b{color:var(--or);font-family:var(--disp);font-size:clamp(20px,2.5vw,28px);text-transform:uppercase;display:block;margin-bottom:6px}
 .vote-cta p{font-size:14px;color:var(--muted)}
-.santa-svg{position:absolute;pointer-events:none;z-index:3;width:60px;height:60px;right:-8px;top:-16px;transform:rotate(12deg);filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.santa-svg{position:absolute;pointer-events:none;z-index:3;width:72px;height:72px;right:-12px;top:-22px;transform:rotate(10deg);filter:drop-shadow(0 6px 12px rgba(0,0,0,.5))}
 .logo{position:relative;display:inline-block}
-@media(max-width:980px){.jingle{grid-template-columns:1fr}.santa-svg{width:44px;height:44px;right:-4px;top:-10px}}
+/* ornaments */
+.xmas-ornament{position:absolute;pointer-events:none;z-index:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.xmas-ornament.float{animation:ornFloat 5s ease-in-out infinite}
+@keyframes ornFloat{0%,100%{transform:translateY(0) rotate(var(--or-r,0deg))}50%{transform:translateY(-8px) rotate(var(--or-r2,4deg))}}
+/* pine branch */
+.xmas-pine{position:absolute;pointer-events:none;z-index:1;opacity:.7;filter:drop-shadow(0 2px 6px rgba(0,0,0,.3))}
+/* holly */
+.xmas-holly{position:absolute;pointer-events:none;z-index:1;filter:drop-shadow(0 3px 8px rgba(0,0,0,.3))}
+/* bokeh */
+.bokeh-wrap{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.bokeh{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(242,180,80,.5) 0%,rgba(242,140,58,.2) 40%,transparent 70%);animation:bokehPulse var(--bd,6s) ease-in-out infinite}
+@keyframes bokehPulse{0%,100%{opacity:var(--bo1,.35);transform:scale(1)}50%{opacity:var(--bo2,.55);transform:scale(1.15)}}
+/* star */
+.xmas-star{position:absolute;pointer-events:none;z-index:2;filter:drop-shadow(0 0 12px rgba(242,180,80,.6))}
+.xmas-star.twinkle{animation:starTwinkle 3s ease-in-out infinite}
+@keyframes starTwinkle{0%,100%{opacity:.7;transform:scale(1) rotate(0deg)}50%{opacity:1;transform:scale(1.1) rotate(8deg)}}
+/* garland on jingle section */
+.garland-wrap{position:absolute;top:-18px;left:0;right:0;height:36px;pointer-events:none;overflow:visible;z-index:2}
+.garland-wrap svg{width:100%;height:100%}
+/* candy cane divider */
+.xmas-divider{display:flex;justify-content:center;gap:14px;margin:30px 0 0;opacity:.6}
+.xmas-divider span{font-size:18px}
+@media(max-width:980px){.jingle{grid-template-columns:1fr}.santa-svg{width:52px;height:52px;right:-6px;top:-14px}.xmas-ornament,.xmas-pine,.xmas-holly{transform:scale(.7)}.bokeh{transform:scale(.6)!important}.garland-wrap{display:none}.xmas-star{transform:scale(.7)}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute">
+<symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></symbol>
+<defs>
+<radialGradient id="ornGrad1" cx=".35" cy=".35"><stop stop-color="#ff6b6b"/><stop offset="1" stop-color="#8B0000"/></radialGradient>
+<radialGradient id="ornGrad2" cx=".35" cy=".35"><stop stop-color="#FFD700"/><stop offset="1" stop-color="#B8860B"/></radialGradient>
+</defs>
+</svg>
 <div class="grain" aria-hidden="true"></div>
 <div class="preview">Prévia criada pela VERO para o Garagem Burger DF · válida até 18/12/2026 · itens com ◆ dependem de confirmação · fotos do cardápio do iFood</div>
 
 <header><div class="wrap nav">
- <a class="logo" href="#"><b>Garagem <span>Burger</span></b><small>NÚCLEO BANDEIRANTE · DF</small><svg class="santa-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="32" cy="44" r="16" fill="#C0392B"/><ellipse cx="32" cy="30" rx="20" ry="14" fill="#C0392B"/><path d="M12 30c0 0 8-18 20-18s20 18 20 18" fill="#E74C3C"/><ellipse cx="32" cy="30" rx="22" ry="5" fill="#fff"/><circle cx="44" cy="10" r="7" fill="#fff"/><circle cx="32" cy="44" r="4" fill="#fff" opacity=".9"/></svg></a>
+ <a class="logo" href="#"><b>Garagem <span>Burger</span></b><small>NÚCLEO BANDEIRANTE · DF</small><svg class="santa-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<!-- hat body -->
+<path d="M10 52c0 0 6-14 14-24s18-18 26-20c8-2 16 2 18 10s-4 20-8 28" fill="#C0392B"/>
+<path d="M10 52c0 0 6-14 14-24s18-18 26-20c8-2 16 2 18 10s-4 20-8 28" fill="url(#hatGrad)"/>
+<!-- hat shadow fold -->
+<path d="M30 18c-4 6-10 16-14 26 6-8 14-14 22-18" fill="rgba(0,0,0,.12)"/>
+<!-- white fur trim -->
+<ellipse cx="40" cy="54" rx="34" ry="8" fill="#fff"/>
+<ellipse cx="40" cy="54" rx="34" ry="8" fill="url(#furGrad)"/>
+<!-- fur trim texture dots -->
+<circle cx="14" cy="53" r="2.5" fill="#f0ebe3" opacity=".6"/>
+<circle cx="22" cy="55" r="2" fill="#f0ebe3" opacity=".5"/>
+<circle cx="32" cy="53" r="2.5" fill="#f0ebe3" opacity=".5"/>
+<circle cx="48" cy="55" r="2" fill="#f0ebe3" opacity=".6"/>
+<circle cx="58" cy="53" r="2.5" fill="#f0ebe3" opacity=".5"/>
+<circle cx="66" cy="54" r="2" fill="#f0ebe3" opacity=".5"/>
+<!-- pompom -->
+<circle cx="62" cy="8" r="9" fill="#fff"/>
+<circle cx="62" cy="8" r="9" fill="url(#pomGrad)"/>
+<circle cx="59" cy="5" r="3" fill="#fff" opacity=".6"/>
+<!-- hat highlight -->
+<path d="M38 14c8-4 16-2 18 4" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".25"/>
+<!-- buckle/detail -->
+<rect x="30" y="49" width="20" height="10" rx="5" fill="rgba(0,0,0,.08)"/>
+<defs>
+<linearGradient id="hatGrad" x1="20" y1="10" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E74C3C"/><stop offset="1" stop-color="#B71C1C"/>
+</linearGradient>
+<radialGradient id="furGrad" cx=".5" cy=".4">
+<stop stop-color="#fff"/><stop offset="1" stop-color="#e8e0d4"/>
+</radialGradient>
+<radialGradient id="pomGrad" cx=".35" cy=".35">
+<stop stop-color="#fff"/><stop offset="1" stop-color="#e0d8cc"/>
+</radialGradient>
+</defs>
+</svg></a>
  <ul><li><a href="#cardapio">Cardápio</a></li><li><a href="#garagem">A Garagem</a></li><li><a href="#visite">Onde estamos</a></li></ul>
  <a class="btn" data-wa="Olá! Vim pelo site e quero fazer um pedido." href="#">Pedir agora</a>
 </div></header>
 
 <main>
 <section class="hero">
+ <!-- bokeh golden lights -->
+ <div class="bokeh-wrap" aria-hidden="true">
+  <div class="bokeh" style="width:120px;height:120px;left:5%;top:10%;--bd:7s;--bo1:.2;--bo2:.4"></div>
+  <div class="bokeh" style="width:80px;height:80px;right:8%;top:20%;--bd:5s;--bo1:.25;--bo2:.45"></div>
+  <div class="bokeh" style="width:60px;height:60px;left:35%;bottom:15%;--bd:8s;--bo1:.15;--bo2:.35"></div>
+  <div class="bokeh" style="width:100px;height:100px;right:25%;bottom:25%;--bd:6s;--bo1:.18;--bo2:.38"></div>
+ </div>
+ <!-- pine branch top-right -->
+ <svg class="xmas-pine" style="right:0;top:0;width:180px;opacity:.5" viewBox="0 0 200 120" fill="none" aria-hidden="true">
+  <path d="M200 0c-20 10-40 20-70 25-10 2-25 3-35 8s-15 14-20 22c-3 5-5 10-10 14-6 5-14 6-22 8-10 2-20 4-28 10" stroke="#2d5a27" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#2d5a27" opacity=".8">
+   <path d="M180 8c-4 2-8 6-6 10s6 2 10 0 6-6 4-10-4-2-8 0Z"/>
+   <path d="M155 16c-5 2-9 7-6 11s7 1 11-1 7-7 4-11-5-1-9 1Z"/>
+   <path d="M130 24c-4 3-7 8-4 11s7 0 10-3 5-8 2-11-5-0-8 3Z"/>
+   <path d="M108 34c-4 3-6 9-3 11s7-1 9-4 4-9 1-11-4 1-7 4Z"/>
+   <path d="M90 46c-3 3-5 8-2 10s6-1 8-4 3-8 0-10-3 1-6 4Z"/>
+   <path d="M72 56c-3 2-5 7-2 9s5-1 7-4 3-7 0-9-3 1-5 4Z"/>
+  </g>
+  <!-- berries -->
+  <circle cx="170" cy="10" r="4" fill="#C0392B"/><circle cx="168" cy="16" r="3.5" fill="#E74C3C"/>
+  <circle cx="140" cy="22" r="3.5" fill="#C0392B"/><circle cx="137" cy="27" r="3" fill="#E74C3C"/>
+  <circle cx="98" cy="40" r="3" fill="#C0392B"/>
+ </svg>
+ <!-- ornament near sticker -->
+ <svg class="xmas-ornament float" style="right:16%;top:5%;width:40px;--or-r:-4deg;--or-r2:4deg" viewBox="0 0 40 50" aria-hidden="true">
+  <line x1="20" y1="0" x2="20" y2="10" stroke="var(--or)" stroke-width="2"/>
+  <rect x="16" y="6" width="8" height="5" rx="1.5" fill="var(--or)"/>
+  <circle cx="20" cy="28" r="16" fill="#C0392B"/>
+  <circle cx="20" cy="28" r="16" fill="url(#ornGrad1)" opacity=".6"/>
+  <path d="M12 20c4-2 12-2 16 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".35"/>
+  <circle cx="15" cy="22" r="2.5" fill="#fff" opacity=".25"/>
+ </svg>
+ <!-- golden star hero -->
+ <svg class="xmas-star twinkle" style="left:8%;top:14%;width:36px" viewBox="0 0 40 40" aria-hidden="true">
+  <path d="M20 2l5 13h14l-11 8 4 14-12-9-12 9 4-14L1 15h14Z" fill="var(--or)" opacity=".8"/>
+ </svg>
  <div class="bgword" aria-hidden="true">GARAGEM</div><svg class="ill draw hide-m" style="left:43%;top:6%;width:96px;rotate:-12deg" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 26h36l-5 32H19Z"/><path d="M18 26 15 6M25 26l-1-22M32 26V5M39 26l1-21M46 26l3-19"/><path d="M22 38c6 4 14 4 20 0"/></svg><svg class="ill c float" style="left:50%;bottom:22%;width:34px" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6v14M32 44v14M6 32h14M44 32h14M14 14l9 9M41 41l9 9M50 14l-9 9M23 41l-9 9"/></svg><svg class="ill float hide-m" style="right:3%;bottom:18%;width:84px;--r:6deg" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58c-11 0-18-7-18-17 0-12 12-17 10-31 9 5 12 13 11 19 3-3 4-7 4-10 6 6 11 13 11 22 0 10-7 17-18 17Z"/><path d="M32 58c-5 0-8-4-8-8 0-6 6-8 6-14 5 3 10 8 10 14 0 4-3 8-8 8Z"/></svg><svg class="ill draw hide-m" style="left:36%;bottom:12%;width:110px;scale:-1 1;rotate:10deg" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 50C16 22 38 12 56 16"/><path d="M48 9l9 7-8 8"/></svg>
  <div class="wrap grid">
   <div class="reveal">
@@ -226,10 +325,36 @@ section,.hero{position:relative}
  <div class="strip"><div class="t"><span>Double BBQ <i>✦</i> Classic Bacon <i>✦</i> Oklahoma <i>✦</i> Cream Cheese 2.0 <i>✦</i> 🎄 Jingle Bell <i>✦</i> Cebola crispy <i>✦</i> Natal no Garagem <i>✦</i></span><span>Double BBQ <i>✦</i> Classic Bacon <i>✦</i> Oklahoma <i>✦</i> Cream Cheese 2.0 <i>✦</i> 🎄 Jingle Bell <i>✦</i> Cebola crispy <i>✦</i> Natal no Garagem <i>✦</i></span></div></div>
 </section>
 
-<section style="padding-top:90px">
+<section style="padding-top:90px;position:relative">
+ <!-- bokeh on jingle section -->
+ <div class="bokeh-wrap" aria-hidden="true">
+  <div class="bokeh" style="width:90px;height:90px;left:2%;top:20%;--bd:6s;--bo1:.15;--bo2:.3"></div>
+  <div class="bokeh" style="width:70px;height:70px;right:5%;top:40%;--bd:8s;--bo1:.12;--bo2:.28"></div>
+ </div>
+ <!-- holly left -->
+ <svg class="xmas-holly" style="left:0;top:60px;width:100px" viewBox="0 0 100 80" fill="none" aria-hidden="true">
+  <path d="M10 40c8-20 20-30 35-28s12 18 4 28-25 16-35 14" fill="#2d5a27" opacity=".6"/>
+  <path d="M18 44c6-16 16-24 28-22s10 14 3 22-20 12-28 10" fill="#3a7a32" opacity=".5"/>
+  <circle cx="30" cy="38" r="5" fill="#C0392B"/><circle cx="22" cy="42" r="4" fill="#E74C3C"/><circle cx="36" cy="44" r="3.5" fill="#B71C1C"/>
+ </svg>
+ <!-- ornament right -->
+ <svg class="xmas-ornament float" style="right:3%;top:30px;width:34px;--or-r:-3deg;--or-r2:5deg" viewBox="0 0 40 50" aria-hidden="true">
+  <line x1="20" y1="0" x2="20" y2="10" stroke="var(--or2)" stroke-width="1.5"/>
+  <rect x="16" y="6" width="8" height="4" rx="1.5" fill="var(--or2)"/>
+  <circle cx="20" cy="28" r="15" fill="var(--or)"/>
+  <circle cx="20" cy="28" r="15" fill="url(#ornGrad2)" opacity=".5"/>
+  <path d="M12 20c4-2 12-2 16 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".3"/>
+ </svg>
  <div class="wrap">
   <div class="head reveal"><div><span class="kick">🎄 Natal no Garagem</span><h2>Jingle <em>Bell</em></h2></div><p>O final do ano chegou! Dois burgers especiais de Natal — qual deles vamos servir dia 20/12? Vote no Instagram!</p></div>
-  <div class="jingle">
+  <div class="jingle" style="position:relative">
+   <!-- garland across top of cards -->
+   <div class="garland-wrap" aria-hidden="true">
+    <svg viewBox="0 0 800 36" preserveAspectRatio="none" fill="none">
+     <path d="M0 8c50 20 100 20 150 0s100-20 150 0 100 20 150 0 100-20 150 0 100 20 150 0" stroke="#2d5a27" stroke-width="3" fill="none"/>
+     <circle cx="75" cy="16" r="5" fill="#C0392B"/><circle cx="225" cy="16" r="4.5" fill="var(--or)"/><circle cx="375" cy="16" r="5" fill="#C0392B"/><circle cx="525" cy="16" r="4.5" fill="var(--or)"/><circle cx="675" cy="16" r="5" fill="#C0392B"/>
+    </svg>
+   </div>
    <div class="jingle-card reveal">
     <div class="letter">A</div>
     <span class="base">Burger 120g · Pão Brioche</span>
@@ -255,10 +380,22 @@ section,.hero{position:relative}
    <b>Qual deles vamos servir dia 20/12? Vote!</b>
    <p>Enquete aberta no <a href="https://www.instagram.com/garagemburgerdf/" target="_blank" rel="noopener" style="color:var(--or);font-weight:700;text-decoration:underline">Instagram @garagemburgerdf</a></p>
   </div>
+  <div class="xmas-divider" aria-hidden="true"><span>🎄</span><span>✦</span><span>🎅</span><span>✦</span><span>🎄</span></div>
  </div>
 </section>
 
-<section id="cardapio" style="padding-top:20px"><svg class="ill draw" style="right:4%;top:2%;width:130px;rotate:8deg" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 26c0-11 9-18 26-18s26 7 26 18Z"/><path d="M14 16l2 1M24 13l2 1M36 13l2 1M46 16l2 1"/><path d="M4 31c4 3 8-3 12 0s8-3 12 0 8-3 12 0 8-3 12 0 8-3 12 0"/><rect x="5" y="35" width="54" height="7" rx="3.5"/><path d="M6 47h52c0 6-6 9-14 9H20c-8 0-14-3-14-9Z"/></svg><svg class="ill float c hide-m" style="left:2%;top:30%;width:50px;--r:-8deg" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58c-11 0-18-7-18-17 0-12 12-17 10-31 9 5 12 13 11 19 3-3 4-7 4-10 6 6 11 13 11 22 0 10-7 17-18 17Z"/><path d="M32 58c-5 0-8-4-8-8 0-6 6-8 6-14 5 3 10 8 10 14 0 4-3 8-8 8Z"/></svg>
+<section id="cardapio" style="padding-top:20px;position:relative">
+<!-- pine branch left on menu -->
+<svg class="xmas-pine" style="left:0;bottom:30%;width:120px;transform:scaleX(-1);opacity:.35" viewBox="0 0 140 90" fill="none" aria-hidden="true">
+ <path d="M140 10c-15 8-30 16-55 20-8 2-20 4-28 8s-12 12-16 18c-2 4-4 8-8 12-5 4-12 5-18 7-8 2-16 3-22 8" stroke="#2d5a27" stroke-width="2.5" stroke-linecap="round"/>
+ <g fill="#2d5a27" opacity=".7"><path d="M120 14c-3 2-6 5-5 8s5 2 8 0 5-5 3-8-3-2-6 0Z"/><path d="M95 22c-3 2-6 6-4 8s5 1 8-1 5-6 3-8-4-1-7 1Z"/><path d="M72 32c-3 2-5 6-3 8s5 0 7-3 3-6 1-8-3 0-5 3Z"/></g>
+ <circle cx="108" cy="16" r="3.5" fill="#C0392B"/><circle cx="82" cy="28" r="3" fill="#E74C3C"/>
+</svg>
+<!-- star on menu section -->
+<svg class="xmas-star twinkle" style="right:6%;top:8%;width:28px" viewBox="0 0 40 40" aria-hidden="true">
+ <path d="M20 2l5 13h14l-11 8 4 14-12-9-12 9 4-14L1 15h14Z" fill="var(--or2)" opacity=".6"/>
+</svg>
+<svg class="ill draw" style="right:4%;top:2%;width:130px;rotate:8deg" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 26c0-11 9-18 26-18s26 7 26 18Z"/><path d="M14 16l2 1M24 13l2 1M36 13l2 1M46 16l2 1"/><path d="M4 31c4 3 8-3 12 0s8-3 12 0 8-3 12 0 8-3 12 0 8-3 12 0"/><rect x="5" y="35" width="54" height="7" rx="3.5"/><path d="M6 47h52c0 6-6 9-14 9H20c-8 0-14-3-14-9Z"/></svg><svg class="ill float c hide-m" style="left:2%;top:30%;width:50px;--r:-8deg" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58c-11 0-18-7-18-17 0-12 12-17 10-31 9 5 12 13 11 19 3-3 4-7 4-10 6 6 11 13 11 22 0 10-7 17-18 17Z"/><path d="M32 58c-5 0-8-4-8-8 0-6 6-8 6-14 5 3 10 8 10 14 0 4-3 8-8 8Z"/></svg>
  <div class="wrap">
   <div class="head reveal"><div><span class="kick">Cardápio</span><h2>Burger's <em>Garagem</em></h2></div><p>Todos com burger de 170g e pão brioche. Escolha, clique no + e o pedido já vai pronto pro WhatsApp.</p></div>
   <div class="menu"><article class="item reveal"><div class="im"><img loading="lazy" src="https://static.ifood-static.com.br/image/upload/t_high/pratos/2fd5d8fe-063d-4f00-b95f-9c3e69df229b/202501111540_5B1F_i.jpg" alt="Pcq Burger do Garagem Burger"></div><div class="bd"><h3>Pcq Burger</h3><p>Burger 170g, queijo prato fresquinho, maionese da casa com toque especial do chef e pão brioche super macio.</p><div class="ft"><span class="pr">R$ 28,90</span><a class="add" aria-label="Pedir Pcq Burger" data-wa="Olá! Quero pedir um Pcq Burger." href="#">+</a></div></div></article><article class="item reveal"><div class="im"><img loading="lazy" src="https://static.ifood-static.com.br/image/upload/t_high/pratos/2fd5d8fe-063d-4f00-b95f-9c3e69df229b/202501111541_8860_i.jpg" alt="Original Burger do Garagem Burger"></div><div class="bd"><h3>Original Burger</h3><p>Burger 170g suculentíssimo, queijo prato, muito picles de cebola roxa, alface americana, tomate e maionese da casa.</p><div class="ft"><span class="pr">R$ 30,90</span><a class="add" aria-label="Pedir Original Burger" data-wa="Olá! Quero pedir um Original Burger." href="#">+</a></div></div></article><article class="item reveal"><div class="im"><img loading="lazy" src="https://static.ifood-static.com.br/image/upload/t_high/pratos/2fd5d8fe-063d-4f00-b95f-9c3e69df229b/202501111542_I8FW_i.jpg" alt="Cream Cheese 2.0 do Garagem Burger"></div><div class="bd"><h3>Cream Cheese 2.0</h3><p>Burger 170g, creme de 3 queijos à base de parmesão, farofa de calabresa, maionese e pão brioche fresquinho.</p><div class="ft"><span class="pr">R$ 31,90</span><a class="add" aria-label="Pedir Cream Cheese 2.0" data-wa="Olá! Quero pedir um Cream Cheese Burger 2.0." href="#">+</a></div></div></article><article class="item reveal"><div class="im"><img loading="lazy" src="https://static.ifood-static.com.br/image/upload/t_high/pratos/2fd5d8fe-063d-4f00-b95f-9c3e69df229b/202501111543_84J7_i.jpg" alt="Classic Bacon do Garagem Burger"></div><div class="bd"><h3>Classic Bacon</h3><p>Burger 170g, cheddar super cremoso, cebola caramelizada, bacon muito crocante e maionese da casa.</p><div class="ft"><span class="pr">R$ 32,90</span><a class="add" aria-label="Pedir Classic Bacon" data-wa="Olá! Quero pedir um Classic Bacon Burger." href="#">+</a></div></div></article><article class="item reveal"><div class="im"><img loading="lazy" src="https://static.ifood-static.com.br/image/upload/t_high/pratos/2fd5d8fe-063d-4f00-b95f-9c3e69df229b/202501111545_6B03_i.jpg" alt="Oklahoma do Garagem Burger"></div><div class="bd"><h3>Oklahoma</h3><p>Duplo smash de 70g, queijo prato, cebola prensada na chapa, bacon, molho secreto e pão brioche.</p><div class="ft"><span class="pr">R$ 30,90</span><a class="add" aria-label="Pedir Oklahoma" data-wa="Olá! Quero pedir um Oklahoma." href="#">+</a></div></div></article><article class="item reveal"><div class="im"><img loading="lazy" src="https://static.ifood-static.com.br/image/upload/t_high/pratos/2fd5d8fe-063d-4f00-b95f-9c3e69df229b/202501111546_8BHM_i.jpg" alt="Double BBQ do Garagem Burger"></div><div class="bd"><h3>Double BBQ</h3><p>O matador de fome: 2 burgers de 170g, queijo prato, cheddar, bacon, cebola crispy e muito molho bbq levemente apimentado.</p><div class="ft"><span class="pr">R$ 40,90</span><a class="add" aria-label="Pedir Double BBQ" data-wa="Olá! Quero pedir um Double BBQ." href="#">+</a></div></div></article></div>
@@ -284,7 +421,15 @@ section,.hero{position:relative}
  </div>
 </section>
 
-<section style="padding-top:10px">
+<section style="padding-top:10px;position:relative">
+ <!-- ornament near order -->
+ <svg class="xmas-ornament float" style="left:4%;top:20%;width:30px;--or-r:5deg;--or-r2:-3deg" viewBox="0 0 40 50" aria-hidden="true">
+  <line x1="20" y1="2" x2="20" y2="10" stroke="var(--or)" stroke-width="1.5"/>
+  <rect x="17" y="7" width="6" height="4" rx="1" fill="var(--or)"/>
+  <circle cx="20" cy="28" r="13" fill="#2d5a27"/>
+  <path d="M13 21c3-2 10-2 14 0" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".25"/>
+  <circle cx="16" cy="30" r="2" fill="#C0392B"/><circle cx="24" cy="26" r="1.8" fill="var(--or)"/><circle cx="20" cy="34" r="1.5" fill="#E74C3C"/>
+ </svg>
  <div class="wrap">
   <div class="order reveal">
    <div class="big" aria-hidden="true">GB</div><svg class="ill hide-m" style="right:30%;top:-10px;width:120px;stroke:var(--deep);opacity:.25;transform:rotate(-10deg)" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 26c0-11 9-18 26-18s26 7 26 18Z"/><path d="M14 16l2 1M24 13l2 1M36 13l2 1M46 16l2 1"/><path d="M4 31c4 3 8-3 12 0s8-3 12 0 8-3 12 0 8-3 12 0 8-3 12 0"/><rect x="5" y="35" width="54" height="7" rx="3.5"/><path d="M6 47h52c0 6-6 9-14 9H20c-8 0-14-3-14-9Z"/></svg>
@@ -316,7 +461,17 @@ section,.hero{position:relative}
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Garagem Burger DF · Núcleo Bandeirante, Brasília</span><span>Prévia desenvolvida pela VERO</span></div></footer>
+<footer style="position:relative;overflow:hidden">
+<!-- pine silhouettes footer -->
+<svg style="position:absolute;bottom:0;left:0;width:100%;height:60px;pointer-events:none;opacity:.12" viewBox="0 0 1200 60" preserveAspectRatio="none" fill="var(--or)" aria-hidden="true">
+<path d="M0 60 L40 20 L60 40 L80 10 L100 40 L120 25 L160 60Z"/>
+<path d="M150 60 L180 30 L200 45 L220 15 L250 45 L270 30 L300 60Z"/>
+<path d="M400 60 L430 25 L450 42 L470 8 L500 42 L520 28 L560 60Z"/>
+<path d="M650 60 L680 32 L700 48 L720 12 L750 48 L770 35 L810 60Z"/>
+<path d="M900 60 L930 22 L950 38 L975 5 L1000 38 L1020 25 L1060 60Z"/>
+<path d="M1080 60 L1110 28 L1130 44 L1150 14 L1180 44 L1200 60Z"/>
+</svg>
+<div class="wrap"><span>© 2026 Garagem Burger DF · Núcleo Bandeirante, Brasília</span><span>Prévia desenvolvida pela VERO</span></div></footer>
 <a class="fab" aria-label="Pedir no WhatsApp" data-wa="Olá! Vim pelo site e quero fazer um pedido." href="#"><svg><use href="#wa"/></svg></a>
 
 <script>
@@ -332,7 +487,14 @@ const apply=(img)=>{const col=sample(img);if(!col)return;const w=img.closest('.h
 document.querySelectorAll('img[data-hz]').forEach(img=>{if(img.complete&&img.naturalWidth)apply(img);else img.addEventListener('load',()=>apply(img),{once:true})});})();
 </script>
 <script>
-(()=>{const f=['❄','❅','❆','✦','·'];let n=0;const mx=30;const go=()=>{if(n>=mx)return;const s=document.createElement('div');s.style.cssText='position:fixed;top:-20px;pointer-events:none;z-index:99;color:rgba(255,255,255,.5);font-size:'+(8+Math.random()*14)+'px;left:'+Math.random()*100+'vw;animation:sf '+(6+Math.random()*8)+'s linear forwards;opacity:'+(0.3+Math.random()*0.4);s.textContent=f[Math.random()*f.length|0];n++;document.body.appendChild(s);s.addEventListener('animationend',()=>{s.remove();n--})};const style=document.createElement('style');style.textContent='@keyframes sf{0%{opacity:.7}80%{opacity:.3}100%{transform:translateY(calc(100vh + 30px)) rotate(360deg);opacity:0}}';document.head.appendChild(style);const iv=setInterval(go,600);setTimeout(()=>clearInterval(iv),18000)})();
+(()=>{
+const snow=['❄','❅','❆'];const gold=['✦','⭑','✧','·'];let n=0;const mx=35;
+const style=document.createElement('style');
+style.textContent='@keyframes sf{0%{opacity:.7}80%{opacity:.3}100%{transform:translateY(calc(100vh + 30px)) rotate(360deg);opacity:0}}@keyframes gp{0%{opacity:.8;transform:translateY(0) scale(1)}50%{opacity:.5;transform:translateY(calc(50vh)) scale(.7)}100%{transform:translateY(calc(100vh + 20px)) scale(.4);opacity:0}}';
+document.head.appendChild(style);
+const go=()=>{if(n>=mx)return;const isGold=Math.random()<.35;const s=document.createElement('div');const sz=isGold?(5+Math.random()*10):(8+Math.random()*14);const dur=isGold?(4+Math.random()*6):(6+Math.random()*8);const pool=isGold?gold:snow;s.style.cssText='position:fixed;top:-20px;pointer-events:none;z-index:99;font-size:'+sz+'px;left:'+Math.random()*100+'vw;animation:'+(isGold?'gp':'sf')+' '+dur+'s linear forwards;color:'+(isGold?'rgba(242,180,80,.7)':'rgba(255,255,255,.5)')+';opacity:'+(0.3+Math.random()*0.4);s.textContent=pool[Math.random()*pool.length|0];n++;document.body.appendChild(s);s.addEventListener('animationend',()=>{s.remove();n--})};
+const iv=setInterval(go,500);setTimeout(()=>clearInterval(iv),22000);
+})();
 </script>
 </body>
 </html>
