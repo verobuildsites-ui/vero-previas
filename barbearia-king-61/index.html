@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barbearia King 61 — Brasília</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--gold:#C8A44E;--gold-dark:#A6843A;--gold-glow:rgba(200,164,78,.18);--gold-soft:rgba(200,164,78,.08);
+--black:#0A0A0A;--black-card:#111;--black-elevated:#181818;--black-surface:#0E0E0E;
+--cream:#F5F0E8;--cream-soft:#D9D0C0;--warm-gray:#8A8073;--mid-gray:#555;
+--text:#CCBFA8;--text-muted:#8A8073;--text-heading:#F5F0E8;
+--radius:12px;--radius-sm:8px;
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'Inter',sans-serif;background:var(--black);color:var(--text);overflow-x:hidden;line-height:1.7;max-width:100vw}
+img{max-width:100%;display:block}
+a{color:var(--gold);text-decoration:none;transition:color .3s}
+a:hover{color:var(--cream)}
+
+/* ===== GRAIN OVERLAY ===== */
+body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.04;
+background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ===== HEADER ===== */
+.header{position:fixed;top:0;left:0;width:100%;z-index:100;padding:18px 0;transition:all .4s}
+.header.scrolled{background:rgba(10,10,10,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(200,164,78,.12);padding:12px 0}
+.header-inner{max-width:1200px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--cream);letter-spacing:3px;display:flex;align-items:center;gap:10px}
+.logo-crown{width:32px;height:32px;fill:var(--gold)}
+.nav{display:flex;gap:32px;align-items:center}
+.nav a{color:var(--cream-soft);font-size:13px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;position:relative}
+.nav a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--gold);transition:width .3s}
+.nav a:hover{color:var(--cream)}
+.nav a:hover::after{width:100%}
+.nav-cta{background:var(--gold)!important;color:var(--black)!important;padding:10px 24px;border-radius:50px;font-weight:600;font-size:13px!important;letter-spacing:1px}
+.nav-cta:hover{background:var(--cream)!important}
+.nav-cta::after{display:none!important}
+.menu-btn{display:none;background:none;border:none;cursor:pointer}
+.menu-btn span{display:block;width:24px;height:2px;background:var(--cream);margin:5px 0;transition:.3s}
+
+/* ===== HERO — SPLIT LAYOUT ===== */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+.hero-content{display:flex;flex-direction:column;justify-content:center;padding:120px 60px 80px 80px;position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gold-soft);border:1px solid rgba(200,164,78,.25);padding:8px 18px;border-radius:50px;font-size:12px;font-weight:600;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:28px;width:fit-content}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,7vw,96px);color:var(--cream);line-height:.95;letter-spacing:2px;margin-bottom:24px}
+.hero h1 span{color:var(--gold);display:block}
+.hero-desc{font-size:17px;color:var(--text-muted);max-width:420px;margin-bottom:40px;line-height:1.8}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;border-radius:50px;font-weight:600;font-size:14px;letter-spacing:.5px;transition:all .35s;cursor:pointer;border:none}
+.btn-primary{background:var(--gold);color:var(--black)}
+.btn-primary:hover{background:var(--cream);transform:translateY(-2px);box-shadow:0 12px 32px rgba(200,164,78,.25)}
+.btn-outline{background:transparent;color:var(--cream);border:1px solid rgba(200,164,78,.35)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-image{position:relative;overflow:hidden}
+.hero-image img{width:100%;height:100%;object-fit:cover;filter:brightness(.85) contrast(1.1)}
+.hero-image::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--black) 0%,transparent 30%),linear-gradient(to top,var(--black) 0%,transparent 20%)}
+.hero-stats{display:flex;gap:40px;margin-top:48px;padding-top:32px;border-top:1px solid rgba(200,164,78,.15)}
+.stat{text-align:left}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--gold);line-height:1}
+.stat-label{font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1.5px;margin-top:4px}
+
+/* ===== FLOATING PARTICLES ===== */
+.particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.particle{position:absolute;border-radius:50%;background:var(--gold);opacity:.08;animation:float-p linear infinite}
+@keyframes float-p{0%{transform:translateY(100vh) rotate(0deg)}100%{transform:translateY(-100px) rotate(360deg)}}
+
+/* ===== SECTIONS ===== */
+section{position:relative;z-index:1}
+.container{max-width:1200px;margin:0 auto;padding:0 32px}
+.section-pad{padding:120px 0}
+.section-label{font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.section-label::before{content:'';width:30px;height:1px;background:var(--gold)}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5vw,56px);color:var(--text-heading);line-height:1.05;margin-bottom:20px}
+.section-subtitle{font-size:16px;color:var(--text-muted);max-width:520px;line-height:1.8}
+
+/* ===== SERVICES — HORIZONTAL CARDS ===== */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.srv-card{background:var(--black-card);border:1px solid rgba(200,164,78,.08);border-radius:var(--radius);padding:40px 32px;position:relative;overflow:hidden;transition:all .4s}
+.srv-card:hover{border-color:rgba(200,164,78,.25);transform:translateY(-4px);box-shadow:0 20px 48px rgba(0,0,0,.4)}
+.srv-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .4s}
+.srv-card:hover::before{opacity:1}
+.srv-icon{width:52px;height:52px;border-radius:12px;background:var(--gold-soft);display:flex;align-items:center;justify-content:center;margin-bottom:24px}
+.srv-icon svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:1.5}
+.srv-card h3{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--text-heading);letter-spacing:1px;margin-bottom:12px}
+.srv-card p{font-size:14px;color:var(--text-muted);line-height:1.7}
+.srv-price{margin-top:20px;font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold)}
+
+/* ===== GALLERY — MASONRY ===== */
+.gallery{background:var(--black-surface)}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:12px;margin-top:56px}
+.gallery-item{position:relative;border-radius:var(--radius-sm);overflow:hidden;cursor:pointer}
+.gallery-item:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gallery-item:nth-child(4){grid-row:span 2}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gallery-item:hover img{transform:scale(1.08)}
+.gallery-item::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.6),transparent);opacity:0;transition:opacity .4s}
+.gallery-item:hover::after{opacity:1}
+
+/* ===== ABOUT — SIDE BY SIDE ===== */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:56px}
+.about-img{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.about-img::before{content:'';position:absolute;inset:-1px;border:1px solid var(--gold);border-radius:var(--radius);z-index:1;opacity:.3}
+.about-features{display:flex;flex-direction:column;gap:28px;margin-top:32px}
+.about-feat{display:flex;gap:16px;align-items:flex-start}
+.about-feat-icon{width:40px;height:40px;border-radius:10px;background:var(--gold-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.about-feat-icon svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.5}
+.about-feat h4{font-size:15px;font-weight:600;color:var(--text-heading);margin-bottom:4px}
+.about-feat p{font-size:13px;color:var(--text-muted);line-height:1.6}
+
+/* ===== TESTIMONIALS — MARQUEE ===== */
+.testimonials{background:var(--black-surface);overflow:hidden}
+.testi-track{display:flex;gap:24px;animation:scroll-testi 30s linear infinite;width:max-content}
+.testi-track:hover{animation-play-state:paused}
+.testi-card{min-width:380px;background:var(--black-card);border:1px solid rgba(200,164,78,.08);border-radius:var(--radius);padding:32px;flex-shrink:0}
+.testi-stars{display:flex;gap:4px;margin-bottom:16px}
+.testi-stars svg{width:16px;height:16px;fill:var(--gold)}
+.testi-card blockquote{font-size:14px;color:var(--text);line-height:1.8;font-style:italic;margin-bottom:20px}
+.testi-author{font-size:13px;font-weight:600;color:var(--text-heading)}
+.testi-role{font-size:12px;color:var(--text-muted)}
+@keyframes scroll-testi{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ===== CTA SECTION ===== */
+.cta-section{text-align:center;padding:120px 32px;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,var(--gold-glow),transparent 70%)}
+.cta-section .section-title{max-width:600px;margin:0 auto 16px}
+.cta-section .section-subtitle{margin:0 auto 40px;text-align:center}
+.cta-phone{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,4vw,48px);color:var(--gold);margin-bottom:32px;display:flex;align-items:center;justify-content:center;gap:12px}
+.cta-phone svg{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:2}
+
+/* ===== FOOTER ===== */
+footer{background:var(--black-surface);border-top:1px solid rgba(200,164,78,.08);padding:48px 0 32px}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px}
+.footer-brand{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--cream);letter-spacing:2px}
+.footer-links{display:flex;gap:24px}
+.footer-links a{font-size:13px;color:var(--text-muted)}
+.footer-links a:hover{color:var(--gold)}
+.footer-copy{width:100%;text-align:center;font-size:12px;color:var(--mid-gray);margin-top:24px;padding-top:24px;border-top:1px solid rgba(200,164,78,.06)}
+
+/* ===== VERO BADGE ===== */
+.vero-badge{position:fixed;bottom:20px;right:20px;background:rgba(10,10,10,.85);backdrop-filter:blur(12px);border:1px solid rgba(200,164,78,.15);padding:10px 18px;border-radius:50px;font-size:11px;color:var(--text-muted);z-index:100;display:flex;align-items:center;gap:6px}
+.vero-badge strong{color:var(--gold);font-weight:600}
+
+/* ===== REVEAL ANIMATIONS ===== */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}
+.rv-l{opacity:0;transform:translateX(-40px);transition:opacity .7s,transform .7s}
+.rv-r{opacity:0;transform:translateX(40px);transition:opacity .7s,transform .7s}
+.rv.visible,.rv-l.visible,.rv-r.visible{opacity:1;transform:translate(0)}
+.stagger>*{opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}
+.stagger.visible>*{opacity:1;transform:translateY(0)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+.hero{grid-template-columns:1fr;min-height:auto}
+.hero-content{padding:120px 24px 60px;order:2}
+.hero-image{height:50vh;order:1}
+.hero-image::after{background:linear-gradient(to top,var(--black),transparent 40%)}
+.hero-stats{gap:24px}
+.nav{display:none;position:fixed;inset:0;top:60px;background:rgba(10,10,10,.98);flex-direction:column;align-items:center;justify-content:center;gap:32px;z-index:99}
+.nav.open{display:flex}
+.menu-btn{display:block}
+.services-grid{grid-template-columns:1fr}
+.gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
+.gallery-item:nth-child(1){grid-column:span 2}
+.gallery-item:nth-child(4){grid-row:span 1}
+.about-grid{grid-template-columns:1fr;gap:40px}
+.about-img{aspect-ratio:16/9}
+.testi-card{min-width:300px}
+.section-pad{padding:80px 0}
+.hero h1{font-size:48px}
+}
+@media(max-width:480px){
+.hero-stats{flex-direction:column;gap:16px}
+.hero-actions{flex-direction:column}
+.btn{width:100%;justify-content:center}
+.gallery-grid{grid-template-columns:1fr;grid-auto-rows:200px}
+.gallery-item:nth-child(1){grid-column:span 1;grid-row:span 1}
+}
+</style>
+</head>
+<body>
+
+<!-- PARTICLES -->
+<div class="particles" id="particles"></div>
+
+<!-- HEADER -->
+<header class="header" id="header">
+<div class="header-inner">
+<a href="#" class="logo">
+<svg class="logo-crown" viewBox="0 0 32 32"><path d="M16 4L6 14l4-2 6 8 6-8 4 2L16 4z" fill="currentColor"/><rect x="8" y="22" width="16" height="4" rx="1" fill="currentColor"/></svg>
+KING 61
+</a>
+<nav class="nav" id="nav">
+<a href="#servicos">Serviços</a>
+<a href="#galeria">Galeria</a>
+<a href="#sobre">Sobre</a>
+<a href="https://wa.me/5561993278040?text=Olá!%20Gostaria%20de%20agendar%20um%20horário" class="nav-cta" target="_blank">Agendar</a>
+</nav>
+<button class="menu-btn" id="menuBtn" aria-label="Menu">
+<span></span><span></span><span></span>
+</button>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content">
+<div class="hero-badge">Brasília — DF</div>
+<h1>Estilo que<span>define você.</span></h1>
+<p class="hero-desc">Na Barbearia King 61, cada corte é uma obra de arte. Tradição, precisão e atendimento premium no coração de Brasília.</p>
+<div class="hero-actions">
+<a href="https://wa.me/5561993278040?text=Olá!%20Gostaria%20de%20agendar%20um%20horário" class="btn btn-primary" target="_blank">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+Agendar Horário
+</a>
+<a href="#servicos" class="btn btn-outline">Ver Serviços</a>
+</div>
+<div class="hero-stats">
+<div class="stat"><div class="stat-num" data-count="8">0</div><div class="stat-label">Anos de experiência</div></div>
+<div class="stat"><div class="stat-num" data-count="5000">0</div><div class="stat-label">Clientes atendidos</div></div>
+<div class="stat"><div class="stat-num" data-count="5">0</div><div class="stat-label">Profissionais</div></div>
+</div>
+</div>
+<div class="hero-image">
+<img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=75" alt="Barbearia King 61" loading="eager">
+</div>
+</section>
+
+<!-- SERVICES -->
+<section class="section-pad" id="servicos">
+<div class="container">
+<div class="rv">
+<div class="section-label">Nossos Serviços</div>
+<div class="section-title">Feito para o rei<br>que você é.</div>
+<p class="section-subtitle">Cada serviço é pensado para elevar sua confiança e deixar você no seu melhor.</p>
+</div>
+<div class="services-grid stagger">
+<div class="srv-card">
+<div class="srv-icon"><svg viewBox="0 0 24 24"><path d="M5 3v18M5 3l7 4 7-4v18l-7-4-7 4"/></svg></div>
+<h3>Corte Masculino</h3>
+<p>Degradê, social, navalhado, americano — o corte certo para o seu estilo, executado com precisão e atenção aos detalhes.</p>
+<div class="srv-price">R$ 45</div>
+</div>
+<div class="srv-card">
+<div class="srv-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+<h3>Barba Completa</h3>
+<p>Modelagem com navalha, toalha quente e produtos premium. Sua barba merece um tratamento digno de rei.</p>
+<div class="srv-price">R$ 35</div>
+</div>
+<div class="srv-card">
+<div class="srv-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+<h3>Combo King</h3>
+<p>Corte + barba + sobrancelha + hidratação. O pacote completo para sair renovado e pronto para qualquer ocasião.</p>
+<div class="srv-price">R$ 90</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery section-pad" id="galeria">
+<div class="container">
+<div class="rv">
+<div class="section-label">Galeria</div>
+<div class="section-title">Nosso ambiente &<br>trabalho.</div>
+</div>
+<div class="gallery-grid stagger">
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1585747860019-8004ba7c82e7?auto=format&fit=crop&w=800&q=75" alt="Interior da barbearia" loading="lazy"></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=500&q=75" alt="Corte sendo feito" loading="lazy"></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=500&q=75" alt="Ferramentas de barbeiro" loading="lazy"></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=500&q=75" alt="Cadeira de barbeiro" loading="lazy"></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1493256338651-d82f7acb2b38?auto=format&fit=crop&w=500&q=75" alt="Barba sendo aparada" loading="lazy"></div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="section-pad" id="sobre">
+<div class="container">
+<div class="about-grid">
+<div class="about-img rv-l">
+<img src="https://images.unsplash.com/photo-1521490683712-35a1cb235d1c?auto=format&fit=crop&w=700&q=75" alt="Barbearia King 61 — Ambiente" loading="lazy">
+</div>
+<div class="rv-r">
+<div class="section-label">Sobre Nós</div>
+<div class="section-title">Mais que uma barbearia.<br>Uma experiência.</div>
+<p class="section-subtitle">Na King 61, acreditamos que cada homem merece se sentir como um rei. Nosso espaço foi pensado para oferecer conforto, qualidade e aquele momento de cuidado pessoal que faz toda a diferença.</p>
+<div class="about-features">
+<div class="about-feat">
+<div class="about-feat-icon"><svg viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg></div>
+<div><h4>Produtos Premium</h4><p>Trabalhamos com as melhores marcas do mercado para garantir qualidade em cada serviço.</p></div>
+</div>
+<div class="about-feat">
+<div class="about-feat-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+<div><h4>Ambiente Exclusivo</h4><p>Espaço climatizado, cerveja gelada e aquele papo descontraído que todo homem curte.</p></div>
+</div>
+<div class="about-feat">
+<div class="about-feat-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+<div><h4>Equipe Especializada</h4><p>Barbeiros treinados e apaixonados pelo que fazem, sempre prontos para te atender.</p></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials section-pad">
+<div class="container rv">
+<div class="section-label">Depoimentos</div>
+<div class="section-title">O que nossos clientes<br>dizem.</div>
+</div>
+<div class="testi-track" style="margin-top:56px">
+<div class="testi-card"><div class="testi-stars"><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg></div><blockquote>"Melhor barbearia de Brasília, sem dúvida. Atendimento nota 10, ambiente top e saio sempre satisfeito."</blockquote><div class="testi-author">Rafael M.</div><div class="testi-role">Cliente desde 2022</div></div>
+<div class="testi-card"><div class="testi-stars"><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg></div><blockquote>"Os caras entendem de verdade. Cheguei sem saber o que queria e saí com o melhor corte da minha vida."</blockquote><div class="testi-author">Lucas S.</div><div class="testi-role">Cliente desde 2023</div></div>
+<div class="testi-card"><div class="testi-stars"><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg></div><blockquote>"Ambiente incrível, cerveja gelada e um corte perfeito. King 61 é referência no DF, recomendo demais!"</blockquote><div class="testi-author">Pedro H.</div><div class="testi-role">Cliente desde 2021</div></div>
+<div class="testi-card"><div class="testi-stars"><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg></div><blockquote>"Sempre marco meu horário lá. Os barbeiros são muito profissionais e o combo King vale cada centavo."</blockquote><div class="testi-author">André L.</div><div class="testi-role">Cliente desde 2020</div></div>
+<!-- duplicate for infinite scroll -->
+<div class="testi-card"><div class="testi-stars"><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg></div><blockquote>"Melhor barbearia de Brasília, sem dúvida. Atendimento nota 10, ambiente top e saio sempre satisfeito."</blockquote><div class="testi-author">Rafael M.</div><div class="testi-role">Cliente desde 2022</div></div>
+<div class="testi-card"><div class="testi-stars"><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg></div><blockquote>"Os caras entendem de verdade. Cheguei sem saber o que queria e saí com o melhor corte da minha vida."</blockquote><div class="testi-author">Lucas S.</div><div class="testi-role">Cliente desde 2023</div></div>
+<div class="testi-card"><div class="testi-stars"><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg></div><blockquote>"Ambiente incrível, cerveja gelada e um corte perfeito. King 61 é referência no DF, recomendo demais!"</blockquote><div class="testi-author">Pedro H.</div><div class="testi-role">Cliente desde 2021</div></div>
+<div class="testi-card"><div class="testi-stars"><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.5L10 13.47 5.06 16.1l.94-5.5-4-3.9 5.61-.87z"/></svg></div><blockquote>"Sempre marco meu horário lá. Os barbeiros são muito profissionais e o combo King vale cada centavo."</blockquote><div class="testi-author">André L.</div><div class="testi-role">Cliente desde 2020</div></div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contato">
+<div class="container rv">
+<div class="section-label" style="justify-content:center">Agende Agora</div>
+<div class="section-title">Pronto para o<br>seu melhor corte?</div>
+<p class="section-subtitle">Entre em contato pelo WhatsApp e agende seu horário. Atendimento rápido e sem complicação.</p>
+<div class="cta-phone">
+<svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+(61) 99327-8040
+</div>
+<a href="https://wa.me/5561993278040?text=Olá!%20Gostaria%20de%20agendar%20um%20horário%20na%20King%2061" class="btn btn-primary" target="_blank" style="margin:0 auto">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+Chamar no WhatsApp
+</a>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="footer-inner">
+<div class="footer-brand">👑 Barbearia King 61</div>
+<div class="footer-links">
+<a href="#servicos">Serviços</a>
+<a href="#galeria">Galeria</a>
+<a href="#sobre">Sobre</a>
+<a href="#contato">Contato</a>
+</div>
+</div>
+<div class="footer-copy">Brasília — DF &bull; (61) 99327-8040 &bull; © 2024 Barbearia King 61. Todos os direitos reservados.</div>
+</div>
+</footer>
+
+<!-- VERO BADGE -->
+<a href="https://wa.me/5561995048954?text=Quero%20um%20site%20como%20este!" class="vero-badge" target="_blank">
+Feito por <strong>VERO</strong>
+</a>
+
+<script>
+// Header scroll effect
+const header=document.getElementById('header');
+window.addEventListener('scroll',()=>{header.classList.toggle('scrolled',window.scrollY>60)});
+
+// Mobile menu
+const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+menuBtn.addEventListener('click',()=>{nav.classList.toggle('open');menuBtn.classList.toggle('active')});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+
+// Scroll reveal
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');if(e.target.classList.contains('stagger')){[...e.target.children].forEach((c,i)=>{c.style.transitionDelay=i*.12+'s';setTimeout(()=>c.style.opacity=1,10)})}observer.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.rv,.rv-l,.rv-r,.stagger').forEach(el=>observer.observe(el));
+
+// Counter animation
+const counters=document.querySelectorAll('[data-count]');
+const countObserver=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){const target=+e.target.dataset.count;const duration=1800;const start=performance.now();const step=ts=>{const p=Math.min((ts-start)/duration,1);const eased=1-Math.pow(1-p,3);e.target.textContent=Math.round(eased*target).toLocaleString('pt-BR')+(target>=1000?'+':'');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);countObserver.unobserve(e.target)}})},{threshold:.5});
+counters.forEach(c=>countObserver.observe(c));
+
+// Floating particles
+(function(){const container=document.getElementById('particles');for(let i=0;i<20;i++){const p=document.createElement('div');p.className='particle';const size=Math.random()*3+1;p.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${Math.random()*15+10}s;animation-delay:${Math.random()*10}s`;container.appendChild(p)}})();
+</script>
+</body>
+</html>
