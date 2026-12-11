@@ -3,169 +3,156 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Art House — Artigos para Casa | Aracaju</title>
+<title>Art House Tattoo Shop — Materiais para Tatuagem | Aracaju</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
---cream:#FAF6F1;--cream-dark:#F0E8DE;--cream-deep:#E8DDD0;
---terra:#C4725A;--terra-dark:#A85D48;--terra-glow:rgba(196,114,90,.12);--terra-soft:rgba(196,114,90,.06);
---sage:#8B9E82;--sage-dark:#6E8366;--sage-soft:rgba(139,158,130,.10);
---charcoal:#2C2C2C;--charcoal-mid:#3D3D3D;--charcoal-light:#555;
---gold:#C9A96E;--gold-soft:rgba(201,169,110,.15);
---white:#FFFFFF;--text:#4A4A4A;--text-light:#7A7A7A;--text-heading:#2C2C2C;
+--bg:#0D0D0D;--bg-card:#151515;--bg-elevated:#1C1C1C;--bg-surface:#111111;
+--violet:#9B5DE5;--violet-dark:#7B3FC4;--violet-glow:rgba(155,93,229,.15);--violet-soft:rgba(155,93,229,.08);
+--cyan:#00F5D4;--cyan-dark:#00C4A7;--cyan-glow:rgba(0,245,212,.12);--cyan-soft:rgba(0,245,212,.06);
+--pink:#F15BB5;--pink-glow:rgba(241,91,181,.12);
+--white:#F0F0F0;--white-soft:#CCCCCC;--gray:#888;--gray-dark:#555;
+--text:#BBBBBB;--text-muted:#777;--text-heading:#F0F0F0;
 }
 html{scroll-behavior:smooth;overflow-x:hidden}
-body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--cream);overflow-x:hidden}
-h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;color:var(--text-heading);font-weight:600}
+body{font-family:'Space Grotesk',sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Archivo Black',sans-serif;color:var(--text-heading);text-transform:uppercase;letter-spacing:.5px}
 a{text-decoration:none;color:inherit}
 img{max-width:100%;display:block}
 
 /* ── Preview Banner ── */
-.preview-banner{position:fixed;top:0;left:0;width:100%;background:linear-gradient(135deg,var(--terra),var(--terra-dark));color:#fff;text-align:center;padding:10px 20px;font-size:.82rem;font-weight:600;z-index:9999;letter-spacing:.5px}
-.preview-banner span{opacity:.85;font-weight:400}
+.preview-banner{position:fixed;top:0;left:0;width:100%;background:linear-gradient(90deg,var(--violet),var(--pink),var(--cyan));color:#000;text-align:center;padding:10px 20px;font-size:.8rem;font-weight:700;z-index:9999;letter-spacing:1px}
 
 /* ── Header ── */
-header{position:fixed;top:38px;left:0;width:100%;z-index:999;padding:18px 40px;display:flex;align-items:center;justify-content:space-between;transition:all .5s}
-header.scrolled{background:rgba(250,246,241,.92);backdrop-filter:blur(16px);box-shadow:0 1px 20px rgba(0,0,0,.06);padding:12px 40px}
-.logo{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:700;color:var(--charcoal);letter-spacing:1px}
-.logo em{font-style:italic;color:var(--terra);font-weight:600}
+header{position:fixed;top:38px;left:0;width:100%;z-index:999;padding:18px 48px;display:flex;align-items:center;justify-content:space-between;transition:all .5s}
+header.scrolled{background:rgba(13,13,13,.92);backdrop-filter:blur(20px);box-shadow:0 1px 30px rgba(155,93,229,.08);padding:12px 48px}
+.logo{font-family:'Archivo Black',sans-serif;font-size:1.5rem;color:#fff;text-transform:uppercase;letter-spacing:2px}
+.logo span{background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 nav{display:flex;gap:28px;align-items:center}
-nav a{font-size:.85rem;font-weight:500;color:var(--charcoal-light);letter-spacing:.3px;transition:color .3s;position:relative}
-nav a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--terra);transition:width .3s}
-nav a:hover{color:var(--terra)}nav a:hover::after{width:100%}
-.nav-cta{background:var(--terra);color:#fff!important;padding:10px 24px;border-radius:40px;font-weight:600;transition:all .3s}
-.nav-cta:hover{background:var(--terra-dark);transform:translateY(-1px)}
-.nav-cta::after{display:none!important}
+nav a{font-size:.82rem;font-weight:500;color:var(--gray);letter-spacing:.5px;text-transform:uppercase;transition:color .3s}
+nav a:hover{color:var(--cyan)}
+.nav-cta{background:linear-gradient(135deg,var(--violet),var(--violet-dark));color:#fff!important;padding:10px 26px;border-radius:6px;font-weight:700;transition:all .3s;font-size:.8rem}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 25px rgba(155,93,229,.4)}
 .menu-btn{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px}
-.menu-btn span{display:block;width:24px;height:2px;background:var(--charcoal);transition:.3s}
+.menu-btn span{display:block;width:24px;height:2px;background:#fff;transition:.3s}
 
 /* ── Hero ── */
-.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:140px 60px 80px;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:0;right:0;width:55%;height:100%;background:var(--cream-dark);clip-path:polygon(12% 0,100% 0,100% 100%,0% 100%);z-index:0}
-.hero-text{position:relative;z-index:2;max-width:540px}
-.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--terra-soft);border:1px solid rgba(196,114,90,.2);padding:8px 18px;border-radius:40px;font-size:.78rem;font-weight:600;color:var(--terra);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:28px}
-.hero-tag::before{content:'';width:6px;height:6px;background:var(--terra);border-radius:50%;animation:pulse-dot 2s infinite}
-@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.6)}}
-.hero h1{font-size:clamp(2.8rem,5.5vw,4.2rem);line-height:1.1;margin-bottom:20px;font-weight:700}
-.hero h1 .accent{color:var(--terra);font-style:italic;font-weight:600}
-.hero p{font-size:1.05rem;line-height:1.75;color:var(--text-light);margin-bottom:36px;max-width:460px}
-.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
-.btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--terra);color:#fff;padding:16px 36px;border-radius:50px;font-weight:600;font-size:.95rem;transition:all .3s;border:none;cursor:pointer}
-.btn-primary:hover{background:var(--terra-dark);transform:translateY(-2px);box-shadow:0 8px 30px rgba(196,114,90,.3)}
-.btn-outline{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--charcoal);padding:16px 36px;border-radius:50px;font-weight:600;font-size:.95rem;border:2px solid var(--charcoal);transition:all .3s;cursor:pointer}
-.btn-outline:hover{background:var(--charcoal);color:#fff;transform:translateY(-2px)}
-.hero-img-wrap{position:relative;z-index:2;display:flex;justify-content:center;align-items:center}
-.hero-img{width:85%;aspect-ratio:3/4;object-fit:cover;border-radius:24px 24px 120px 24px;box-shadow:0 30px 80px rgba(0,0,0,.12)}
-.hero-float{position:absolute;z-index:3;background:var(--white);border-radius:16px;padding:16px 22px;box-shadow:0 10px 40px rgba(0,0,0,.08);display:flex;align-items:center;gap:12px;animation:float 4s ease-in-out infinite}
-.hero-float.f1{bottom:15%;left:-5%}
-.hero-float.f2{top:20%;right:-2%;animation-delay:1.5s}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-.hero-float .icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem}
-.hero-float .icon.terra{background:var(--terra-glow);color:var(--terra)}
-.hero-float .icon.sage{background:var(--sage-soft);color:var(--sage)}
-.hero-float .info{font-size:.82rem;color:var(--text-light)}
-.hero-float .info strong{display:block;font-size:.95rem;color:var(--text-heading);font-weight:600}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:160px 40px 100px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:url("https://images.unsplash.com/photo-1598371839696-5c5bb1c12e35?auto=format&fit=crop&w=1600&q=75") center/cover no-repeat;opacity:.18;z-index:0}
+.hero::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:50%;background:linear-gradient(to top,var(--bg),transparent);z-index:1}
+.hero-content{position:relative;z-index:2;max-width:800px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--violet);padding:8px 20px;border-radius:4px;font-size:.72rem;font-weight:700;color:var(--violet);text-transform:uppercase;letter-spacing:2.5px;margin-bottom:30px}
+.hero-badge::before{content:'';width:8px;height:8px;background:var(--cyan);border-radius:50%;animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.5)}}
+.hero h1{font-size:clamp(3rem,7vw,5.5rem);line-height:1;margin-bottom:24px;letter-spacing:-1px}
+.hero h1 .gradient{background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1.1rem;line-height:1.75;color:var(--gray);margin-bottom:40px;max-width:560px;margin-left:auto;margin-right:auto}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-glow{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--violet),var(--violet-dark));color:#fff;padding:16px 38px;border-radius:6px;font-weight:700;font-size:.9rem;transition:all .3s;border:none;cursor:pointer;text-transform:uppercase;letter-spacing:1px}
+.btn-glow:hover{transform:translateY(-3px);box-shadow:0 10px 40px rgba(155,93,229,.4)}
+.btn-ghost{display:inline-flex;align-items:center;gap:10px;background:transparent;color:#fff;padding:16px 38px;border-radius:6px;font-weight:700;font-size:.9rem;border:1px solid var(--gray-dark);transition:all .3s;cursor:pointer;text-transform:uppercase;letter-spacing:1px}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px)}
 
-/* ── Organic shapes (decorative) ── */
-.organic-bg{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;pointer-events:none;z-index:0}
+/* ── Neon line divider ── */
+.neon-line{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--violet),var(--cyan),transparent);margin:0}
+
+/* ── Stats ── */
+.stats{padding:60px 48px;background:var(--bg-card)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;text-align:center}
+.stat-num{font-family:'Archivo Black',sans-serif;font-size:2.8rem;line-height:1;background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{font-size:.78rem;color:var(--gray);text-transform:uppercase;letter-spacing:2px;margin-top:8px}
 
 /* ── Section shared ── */
-.section{padding:100px 60px;position:relative}
-.section-label{display:inline-flex;align-items:center;gap:8px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:2.5px;color:var(--terra);margin-bottom:16px}
-.section-label::before{content:'';width:30px;height:2px;background:var(--terra)}
-.section-title{font-size:clamp(2rem,4vw,2.8rem);line-height:1.2;margin-bottom:20px}
-.section-sub{font-size:1.05rem;color:var(--text-light);max-width:560px;line-height:1.7}
+.section{padding:100px 48px;position:relative}
+.section-label{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:3px;color:var(--cyan);margin-bottom:16px}
+.section-label::before{content:'';width:30px;height:2px;background:var(--cyan)}
+.section-title{font-size:clamp(2rem,4vw,2.8rem);line-height:1.15;margin-bottom:16px}
+.section-sub{font-size:1rem;color:var(--gray);max-width:520px;line-height:1.75}
 
 /* ── Categories ── */
-.categories{background:var(--white)}
-.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:50px}
-.cat-card{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4;cursor:pointer;group:true}
-.cat-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.cat-card:hover img{transform:scale(1.08)}
-.cat-overlay{position:absolute;bottom:0;left:0;width:100%;padding:28px 24px;background:linear-gradient(to top,rgba(44,44,44,.85),transparent);display:flex;flex-direction:column;justify-content:flex-end}
-.cat-overlay h3{color:#fff;font-size:1.4rem;margin-bottom:4px}
-.cat-overlay p{color:rgba(255,255,255,.75);font-size:.82rem;font-weight:500}
-.cat-card::after{content:'→';position:absolute;top:20px;right:20px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);display:grid;place-items:center;color:#fff;font-size:1.1rem;opacity:0;transform:translateY(8px);transition:all .3s}
-.cat-card:hover::after{opacity:1;transform:translateY(0)}
+.categories{background:var(--bg)}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:50px}
+.cat-card{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:3/4;cursor:pointer;border:1px solid rgba(255,255,255,.04)}
+.cat-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s;filter:brightness(.7)}
+.cat-card:hover img{transform:scale(1.08);filter:brightness(.85)}
+.cat-overlay{position:absolute;bottom:0;left:0;width:100%;padding:28px 20px;background:linear-gradient(to top,rgba(13,13,13,.95) 20%,transparent);display:flex;flex-direction:column;justify-content:flex-end}
+.cat-overlay h3{color:#fff;font-size:1.1rem;margin-bottom:4px;letter-spacing:1px}
+.cat-overlay p{color:var(--gray);font-size:.78rem;font-weight:500;text-transform:uppercase;letter-spacing:1px}
+.cat-card::before{content:'';position:absolute;inset:0;border-radius:12px;border:1px solid transparent;background:linear-gradient(135deg,var(--violet-glow),transparent,var(--cyan-glow)) border-box;z-index:1;opacity:0;transition:opacity .3s;pointer-events:none}
+.cat-card:hover::before{opacity:1}
 
-/* ── About (split) ── */
-.about{background:var(--cream)}
+/* ── About ── */
+.about{background:var(--bg-card)}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:50px}
-.about-img-area{position:relative}
-.about-img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px}
-.about-badge{position:absolute;bottom:-20px;right:-20px;background:var(--terra);color:#fff;padding:24px 28px;border-radius:20px;text-align:center;box-shadow:0 10px 40px rgba(196,114,90,.3)}
-.about-badge .num{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;line-height:1}
-.about-badge .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:1.5px;margin-top:4px;opacity:.85}
-.about-features{display:flex;flex-direction:column;gap:24px;margin-top:32px}
+.about-img-wrap{position:relative}
+.about-img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,.05)}
+.about-glow{position:absolute;top:-40px;left:-40px;width:200px;height:200px;background:var(--violet);border-radius:50%;filter:blur(100px);opacity:.2;pointer-events:none}
+.about-features{display:flex;flex-direction:column;gap:28px;margin-top:36px}
 .about-feat{display:flex;gap:16px;align-items:flex-start}
-.about-feat .dot{width:44px;height:44px;min-width:44px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem}
-.about-feat .dot.t{background:var(--terra-glow);color:var(--terra)}
-.about-feat .dot.s{background:var(--sage-soft);color:var(--sage)}
-.about-feat .dot.g{background:var(--gold-soft);color:var(--gold)}
-.about-feat h4{font-size:1.05rem;margin-bottom:4px}
-.about-feat p{font-size:.88rem;color:var(--text-light);line-height:1.6}
-
-/* ── Highlights strip ── */
-.highlights{background:var(--charcoal);color:#fff;padding:70px 60px}
-.hl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;text-align:center}
-.hl-item .num{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:var(--terra);line-height:1}
-.hl-item .unit{font-size:.85rem;color:rgba(255,255,255,.55);margin-top:6px;text-transform:uppercase;letter-spacing:1.5px}
+.about-feat .ic{width:48px;height:48px;min-width:48px;border-radius:10px;display:grid;place-items:center;font-size:1.3rem;border:1px solid rgba(255,255,255,.06)}
+.about-feat .ic.v{background:var(--violet-soft);color:var(--violet)}
+.about-feat .ic.c{background:var(--cyan-soft);color:var(--cyan)}
+.about-feat .ic.p{background:var(--pink-glow);color:var(--pink)}
+.about-feat h4{font-size:.95rem;margin-bottom:4px;text-transform:none;font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:0}
+.about-feat p{font-size:.85rem;color:var(--gray);line-height:1.6}
 
 /* ── Products showcase ── */
-.products{background:var(--white)}
-.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:50px}
-.prod-card{background:var(--cream);border-radius:20px;overflow:hidden;transition:transform .3s,box-shadow .3s}
-.prod-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.08)}
-.prod-card img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.products{background:var(--bg)}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px}
+.prod-card{background:var(--bg-card);border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.04);transition:transform .3s,box-shadow .3s,border-color .3s}
+.prod-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(155,93,229,.12);border-color:rgba(155,93,229,.15)}
+.prod-card img{width:100%;aspect-ratio:1/1;object-fit:cover;filter:brightness(.8)}
 .prod-info{padding:24px}
-.prod-info .cat-tag{font-size:.72rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--terra);font-weight:700;margin-bottom:8px}
-.prod-info h3{font-size:1.2rem;margin-bottom:6px}
-.prod-info p{font-size:.85rem;color:var(--text-light);line-height:1.6}
+.prod-tag{font-size:.68rem;text-transform:uppercase;letter-spacing:2px;color:var(--cyan);font-weight:700;margin-bottom:8px}
+.prod-info h3{font-size:1.1rem;margin-bottom:8px;text-transform:none;font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:0}
+.prod-info p{font-size:.84rem;color:var(--gray);line-height:1.6}
 
-/* ── Testimonials ── */
-.testimonials{background:var(--cream-dark)}
-.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:50px}
-.test-card{background:var(--white);border-radius:20px;padding:36px 30px;position:relative}
-.test-card::before{content:'"';font-family:'Cormorant Garamond',serif;font-size:5rem;color:var(--terra);opacity:.2;position:absolute;top:10px;right:24px;line-height:1}
-.test-stars{color:var(--gold);font-size:.9rem;margin-bottom:14px;letter-spacing:2px}
-.test-card blockquote{font-size:.92rem;line-height:1.7;color:var(--text);font-style:italic;margin-bottom:20px}
-.test-author{display:flex;align-items:center;gap:12px}
-.test-avatar{width:42px;height:42px;border-radius:50%;background:var(--terra-glow);display:grid;place-items:center;color:var(--terra);font-weight:700;font-size:1rem}
-.test-author .name{font-weight:600;font-size:.88rem;color:var(--text-heading)}
-.test-author .role{font-size:.78rem;color:var(--text-light)}
+/* ── Why us (horizontal cards) ── */
+.why-us{background:var(--bg-card)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px}
+.why-card{background:var(--bg-elevated);border-radius:14px;padding:36px 28px;border:1px solid rgba(255,255,255,.04);transition:border-color .3s}
+.why-card:hover{border-color:rgba(155,93,229,.2)}
+.why-card .num{font-family:'Archivo Black',sans-serif;font-size:3rem;background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;opacity:.3;line-height:1;margin-bottom:16px}
+.why-card h3{font-size:1rem;margin-bottom:10px;text-transform:none;font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:0}
+.why-card p{font-size:.85rem;color:var(--gray);line-height:1.6}
+
+/* ── Brands strip ── */
+.brands{padding:60px 48px;background:var(--bg);text-align:center}
+.brands p{font-size:.72rem;text-transform:uppercase;letter-spacing:3px;color:var(--gray-dark);margin-bottom:30px}
+.brands-row{display:flex;justify-content:center;gap:50px;flex-wrap:wrap;align-items:center;opacity:.4}
+.brands-row span{font-family:'Archivo Black',sans-serif;font-size:1.3rem;color:#fff;text-transform:uppercase;letter-spacing:2px}
 
 /* ── Location ── */
-.location{background:var(--white)}
+.location{background:var(--bg-card)}
 .loc-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;margin-top:50px;align-items:stretch}
-.loc-map{border-radius:20px;overflow:hidden;min-height:380px}
-.loc-map iframe{width:100%;height:100%;border:none;filter:saturate(.8)}
-.loc-info{display:flex;flex-direction:column;gap:20px}
-.loc-card{background:var(--cream);border-radius:16px;padding:24px;display:flex;gap:16px;align-items:flex-start}
-.loc-card .ic{width:44px;height:44px;min-width:44px;border-radius:12px;background:var(--terra-glow);display:grid;place-items:center;font-size:1.2rem;color:var(--terra)}
-.loc-card h4{font-size:.95rem;margin-bottom:4px}
-.loc-card p{font-size:.88rem;color:var(--text-light);line-height:1.5}
+.loc-map{border-radius:14px;overflow:hidden;min-height:380px;border:1px solid rgba(255,255,255,.04)}
+.loc-map iframe{width:100%;height:100%;border:none;filter:invert(.92) hue-rotate(180deg) saturate(.6) brightness(.7)}
+.loc-info{display:flex;flex-direction:column;gap:18px}
+.loc-card{background:var(--bg-elevated);border-radius:12px;padding:22px;display:flex;gap:16px;align-items:flex-start;border:1px solid rgba(255,255,255,.04)}
+.loc-card .ic{width:44px;height:44px;min-width:44px;border-radius:10px;background:var(--violet-soft);display:grid;place-items:center;font-size:1.1rem;color:var(--violet)}
+.loc-card h4{font-size:.9rem;margin-bottom:4px;text-transform:none;font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:0}
+.loc-card p{font-size:.85rem;color:var(--gray);line-height:1.5}
 
 /* ── CTA ── */
-.cta-section{background:linear-gradient(135deg,var(--charcoal) 0%,var(--charcoal-mid) 100%);padding:100px 60px;text-align:center;position:relative;overflow:hidden}
-.cta-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,var(--terra-glow) 0%,transparent 70%);filter:blur(60px);pointer-events:none}
-.cta-section .section-label{color:var(--gold)}
-.cta-section .section-label::before{background:var(--gold)}
-.cta-section .section-title{color:#fff}
-.cta-section p{color:rgba(255,255,255,.65);max-width:520px;margin:0 auto 36px;line-height:1.7}
+.cta-section{padding:120px 48px;text-align:center;position:relative;overflow:hidden;background:var(--bg)}
+.cta-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,var(--violet-glow) 0%,transparent 70%);filter:blur(80px);pointer-events:none}
+.cta-section::after{content:'';position:absolute;top:40%;left:60%;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,var(--cyan-glow) 0%,transparent 70%);filter:blur(80px);pointer-events:none}
+.cta-section .section-title{font-size:clamp(2.2rem,5vw,3.5rem)}
+.cta-section p{color:var(--gray);max-width:520px;margin:16px auto 40px;line-height:1.7;font-size:1rem}
 
 /* ── Footer ── */
-footer{background:var(--charcoal);color:rgba(255,255,255,.5);padding:40px 60px;display:flex;justify-content:space-between;align-items:center;font-size:.82rem;border-top:1px solid rgba(255,255,255,.06)}
-footer .brand{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:#fff}
-footer .brand em{color:var(--terra);font-style:italic}
-footer .vero{color:var(--terra);font-weight:600}
-footer a{color:var(--terra)}
+footer{background:var(--bg-card);color:var(--gray-dark);padding:40px 48px;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;border-top:1px solid rgba(255,255,255,.04)}
+footer .brand{font-family:'Archivo Black',sans-serif;font-size:1.2rem;color:#fff;text-transform:uppercase;letter-spacing:2px}
+footer .brand span{background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+footer .vero{color:var(--violet);font-weight:700}
+footer a{color:var(--violet)}
 
 /* ── Scroll Reveal ── */
 .rv{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}
-.rv-l{opacity:0;transform:translateX(-40px);transition:opacity .7s,transform .7s}
-.rv-r{opacity:0;transform:translateX(40px);transition:opacity .7s,transform .7s}
+.rv-l{opacity:0;transform:translateX(-50px);transition:opacity .7s,transform .7s}
+.rv-r{opacity:0;transform:translateX(50px);transition:opacity .7s,transform .7s}
 .rv.show,.rv-l.show,.rv-r.show{opacity:1;transform:translate(0)}
 .stagger>*{opacity:0;transform:translateY(30px);transition:opacity .5s,transform .5s}
 .stagger.show>*{opacity:1;transform:translateY(0)}
@@ -174,55 +161,49 @@ footer a{color:var(--terra)}
 .stagger.show>*:nth-child(3){transition-delay:.25s}
 .stagger.show>*:nth-child(4){transition-delay:.35s}
 
-/* ── Grain Texture ── */
-body::after{content:'';position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9998;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* ── Grain overlay ── */
+body::after{content:'';position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9998;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* ── Floating Leaves (decorative particles) ── */
-.leaf{position:fixed;pointer-events:none;z-index:0;opacity:.12;font-size:1.2rem}
+/* ── Ink splat particles ── */
+.ink-particle{position:fixed;pointer-events:none;z-index:0;border-radius:50%;filter:blur(1px)}
 
 /* ── Responsive ── */
 @media(max-width:1024px){
-.hero{grid-template-columns:1fr;padding:140px 30px 60px;text-align:center}
-.hero::before{width:100%;clip-path:polygon(0 50%,100% 35%,100% 100%,0 100%)}
-.hero-text{max-width:100%}.hero p{max-width:100%}.hero-btns{justify-content:center}
-.hero-img-wrap{margin-top:40px}.hero-float{display:none}
-.section{padding:70px 30px}
+.section{padding:70px 24px}
+.hero{padding:140px 24px 80px}
 .cat-grid{grid-template-columns:repeat(2,1fr)}
 .about-grid{grid-template-columns:1fr;gap:40px}
-.hl-grid{grid-template-columns:repeat(2,1fr);gap:30px}
 .prod-grid{grid-template-columns:repeat(2,1fr)}
-.test-grid{grid-template-columns:1fr}
+.why-grid{grid-template-columns:1fr}
 .loc-grid{grid-template-columns:1fr}
-nav{display:none}
-.menu-btn{display:flex}
-header{padding:14px 24px}
-.highlights{padding:50px 30px}
-.cta-section{padding:70px 30px}
-footer{flex-direction:column;gap:16px;text-align:center;padding:30px 24px}
+.stats{padding:50px 24px}.stats-grid{grid-template-columns:repeat(2,1fr);gap:30px}
+nav{display:none}.menu-btn{display:flex}
+header{padding:14px 20px}
+.brands{padding:40px 24px}
+footer{flex-direction:column;gap:14px;text-align:center;padding:30px 20px}
+.cta-section{padding:80px 24px}
 }
 @media(max-width:600px){
-.hero h1{font-size:2.2rem}
+.hero h1{font-size:2.6rem}
 .cat-grid{grid-template-columns:1fr}
 .prod-grid{grid-template-columns:1fr}
-.hl-grid{grid-template-columns:repeat(2,1fr)}
-.about-badge{position:relative;bottom:auto;right:auto;margin-top:16px;display:inline-block}
 }
 </style>
 </head>
 <body>
 
 <!-- Preview Banner -->
-<div class="preview-banner">🏠 Prévia exclusiva — Art House · <span>Válida até 18/12/2026</span></div>
+<div class="preview-banner">⚡ PRÉVIA EXCLUSIVA — ART HOUSE TATTOO SHOP · Válida até 18/12/2026</div>
 
 <!-- Header -->
 <header id="hdr">
-  <a href="#" class="logo">Art <em>House</em></a>
+  <a href="#" class="logo">Art <span>House</span></a>
   <nav>
+    <a href="#produtos">Produtos</a>
     <a href="#categorias">Categorias</a>
     <a href="#sobre">Sobre</a>
-    <a href="#produtos">Destaques</a>
-    <a href="#localizacao">Encontre-nos</a>
-    <a href="https://wa.me/5579988497633?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais!" class="nav-cta" target="_blank">WhatsApp</a>
+    <a href="#localizacao">Localização</a>
+    <a href="https://wa.me/5579988497633?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20os%20materiais!" class="nav-cta" target="_blank">WhatsApp</a>
   </nav>
   <button class="menu-btn" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Menu">
     <span></span><span></span><span></span>
@@ -231,51 +212,68 @@ footer{flex-direction:column;gap:16px;text-align:center;padding:30px 24px}
 
 <!-- Hero -->
 <section class="hero">
-  <div class="hero-text rv-l">
-    <div class="hero-tag"><span>Aracaju · SE</span></div>
-    <h1>Transforme sua <span class="accent">casa</span> em um lugar único</h1>
-    <p>Descubra peças que contam histórias. Na Art House, cada detalhe é escolhido para criar ambientes com personalidade, conforto e estilo.</p>
+  <div class="hero-content rv">
+    <div class="hero-badge">Aracaju · SE — Materiais para Tatuagem</div>
+    <h1>Tudo que a sua <span class="gradient">arte</span> precisa</h1>
+    <p>Agulhas, tintas, máquinas e acessórios profissionais. Na Art House, cada material é selecionado para garantir qualidade, segurança e performance no traço.</p>
     <div class="hero-btns">
-      <a href="https://wa.me/5579988497633?text=Ol%C3%A1!%20Vi%20o%20site%20e%20gostaria%20de%20conhecer%20os%20produtos!" class="btn-primary" target="_blank">Fale Conosco →</a>
-      <a href="#categorias" class="btn-outline">Ver Categorias</a>
-    </div>
-  </div>
-  <div class="hero-img-wrap rv-r">
-    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=75" alt="Sala decorada com estilo" class="hero-img">
-    <div class="hero-float f1">
-      <div class="icon terra">🏡</div>
-      <div class="info"><strong>Ambientes Únicos</strong>Decoração com personalidade</div>
-    </div>
-    <div class="hero-float f2">
-      <div class="icon sage">✨</div>
-      <div class="info"><strong>Peças Exclusivas</strong>Curadoria especial</div>
+      <a href="https://wa.me/5579988497633?text=Ol%C3%A1!%20Vi%20o%20site%20e%20gostaria%20de%20ver%20o%20catálogo!" class="btn-glow" target="_blank">Ver Catálogo →</a>
+      <a href="#categorias" class="btn-ghost">Explorar</a>
     </div>
   </div>
 </section>
+
+<!-- Neon line -->
+<div class="neon-line"></div>
+
+<!-- Stats -->
+<section class="stats">
+  <div class="stats-grid stagger">
+    <div>
+      <div class="stat-num" data-count="500">0</div>
+      <div class="stat-label">Produtos no catálogo</div>
+    </div>
+    <div>
+      <div class="stat-num" data-count="200">0</div>
+      <div class="stat-label">Tatuadores parceiros</div>
+    </div>
+    <div>
+      <div class="stat-num" data-count="15">0</div>
+      <div class="stat-label">Marcas profissionais</div>
+    </div>
+    <div>
+      <div class="stat-num" data-count="98">0</div>
+      <div class="stat-label">% Satisfação</div>
+    </div>
+  </div>
+</section>
+
+<!-- Neon line -->
+<div class="neon-line"></div>
 
 <!-- Categories -->
 <section class="section categories" id="categorias">
   <div class="rv">
     <div class="section-label">Categorias</div>
-    <h2 class="section-title">Explore nosso universo</h2>
-    <p class="section-sub">Cada categoria foi pensada para inspirar e transformar seus espaços favoritos.</p>
+    <h2 class="section-title">Materiais para cada etapa</h2>
+    <p class="section-sub">Do traço ao acabamento — tudo que um tatuador profissional precisa, em um só lugar.</p>
   </div>
   <div class="cat-grid stagger">
     <div class="cat-card">
-      <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=600&q=75" alt="Sala de Estar" loading="lazy">
-      <div class="cat-overlay"><h3>Sala de Estar</h3><p>Almofadas, vasos, quadros e mais</p></div>
+      <img src="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=600&q=75" alt="Máquinas de tatuagem" loading="lazy">
+      <div class="cat-overlay"><h3>Máquinas</h3><p>Rotativas · Coil · Pen</p></div>
     </div>
     <div class="cat-card">
-      <img src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?auto=format&fit=crop&w=600&q=75" alt="Cozinha" loading="lazy">
-      <div class="cat-overlay"><h3>Cozinha</h3><p>Utensílios, organização e charme</p></div>
+      <img src="https://images.unsplash.com/photo-1590246814883-57c511e76ef8?auto=format&fit=crop&w=600&q=75" alt="Tintas para tatuagem" loading="lazy">
+      <div class="cat-overlay"><h3>Tintas</h3><p>Pretas · Coloridas · Veganas</p></div>
     </div>
     <div class="cat-card">
-      <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=600&q=75" alt="Quarto" loading="lazy">
-      <div class="cat-overlay"><h3>Quarto</h3><p>Conforto e aconchego pra descansar</p></div>
+      <img src="https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?auto=format&fit=crop&w=600&q=75" alt="Agulhas de tatuagem" loading="lazy">
+      <div class="cat-overlay"><h3>Agulhas</h3><p>Cartucho · Soldadas · RL · RS · M1</p></div>
     </div>
     <div class="cat-card">
-      <img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=600&q=75" alt="Área externa" loading="lazy">
-      <div class="cat-overlay"><h3>Área Externa</h3><p>Jardim, varanda e momentos ao ar livre</p></div>
+      <img src="https://images.unsplash.com/photo-1562259929-b4e1fd3aef09?auto=format&fit=crop&w=600&q=75" alt="Acessórios de tatuagem" loading="lazy">
+      <div class="cat-overlay"><h3>Acessórios</h3><p>Grips · Fontes · Pedais · Biqueiras</p></div>
     </div>
   </div>
 </section>
@@ -283,53 +281,28 @@ footer{flex-direction:column;gap:16px;text-align:center;padding:30px 24px}
 <!-- About -->
 <section class="section about" id="sobre">
   <div class="about-grid">
-    <div class="about-img-area rv-l">
-      <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=700&q=75" alt="Interior decorado Art House" class="about-img" loading="lazy">
-      <div class="about-badge">
-        <div class="num">Art</div>
-        <div class="lbl">House</div>
-      </div>
+    <div class="about-img-wrap rv-l">
+      <div class="about-glow"></div>
+      <img src="https://images.unsplash.com/photo-1580820267682-426da823b514?auto=format&fit=crop&w=700&q=75" alt="Estúdio de tatuagem" class="about-img" loading="lazy">
     </div>
     <div class="rv-r">
-      <div class="section-label">Sobre Nós</div>
-      <h2 class="section-title">Mais que uma loja, um lar de <em style="color:var(--terra)">inspiração</em></h2>
-      <p class="section-sub">A Art House nasceu da paixão por transformar casas em lares. Acreditamos que cada peça tem o poder de mudar a energia de um ambiente.</p>
+      <div class="section-label">Sobre a Art House</div>
+      <h2 class="section-title" style="text-transform:none;font-family:'Space Grotesk',sans-serif;letter-spacing:0">O seu ponto de apoio na<br>arte da tatuagem</h2>
+      <p class="section-sub">A Art House Tattoo Shop é referência em Aracaju para quem leva a tatuagem a sério. Trabalhamos com marcas consagradas e materiais profissionais que garantem segurança, durabilidade e precisão em cada trabalho.</p>
       <div class="about-features">
         <div class="about-feat">
-          <div class="dot t">🎨</div>
-          <div><h4>Curadoria Artística</h4><p>Selecionamos cada item pensando em harmonia, beleza e funcionalidade para o seu espaço.</p></div>
+          <div class="ic v">🎯</div>
+          <div><h4>Qualidade Profissional</h4><p>Materiais das melhores marcas do mercado nacional e internacional.</p></div>
         </div>
         <div class="about-feat">
-          <div class="dot s">🌿</div>
-          <div><h4>Materiais Naturais</h4><p>Valorizamos peças em madeira, cerâmica, fibras e materiais que trazem calor ao ambiente.</p></div>
+          <div class="ic c">🛡️</div>
+          <div><h4>Biossegurança</h4><p>Todos os descartáveis com certificação e embalagem estéril individual.</p></div>
         </div>
         <div class="about-feat">
-          <div class="dot g">💛</div>
-          <div><h4>Atendimento Especial</h4><p>Ajudamos você a encontrar a peça perfeita. Cada cliente é único, cada casa também.</p></div>
+          <div class="ic p">🚀</div>
+          <div><h4>Entrega Rápida</h4><p>Envio para todo o Sergipe e regiões próximas. Retire na loja ou receba no estúdio.</p></div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- Highlights Strip -->
-<section class="highlights">
-  <div class="hl-grid stagger">
-    <div class="hl-item">
-      <div class="num" data-count="500">0</div>
-      <div class="unit">Produtos no catálogo</div>
-    </div>
-    <div class="hl-item">
-      <div class="num" data-count="1200">0</div>
-      <div class="unit">Clientes satisfeitos</div>
-    </div>
-    <div class="hl-item">
-      <div class="num" data-count="8">0</div>
-      <div class="unit">Anos de experiência</div>
-    </div>
-    <div class="hl-item">
-      <div class="num" data-count="50">0</div>
-      <div class="unit">Fornecedores parceiros</div>
     </div>
   </div>
 </section>
@@ -338,67 +311,72 @@ footer{flex-direction:column;gap:16px;text-align:center;padding:30px 24px}
 <section class="section products" id="produtos">
   <div class="rv">
     <div class="section-label">Destaques</div>
-    <h2 class="section-title">Peças que fazem a diferença</h2>
-    <p class="section-sub">Conheça alguns dos nossos produtos mais amados pelos clientes.</p>
+    <h2 class="section-title">Produtos em alta</h2>
+    <p class="section-sub">Os materiais que os profissionais mais pedem.</p>
   </div>
   <div class="prod-grid stagger">
     <div class="prod-card">
-      <img src="https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?auto=format&fit=crop&w=600&q=75" alt="Vasos decorativos" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1598371839696-5c5bb1c12e35?auto=format&fit=crop&w=600&q=75" alt="Máquina pen" loading="lazy">
       <div class="prod-info">
-        <div class="cat-tag">Decoração</div>
-        <h3>Vasos Artesanais</h3>
-        <p>Peças únicas em cerâmica que trazem sofisticação e vida para qualquer canto.</p>
+        <div class="prod-tag">Máquinas</div>
+        <h3>Máquinas Pen Rotativas</h3>
+        <p>Leves, silenciosas e com regulagem precisa de curso. Ideais para linhas e preenchimento.</p>
       </div>
     </div>
     <div class="prod-card">
-      <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=600&q=75" alt="Almofadas e mantas" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1604431696980-07e518647610?auto=format&fit=crop&w=600&q=75" alt="Cartuchos e agulhas" loading="lazy">
       <div class="prod-info">
-        <div class="cat-tag">Conforto</div>
-        <h3>Almofadas & Mantas</h3>
-        <p>Texturas naturais que transformam o sofá no lugar mais gostoso da casa.</p>
+        <div class="prod-tag">Agulhas</div>
+        <h3>Cartuchos Descartáveis</h3>
+        <p>Configurações RL, RS, M1 e RM. Membrana de segurança anti-refluxo. Caixa com 20un.</p>
       </div>
     </div>
     <div class="prod-card">
-      <img src="https://images.unsplash.com/photo-1513519245088-0e12902e35ca?auto=format&fit=crop&w=600&q=75" alt="Luminárias" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1619451334792-150fd785ee74?auto=format&fit=crop&w=600&q=75" alt="Tintas profissionais" loading="lazy">
       <div class="prod-info">
-        <div class="cat-tag">Iluminação</div>
-        <h3>Luminárias de Design</h3>
-        <p>A luz certa muda tudo. Peças que são arte e funcionalidade ao mesmo tempo.</p>
+        <div class="prod-tag">Tintas</div>
+        <h3>Tintas Profissionais</h3>
+        <p>Pigmentos de alta fixação, homogêneos e fáceis de trabalhar. Preto sólido e paleta completa.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Testimonials -->
-<section class="section testimonials">
+<!-- Why Us -->
+<section class="section why-us">
   <div class="rv">
-    <div class="section-label">Depoimentos</div>
-    <h2 class="section-title">O que dizem nossos clientes</h2>
+    <div class="section-label">Por que a Art House?</div>
+    <h2 class="section-title">Mais que uma loja</h2>
   </div>
-  <div class="test-grid stagger">
-    <div class="test-card">
-      <div class="test-stars">★★★★★</div>
-      <blockquote>Encontrei peças incríveis que transformaram completamente a minha sala. O atendimento é maravilhoso!</blockquote>
-      <div class="test-author">
-        <div class="test-avatar">M</div>
-        <div><div class="name">Mariana S.</div><div class="role">Cliente há 3 anos</div></div>
-      </div>
+  <div class="why-grid stagger">
+    <div class="why-card">
+      <div class="num">01</div>
+      <h3>Atendimento Especializado</h3>
+      <p>Nossa equipe entende de tatuagem de verdade. Ajudamos iniciantes e veteranos a encontrar o material certo.</p>
     </div>
-    <div class="test-card">
-      <div class="test-stars">★★★★★</div>
-      <blockquote>A Art House tem um olhar diferente para decoração. Cada visita é uma surpresa nova. Virei cliente fiel!</blockquote>
-      <div class="test-author">
-        <div class="test-avatar">R</div>
-        <div><div class="name">Rafael L.</div><div class="role">Cliente há 2 anos</div></div>
-      </div>
+    <div class="why-card">
+      <div class="num">02</div>
+      <h3>Preços Competitivos</h3>
+      <p>Trabalhamos direto com distribuidores para oferecer o melhor preço sem abrir mão da qualidade.</p>
     </div>
-    <div class="test-card">
-      <div class="test-stars">★★★★★</div>
-      <blockquote>Presenteei minha mãe com um kit de vasos de lá. Ela amou! Produtos de qualidade com preço justo.</blockquote>
-      <div class="test-author">
-        <div class="test-avatar">C</div>
-        <div><div class="name">Camila F.</div><div class="role">Cliente desde 2025</div></div>
-      </div>
+    <div class="why-card">
+      <div class="num">03</div>
+      <h3>Pronta Entrega</h3>
+      <p>Estoque sempre abastecido. Sem esperar semanas — peça e receba rápido para não parar seu trabalho.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Brands -->
+<section class="brands">
+  <div class="rv">
+    <p>Marcas que trabalhamos</p>
+    <div class="brands-row">
+      <span>Electric Ink</span>
+      <span>Flox</span>
+      <span>Raven</span>
+      <span>Tattoo Ink</span>
+      <span>EZ</span>
     </div>
   </div>
 </section>
@@ -407,7 +385,7 @@ footer{flex-direction:column;gap:16px;text-align:center;padding:30px 24px}
 <section class="section location" id="localizacao">
   <div class="rv">
     <div class="section-label">Encontre-nos</div>
-    <h2 class="section-title">Venha nos visitar</h2>
+    <h2 class="section-title">Visite a loja</h2>
   </div>
   <div class="loc-grid">
     <div class="loc-map rv-l">
@@ -420,15 +398,15 @@ footer{flex-direction:column;gap:16px;text-align:center;padding:30px 24px}
       </div>
       <div class="loc-card">
         <div class="ic">📞</div>
-        <div><h4>Telefone / WhatsApp</h4><p>(79) 98849-7633</p></div>
+        <div><h4>WhatsApp</h4><p>(79) 98849-7633</p></div>
       </div>
       <div class="loc-card">
         <div class="ic">🕐</div>
         <div><h4>Horário</h4><p>Seg – Sex · 9h às 18h<br>Sáb · 9h às 13h</p></div>
       </div>
       <div class="loc-card">
-        <div class="ic">🚗</div>
-        <div><h4>Como chegar</h4><p>No coração do Centro de Aracaju, fácil acesso e estacionamento próximo.</p></div>
+        <div class="ic">📦</div>
+        <div><h4>Envios</h4><p>Entregamos para todo o Sergipe e estados vizinhos. Consulte frete via WhatsApp.</p></div>
       </div>
     </div>
   </div>
@@ -436,19 +414,22 @@ footer{flex-direction:column;gap:16px;text-align:center;padding:30px 24px}
 
 <!-- CTA -->
 <section class="cta-section">
-  <div class="rv">
-    <div class="section-label">Vamos conversar?</div>
-    <h2 class="section-title">Sua casa merece o <em style="color:var(--terra)">melhor</em></h2>
-    <p>Entre em contato pelo WhatsApp e descubra as novidades. Peças novas toda semana!</p>
-    <a href="https://wa.me/5579988497633?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20conhecer%20as%20novidades!" class="btn-primary" target="_blank">Chamar no WhatsApp →</a>
+  <div class="rv" style="position:relative;z-index:2">
+    <div class="section-label">Pronto pra tatuar?</div>
+    <h2 class="section-title">Monte seu <span style="background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent">kit</span> agora</h2>
+    <p>Chama no WhatsApp, manda a lista do que precisa e a gente separa tudo pra você. Atendimento rápido e sem enrolação.</p>
+    <a href="https://wa.me/5579988497633?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20montar%20meu%20kit!" class="btn-glow" target="_blank">Chamar no WhatsApp →</a>
   </div>
 </section>
+
+<!-- Neon line -->
+<div class="neon-line"></div>
 
 <!-- Footer -->
 <footer>
   <div>
-    <div class="brand">Art <em>House</em></div>
-    <span>© 2026 Art House — Todos os direitos reservados</span>
+    <div class="brand">Art <span>House</span></div>
+    <span>© 2026 Art House Tattoo Shop — Todos os direitos reservados</span>
   </div>
   <div>
     Site desenvolvido por <a href="https://wa.me/5561995048954" target="_blank" class="vero">VERO</a>
@@ -461,30 +442,30 @@ const hdr=document.getElementById('hdr');
 window.addEventListener('scroll',()=>{hdr.classList.toggle('scrolled',scrollY>60)});
 
 /* Scroll Reveal */
-const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}})},{threshold:.15});
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.rv,.rv-l,.rv-r,.stagger').forEach(el=>obs.observe(el));
 
 /* Counter animation */
 const cobs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const t=+e.target.dataset.count,d=Math.max(20,2000/t);let c=0;const iv=setInterval(()=>{c+=Math.ceil(t/50);if(c>=t){c=t;clearInterval(iv)}e.target.textContent=c>999?c.toLocaleString('pt-BR'):c+(t>=100?'+':'')},d);cobs.unobserve(e.target)}})},{threshold:.5});
 document.querySelectorAll('[data-count]').forEach(el=>cobs.observe(el));
 
-/* Floating leaf particles */
+/* Ink splat particles */
 (function(){
-const symbols=['🍃','✦','◇','·'];
-for(let i=0;i<12;i++){
-const l=document.createElement('div');
-l.className='leaf';
-l.textContent=symbols[i%symbols.length];
-l.style.left=Math.random()*100+'vw';
-l.style.top=Math.random()*100+'vh';
-l.style.fontSize=(Math.random()*.8+.6)+'rem';
-l.style.animationDuration=(Math.random()*8+12)+'s';
-l.style.animationDelay=(Math.random()*6)+'s';
-l.style.animation=`leafFloat ${Math.random()*8+12}s linear infinite`;
-document.body.appendChild(l);
+const colors=['rgba(155,93,229,.15)','rgba(0,245,212,.1)','rgba(241,91,181,.1)','rgba(255,255,255,.04)'];
+for(let i=0;i<20;i++){
+const p=document.createElement('div');
+p.className='ink-particle';
+const s=Math.random()*6+2;
+p.style.width=s+'px';p.style.height=s+'px';
+p.style.left=Math.random()*100+'vw';
+p.style.top=Math.random()*100+'vh';
+p.style.background=colors[i%colors.length];
+p.style.animation=`inkDrift ${Math.random()*12+10}s linear infinite`;
+p.style.animationDelay=(Math.random()*8)+'s';
+document.body.appendChild(p);
 }
 const st=document.createElement('style');
-st.textContent=`@keyframes leafFloat{0%{transform:translateY(0) rotate(0);opacity:.12}25%{transform:translateY(-30vh) rotate(90deg) translateX(5vw);opacity:.08}50%{transform:translateY(-60vh) rotate(180deg) translateX(-3vw);opacity:.12}75%{transform:translateY(-90vh) rotate(270deg) translateX(4vw);opacity:.06}100%{transform:translateY(-120vh) rotate(360deg);opacity:0}}`;
+st.textContent=`@keyframes inkDrift{0%{transform:translateY(0) translateX(0);opacity:.3}25%{transform:translateY(-25vh) translateX(3vw);opacity:.15}50%{transform:translateY(-50vh) translateX(-2vw);opacity:.3}75%{transform:translateY(-75vh) translateX(4vw);opacity:.1}100%{transform:translateY(-100vh) translateX(-1vw);opacity:0}}`;
 document.head.appendChild(st);
 })();
 
