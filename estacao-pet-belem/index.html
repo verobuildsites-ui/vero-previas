@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estação Pet Belém — Pet Shop em Marambaia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --teal:#1A9E8F;--teal-dark:#147A6E;--teal-light:#2CC4B3;
+  --coral:#F27059;--coral-light:#FF8A76;
+  --cream:#FFF9F5;--sand:#FDF0E8;--warm:#FEE8DF;
+  --text:#2D3436;--muted:#7F8C8D;--white:#FFFFFF;
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'Nunito',sans-serif;color:var(--text);background:var(--cream);overflow-x:hidden}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;width:100%;z-index:100;padding:16px 0;transition:all .4s}
+header.scrolled{background:rgba(255,249,245,.97);backdrop-filter:blur(14px);padding:10px 0;box-shadow:0 2px 24px rgba(26,158,143,.1)}
+.h-inner{max-width:1140px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:42px;height:42px;background:linear-gradient(135deg,var(--teal),var(--teal-light));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.logo-txt{font-family:'Quicksand',sans-serif;font-weight:700;font-size:1.3rem;color:var(--teal-dark)}
+.logo-txt span{color:var(--coral);font-weight:700}
+nav a{color:var(--text);text-decoration:none;margin-left:28px;font-size:.9rem;font-weight:600;transition:color .3s;position:relative}
+nav a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--teal);transition:width .3s}
+nav a:hover{color:var(--teal)}
+nav a:hover::after{width:100%}
+.nav-cta{background:var(--coral)!important;color:var(--white)!important;padding:10px 24px;border-radius:50px;transition:all .3s}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:var(--coral-light)!important;transform:translateY(-2px);box-shadow:0 6px 20px rgba(242,112,89,.3)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{width:24px;height:2px;background:var(--text);transition:.3s;border-radius:2px}
+
+/* HERO — centered with circular accent */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:linear-gradient(160deg,var(--cream) 0%,var(--sand) 40%,var(--warm) 100%)}
+.hero-blob{position:absolute;width:600px;height:600px;border-radius:50%;background:linear-gradient(135deg,rgba(26,158,143,.12),rgba(44,196,179,.08));right:-150px;top:-100px;z-index:1}
+.hero-blob2{position:absolute;width:400px;height:400px;border-radius:50%;background:linear-gradient(135deg,rgba(242,112,89,.1),rgba(255,138,118,.06));left:-100px;bottom:-50px;z-index:1}
+.hero-inner{position:relative;z-index:5;max-width:1140px;margin:0 auto;padding:140px 24px 80px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-text .pill{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:1px solid rgba(26,158,143,.2);padding:8px 18px;border-radius:50px;font-size:.8rem;font-weight:700;color:var(--teal);margin-bottom:20px;box-shadow:0 2px 12px rgba(26,158,143,.08)}
+.hero-text h1{font-family:'Quicksand',sans-serif;font-size:3rem;font-weight:700;color:var(--text);line-height:1.15;margin-bottom:18px}
+.hero-text h1 .hl{color:var(--teal);position:relative}
+.hero-text h1 .hl::after{content:'';position:absolute;bottom:2px;left:0;width:100%;height:8px;background:rgba(26,158,143,.15);border-radius:4px;z-index:-1}
+.hero-text p{color:var(--muted);font-size:1.05rem;line-height:1.75;margin-bottom:32px;max-width:460px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-teal{display:inline-flex;align-items:center;gap:10px;background:var(--teal);color:var(--white);padding:14px 30px;border-radius:50px;text-decoration:none;font-weight:700;font-size:.95rem;transition:all .3s;box-shadow:0 4px 16px rgba(26,158,143,.25)}
+.btn-teal:hover{background:var(--teal-dark);transform:translateY(-3px);box-shadow:0 8px 24px rgba(26,158,143,.35)}
+.btn-soft{display:inline-flex;align-items:center;gap:10px;background:var(--white);color:var(--teal);padding:14px 30px;border-radius:50px;text-decoration:none;font-weight:700;font-size:.95rem;border:2px solid rgba(26,158,143,.2);transition:all .3s}
+.btn-soft:hover{border-color:var(--teal);transform:translateY(-3px);box-shadow:0 6px 20px rgba(26,158,143,.12)}
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center}
+.hero-img-wrap{width:420px;height:420px;border-radius:50%;overflow:hidden;border:6px solid var(--white);box-shadow:0 20px 60px rgba(26,158,143,.15);position:relative}
+.hero-img-wrap img{width:100%;height:100%;object-fit:cover}
+.hero-float{position:absolute;background:var(--white);border-radius:16px;padding:14px 20px;box-shadow:0 8px 24px rgba(0,0,0,.08);display:flex;align-items:center;gap:10px;font-weight:700;font-size:.85rem;z-index:6}
+.hf-1{top:30px;right:-20px;color:var(--teal)}
+.hf-2{bottom:60px;left:-30px;color:var(--coral)}
+.hf-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.hf-1 .hf-icon{background:rgba(26,158,143,.12)}
+.hf-2 .hf-icon{background:rgba(242,112,89,.12)}
+
+/* WAVE DIVIDER */
+.wave-div{position:relative;margin-top:-2px;z-index:10}
+.wave-div svg{display:block;width:100%}
+
+/* SECTION COMMON */
+section{padding:90px 0}
+.container{max-width:1140px;margin:0 auto;padding:0 24px}
+.sec-top{text-align:center;margin-bottom:50px}
+.sec-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(26,158,143,.08);color:var(--teal);padding:6px 16px;border-radius:50px;font-size:.78rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+.sec-h2{font-family:'Quicksand',sans-serif;font-size:2.2rem;font-weight:700;color:var(--text);margin-bottom:12px}
+.sec-p{color:var(--muted);font-size:1rem;line-height:1.7;max-width:540px;margin:0 auto}
+
+/* SERVICES — zigzag */
+.services{background:var(--white)}
+.svc-row{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-bottom:60px}
+.svc-row:last-child{margin-bottom:0}
+.svc-row.reverse .svc-img-wrap{order:2}
+.svc-row.reverse .svc-content{order:1}
+.svc-img-wrap{border-radius:24px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 12px 36px rgba(0,0,0,.06)}
+.svc-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.svc-img-wrap:hover img{transform:scale(1.05)}
+.svc-num{font-family:'Quicksand',sans-serif;font-size:4rem;font-weight:700;color:rgba(26,158,143,.1);line-height:1;margin-bottom:8px}
+.svc-content h3{font-family:'Quicksand',sans-serif;font-size:1.5rem;font-weight:700;color:var(--text);margin-bottom:12px}
+.svc-content p{color:var(--muted);line-height:1.7;margin-bottom:20px}
+.svc-tags{display:flex;flex-wrap:wrap;gap:8px}
+.svc-tag{background:rgba(26,158,143,.08);color:var(--teal);padding:6px 14px;border-radius:50px;font-size:.78rem;font-weight:600}
+
+/* WHY US — icon circles */
+.why{background:var(--cream)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.why-card{text-align:center;padding:36px 20px}
+.why-icon{width:80px;height:80px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-size:2rem;transition:transform .3s}
+.why-card:nth-child(1) .why-icon{background:linear-gradient(135deg,rgba(26,158,143,.15),rgba(44,196,179,.1))}
+.why-card:nth-child(2) .why-icon{background:linear-gradient(135deg,rgba(242,112,89,.15),rgba(255,138,118,.1))}
+.why-card:nth-child(3) .why-icon{background:linear-gradient(135deg,rgba(26,158,143,.15),rgba(44,196,179,.1))}
+.why-card:nth-child(4) .why-icon{background:linear-gradient(135deg,rgba(242,112,89,.15),rgba(255,138,118,.1))}
+.why-card:hover .why-icon{transform:scale(1.1) rotate(-5deg)}
+.why-card h4{font-family:'Quicksand',sans-serif;font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:8px}
+.why-card p{color:var(--muted);font-size:.88rem;line-height:1.6}
+
+/* GALLERY — filmstrip */
+.gallery{background:var(--white);overflow:hidden}
+.gal-strip{display:flex;gap:16px;animation:scroll-strip 30s linear infinite;width:max-content}
+.gal-strip:hover{animation-play-state:paused}
+.gal-frame{width:280px;height:280px;border-radius:20px;overflow:hidden;flex-shrink:0;position:relative}
+.gal-frame img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gal-frame:hover img{transform:scale(1.08)}
+@keyframes scroll-strip{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* PRODUCTS */
+.products{background:var(--cream)}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.prod-card{background:var(--white);border-radius:20px;overflow:hidden;border:1px solid rgba(26,158,143,.08);transition:all .3s}
+.prod-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(26,158,143,.1);border-color:rgba(26,158,143,.2)}
+.prod-card-img{width:100%;aspect-ratio:3/2;overflow:hidden}
+.prod-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.prod-card:hover .prod-card-img img{transform:scale(1.06)}
+.prod-card-body{padding:22px}
+.prod-card-body h4{font-family:'Quicksand',sans-serif;font-weight:700;color:var(--text);margin-bottom:6px}
+.prod-card-body p{color:var(--muted);font-size:.85rem;line-height:1.5}
+
+/* TESTIMONIALS — large single */
+.testimonials{background:var(--white)}
+.test-wrap{max-width:700px;margin:0 auto;text-align:center}
+.test-stars{color:var(--coral);font-size:1.4rem;margin-bottom:16px;letter-spacing:4px}
+.test-wrap blockquote{font-size:1.2rem;line-height:1.8;color:var(--text);font-style:italic;margin-bottom:24px;position:relative;padding:0 20px}
+.test-wrap blockquote::before{content:'"';font-size:5rem;color:rgba(26,158,143,.12);font-family:Georgia,serif;position:absolute;top:-30px;left:-10px;line-height:1}
+.test-author{display:flex;align-items:center;gap:14px;justify-content:center}
+.test-av{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:700;font-size:1.1rem}
+.test-name{font-weight:700;color:var(--text)}
+.test-role{color:var(--muted);font-size:.85rem}
+.test-dots{display:flex;gap:8px;justify-content:center;margin-top:28px}
+.test-dot{width:10px;height:10px;border-radius:50%;background:var(--teal);opacity:.2;transition:opacity .3s}
+.test-dot.active{opacity:1;width:28px;border-radius:5px}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,var(--teal) 0%,var(--teal-light) 60%,var(--teal-dark) 100%);position:relative;overflow:hidden}
+.cta-paws{position:absolute;inset:0;opacity:.06;z-index:1}
+.cta-inner{position:relative;z-index:2;text-align:center;max-width:600px;margin:0 auto}
+.cta-inner h2{font-family:'Quicksand',sans-serif;font-size:2.4rem;font-weight:700;color:var(--white);margin-bottom:14px}
+.cta-inner p{color:rgba(255,255,255,.75);font-size:1.05rem;line-height:1.7;margin-bottom:32px}
+.btn-white{display:inline-flex;align-items:center;gap:10px;background:var(--white);color:var(--teal);padding:16px 34px;border-radius:50px;text-decoration:none;font-weight:700;font-size:1rem;transition:all .3s;box-shadow:0 4px 20px rgba(0,0,0,.12)}
+.btn-white:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.18)}
+
+/* INFO BAR */
+.info-bar{background:var(--sand);padding:50px 0}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.info-item{display:flex;align-items:flex-start;gap:16px}
+.info-icon{width:52px;height:52px;border-radius:14px;background:var(--white);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.info-item h4{font-family:'Quicksand',sans-serif;font-weight:700;color:var(--text);margin-bottom:4px}
+.info-item p{color:var(--muted);font-size:.88rem;line-height:1.5}
+
+/* FOOTER */
+footer{background:var(--text);padding:50px 0 24px;color:rgba(255,255,255,.5)}
+.foot-inner{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:36px}
+.foot-brand .logo-txt{color:var(--white)}
+.foot-brand p{font-size:.88rem;line-height:1.7;margin-top:14px;max-width:280px}
+.foot-col h4{font-family:'Quicksand',sans-serif;font-weight:700;color:var(--white);margin-bottom:16px;font-size:.9rem}
+.foot-col ul{list-style:none}
+.foot-col li{margin-bottom:10px}
+.foot-col a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.88rem;transition:color .3s}
+.foot-col a:hover{color:var(--teal-light)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:20px;display:flex;justify-content:space-between;font-size:.8rem}
+
+/* SCROLL REVEAL */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}.rv.show{opacity:1;transform:none}
+.rv-l{opacity:0;transform:translateX(-30px);transition:opacity .6s,transform .6s}.rv-l.show{opacity:1;transform:none}
+.rv-r{opacity:0;transform:translateX(30px);transition:opacity .6s,transform .6s}.rv-r.show{opacity:1;transform:none}
+
+/* FLOATING PAWS */
+.paw{position:absolute;opacity:.06;pointer-events:none;z-index:1;font-size:1.4rem}
+
+/* MOBILE NAV */
+.mob-nav{display:none;position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(255,249,245,.98);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.mob-nav.open{display:flex}
+.mob-nav a{color:var(--text);font-size:1.3rem;text-decoration:none;font-weight:700;font-family:'Quicksand',sans-serif}
+.mob-close{position:absolute;top:20px;right:24px;background:none;border:none;font-size:2rem;cursor:pointer;color:var(--text)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;text-align:center}
+  .hero-text p{margin-left:auto;margin-right:auto}
+  .hero-btns{justify-content:center}
+  .hero-visual{margin-top:30px}
+  .hero-img-wrap{width:320px;height:320px}
+  .svc-row{grid-template-columns:1fr}
+  .svc-row.reverse .svc-img-wrap,.svc-row.reverse .svc-content{order:unset}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-inner{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  nav{display:none}
+  .hamburger{display:flex}
+  .hero-text h1{font-size:2.2rem}
+  .sec-h2{font-size:1.8rem}
+  .hero-img-wrap{width:260px;height:260px}
+  .hero-float{display:none}
+  .prod-grid{grid-template-columns:1fr}
+  .info-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr}
+  .gal-frame{width:220px;height:220px}
+  .cta-inner h2{font-size:1.8rem}
+  .foot-inner{grid-template-columns:1fr}
+  .foot-bottom{flex-direction:column;gap:8px;text-align:center}
+}
+@media(max-width:480px){
+  .hero-text h1{font-size:1.7rem}
+  .hero-btns{flex-direction:column;align-items:stretch}
+  .btn-teal,.btn-soft{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="h-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">🐾</div>
+      <div class="logo-txt">Estação <span>Pet</span></div>
+    </a>
+    <nav>
+      <a href="#servicos">Serviços</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#produtos">Produtos</a>
+      <a href="https://wa.me/5591986226903" class="nav-cta" target="_blank">Agendar</a>
+    </nav>
+    <button class="hamburger" onclick="document.querySelector('.mob-nav').classList.add('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mob-nav">
+  <button class="mob-close" onclick="this.parentElement.classList.remove('open')">&times;</button>
+  <a href="#servicos" onclick="this.parentElement.classList.remove('open')">Serviços</a>
+  <a href="#diferenciais" onclick="this.parentElement.classList.remove('open')">Diferenciais</a>
+  <a href="#galeria" onclick="this.parentElement.classList.remove('open')">Galeria</a>
+  <a href="#produtos" onclick="this.parentElement.classList.remove('open')">Produtos</a>
+  <a href="https://wa.me/5591986226903" target="_blank">Agendar</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-blob"></div>
+  <div class="hero-blob2"></div>
+  <div class="hero-inner">
+    <div class="hero-text rv">
+      <div class="pill">🐾 Pet Shop em Marambaia, Belém</div>
+      <h1>Cuidamos do seu <span class="hl">melhor amigo</span> com carinho</h1>
+      <p>Banho, tosa, produtos premium, acessórios e tudo que seu pet merece. Na Av. Augusto Montenegro, com estacionamento e Wi-Fi grátis.</p>
+      <div class="hero-btns">
+        <a href="https://wa.me/5591986226903" class="btn-teal" target="_blank">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.352 0-4.55-.764-6.336-2.063l-.442-.332-3.238 1.085 1.085-3.238-.332-.442A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Agendar pelo WhatsApp
+        </a>
+        <a href="#servicos" class="btn-soft">
+          Nossos Serviços
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual rv-r">
+      <div class="hero-img-wrap">
+        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=800&q=75" alt="Cachorro feliz">
+      </div>
+      <div class="hero-float hf-1">
+        <div class="hf-icon">⭐</div>
+        <div>Nota 4.7<br><small style="font-weight:400;color:var(--muted)">no Google</small></div>
+      </div>
+      <div class="hero-float hf-2">
+        <div class="hf-icon">🐕</div>
+        <div>Wi-Fi Grátis<br><small style="font-weight:400;color:var(--muted)">& Estacionamento</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-div">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C360,80 720,0 1080,40 C1260,60 1380,30 1440,40 L1440,80 L0,80 Z" fill="#FFFFFF"/></svg>
+</div>
+
+<!-- SERVICES zigzag -->
+<section class="services" id="servicos">
+  <div class="container">
+    <div class="sec-top rv">
+      <div class="sec-pill">🐾 Serviços</div>
+      <h2 class="sec-h2">Tudo para o bem-estar do seu pet</h2>
+      <p class="sec-p">Oferecemos serviços completos com muito carinho e profissionalismo para deixar seu animal saudável e feliz.</p>
+    </div>
+
+    <div class="svc-row rv">
+      <div class="svc-img-wrap rv-l">
+        <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=700&q=75" alt="Banho e tosa">
+      </div>
+      <div class="svc-content rv-r">
+        <div class="svc-num">01</div>
+        <h3>Banho e Tosa</h3>
+        <p>Banho relaxante com produtos hipoalergênicos e tosa profissional para todas as raças. Seu pet sai lindo, cheiroso e feliz.</p>
+        <div class="svc-tags"><span class="svc-tag">Banho completo</span><span class="svc-tag">Tosa higiênica</span><span class="svc-tag">Tosa na máquina</span><span class="svc-tag">Tosa na tesoura</span></div>
+      </div>
+    </div>
+
+    <div class="svc-row reverse rv">
+      <div class="svc-img-wrap rv-r">
+        <img src="https://images.unsplash.com/photo-1583337130417-13571f57e442?auto=format&fit=crop&w=700&q=75" alt="Rações e produtos">
+      </div>
+      <div class="svc-content rv-l">
+        <div class="svc-num">02</div>
+        <h3>Rações e Alimentação</h3>
+        <p>As melhores marcas de ração para cães e gatos. Alimentação balanceada para cada fase da vida do seu pet.</p>
+        <div class="svc-tags"><span class="svc-tag">Rações premium</span><span class="svc-tag">Petiscos</span><span class="svc-tag">Suplementos</span><span class="svc-tag">Sachês</span></div>
+      </div>
+    </div>
+
+    <div class="svc-row rv">
+      <div class="svc-img-wrap rv-l">
+        <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=700&q=75" alt="Acessórios">
+      </div>
+      <div class="svc-content rv-r">
+        <div class="svc-num">03</div>
+        <h3>Acessórios e Brinquedos</h3>
+        <p>Coleiras, caminhas, brinquedos, roupinhas e muito mais. Tudo para o conforto e diversão do seu melhor amigo.</p>
+        <div class="svc-tags"><span class="svc-tag">Coleiras</span><span class="svc-tag">Caminhas</span><span class="svc-tag">Brinquedos</span><span class="svc-tag">Roupas</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="diferenciais">
+  <div class="container">
+    <div class="sec-top rv">
+      <div class="sec-pill">✨ Diferenciais</div>
+      <h2 class="sec-h2">Por que escolher a Estação Pet?</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card rv">
+        <div class="why-icon">🏠</div>
+        <h4>Estacionamento</h4>
+        <p>Estacionamento próprio para sua comodidade. Traga seu pet sem preocupação.</p>
+      </div>
+      <div class="why-card rv">
+        <div class="why-icon">💚</div>
+        <h4>Carinho e Cuidado</h4>
+        <p>Profissionais que amam animais e tratam cada pet como se fosse da família.</p>
+      </div>
+      <div class="why-card rv">
+        <div class="why-icon">📶</div>
+        <h4>Wi-Fi Grátis</h4>
+        <p>Fique à vontade enquanto seu pet é cuidado. Wi-Fi gratuito na loja.</p>
+      </div>
+      <div class="why-card rv">
+        <div class="why-icon">♿</div>
+        <h4>Acessibilidade</h4>
+        <p>Espaço acessível para todos os clientes. Atendemos com inclusão e respeito.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY filmstrip -->
+<section class="gallery" id="galeria">
+  <div class="container">
+    <div class="sec-top rv">
+      <div class="sec-pill">📸 Galeria</div>
+      <h2 class="sec-h2">Momentos fofos na Estação Pet</h2>
+    </div>
+  </div>
+  <div class="gal-strip" id="galStrip">
+    <div class="gal-frame"><img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=400&q=75" alt="Pets 1"></div>
+    <div class="gal-frame"><img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=400&q=75" alt="Pets 2"></div>
+    <div class="gal-frame"><img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=400&q=75" alt="Pets 3"></div>
+    <div class="gal-frame"><img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=400&q=75" alt="Pets 4"></div>
+    <div class="gal-frame"><img src="https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?auto=format&fit=crop&w=400&q=75" alt="Pets 5"></div>
+    <div class="gal-frame"><img src="https://images.unsplash.com/photo-1495360010541-f48722b34f7d?auto=format&fit=crop&w=400&q=75" alt="Pets 6"></div>
+    <div class="gal-frame"><img src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=400&q=75" alt="Pets 7"></div>
+    <div class="gal-frame"><img src="https://images.unsplash.com/photo-1560807707-8cc77767d783?auto=format&fit=crop&w=400&q=75" alt="Pets 8"></div>
+    <!-- duplicated for infinite scroll -->
+    <div class="gal-frame"><img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=400&q=75" alt="Pets 1"></div>
+    <div class="gal-frame"><img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=400&q=75" alt="Pets 2"></div>
+    <div class="gal-frame"><img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=400&q=75" alt="Pets 3"></div>
+    <div class="gal-frame"><img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=400&q=75" alt="Pets 4"></div>
+    <div class="gal-frame"><img src="https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?auto=format&fit=crop&w=400&q=75" alt="Pets 5"></div>
+    <div class="gal-frame"><img src="https://images.unsplash.com/photo-1495360010541-f48722b34f7d?auto=format&fit=crop&w=400&q=75" alt="Pets 6"></div>
+    <div class="gal-frame"><img src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=400&q=75" alt="Pets 7"></div>
+    <div class="gal-frame"><img src="https://images.unsplash.com/photo-1560807707-8cc77767d783?auto=format&fit=crop&w=400&q=75" alt="Pets 8"></div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="produtos">
+  <div class="container">
+    <div class="sec-top rv">
+      <div class="sec-pill">🛒 Produtos</div>
+      <h2 class="sec-h2">Encontre tudo para seu pet</h2>
+      <p class="sec-p">Das melhores rações aos acessórios mais divertidos, temos de tudo na nossa loja.</p>
+    </div>
+    <div class="prod-grid">
+      <div class="prod-card rv">
+        <div class="prod-card-img"><img src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=500&q=75" alt="Rações"></div>
+        <div class="prod-card-body"><h4>Rações Premium</h4><p>Golden, Premier, Royal Canin, PremieR e outras marcas de qualidade.</p></div>
+      </div>
+      <div class="prod-card rv">
+        <div class="prod-card-img"><img src="https://images.unsplash.com/photo-1535294435445-d7249524ef2e?auto=format&fit=crop&w=500&q=75" alt="Brinquedos"></div>
+        <div class="prod-card-body"><h4>Brinquedos</h4><p>Bolinhas, mordedores, cordas e pelúcias para horas de diversão.</p></div>
+      </div>
+      <div class="prod-card rv">
+        <div class="prod-card-img"><img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=500&q=75" alt="Higiene"></div>
+        <div class="prod-card-body"><h4>Higiene e Saúde</h4><p>Shampoos, condicionadores, antipulgas, vermífugos e medicamentos.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="sec-top rv">
+      <div class="sec-pill">💬 Depoimentos</div>
+      <h2 class="sec-h2">O que dizem nossos clientes</h2>
+    </div>
+    <div class="test-wrap rv">
+      <div class="test-stars">★★★★★</div>
+      <blockquote>Meu cachorro sempre sai lindo e feliz do banho. A equipe é muito carinhosa e atenciosa, e os produtos são de qualidade. Melhor pet shop da Marambaia!</blockquote>
+      <div class="test-author">
+        <div class="test-av">A</div>
+        <div style="text-align:left"><div class="test-name">Ana Paula</div><div class="test-role">Cliente desde 2022</div></div>
+      </div>
+      <div class="test-dots">
+        <div class="test-dot active"></div>
+        <div class="test-dot"></div>
+        <div class="test-dot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-paws" id="ctaPaws"></div>
+  <div class="container">
+    <div class="cta-inner rv">
+      <h2>Seu pet merece o melhor cuidado 🐾</h2>
+      <p>Agende agora um banho, tosa ou venha conhecer nossa loja. Estamos na Av. Augusto Montenegro, Marambaia. Te esperamos!</p>
+      <a href="https://wa.me/5591986226903" class="btn-white" target="_blank">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.352 0-4.55-.764-6.336-2.063l-.442-.332-3.238 1.085 1.085-3.238-.332-.442A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Falar com a Estação Pet
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- INFO BAR -->
+<section class="info-bar">
+  <div class="container">
+    <div class="info-grid">
+      <div class="info-item rv">
+        <div class="info-icon">📍</div>
+        <div>
+          <h4>Endereço</h4>
+          <p>Av. Augusto Montenegro, 320 esquina com R. We-3, Marambaia — Belém/PA</p>
+        </div>
+      </div>
+      <div class="info-item rv">
+        <div class="info-icon">📱</div>
+        <div>
+          <h4>WhatsApp</h4>
+          <p><a href="https://wa.me/5591986226903" style="color:var(--teal);text-decoration:none;font-weight:600">(91) 98622-6903</a></p>
+        </div>
+      </div>
+      <div class="info-item rv">
+        <div class="info-icon">🅿️</div>
+        <div>
+          <h4>Facilidades</h4>
+          <p>Estacionamento, Wi-Fi grátis e acessibilidade</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-inner">
+      <div class="foot-brand">
+        <div class="logo-txt">Estação <span style="color:var(--coral)">Pet</span></div>
+        <p>Pet shop completo na Marambaia, Belém/PA. Produtos, serviços e muito carinho para o seu melhor amigo.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Links</h4>
+        <ul>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#diferenciais">Diferenciais</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#produtos">Produtos</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="https://wa.me/5591986226903" target="_blank">(91) 98622-6903</a></li>
+          <li>Av. Augusto Montenegro, 320</li>
+          <li>Marambaia, Belém — PA</li>
+          <li>CEP 66623-590</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 Estação Pet Belém. Todos os direitos reservados.</span>
+      <span>Desenvolvido por <strong style="color:var(--teal-light)">VERO</strong></span>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp float -->
+<a href="https://wa.me/5591986226903" target="_blank" style="position:fixed;bottom:24px;right:24px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(37,211,102,.4);transition:transform .3s" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+  <svg width="26" height="26" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.352 0-4.55-.764-6.336-2.063l-.442-.332-3.238 1.085 1.085-3.238-.332-.442A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+</a>
+
+<script>
+// Header scroll
+const hdr=document.getElementById('header');
+window.addEventListener('scroll',()=>{hdr.classList.toggle('scrolled',scrollY>50)});
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el=>obs.observe(el));
+
+// Floating paws in hero
+(function(){
+  const hero=document.querySelector('.hero');
+  const pawEmojis=['🐾','🐕','🐈','🦴','❤️'];
+  for(let i=0;i<15;i++){
+    const p=document.createElement('div');
+    p.className='paw';
+    p.textContent=pawEmojis[Math.floor(Math.random()*pawEmojis.length)];
+    p.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${14+Math.random()*18}px;animation:pawFloat ${10+Math.random()*15}s ease-in-out infinite ${Math.random()*5}s`;
+    hero.appendChild(p);
+  }
+  const s=document.createElement('style');
+  s.textContent='@keyframes pawFloat{0%,100%{transform:translateY(0) rotate(0deg);opacity:.06}50%{transform:translateY(-25px) rotate(15deg);opacity:.1}}';
+  document.head.appendChild(s);
+})();
+
+// CTA paw pattern
+(function(){
+  const cp=document.getElementById('ctaPaws');
+  for(let i=0;i<12;i++){
+    const p=document.createElement('div');
+    p.textContent='🐾';
+    p.style.cssText=`position:absolute;left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${20+Math.random()*24}px;transform:rotate(${Math.random()*360}deg)`;
+    cp.appendChild(p);
+  }
+})();
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+</script>
+</body>
+</html>
