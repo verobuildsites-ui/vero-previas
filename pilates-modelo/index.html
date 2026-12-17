@@ -105,12 +105,33 @@ footer{border-top:1px solid var(--line);padding:30px 0;margin-top:80px;font-size
 .cta{position:relative;overflow:hidden}
 .cta::before{content:'';position:absolute;top:-80px;right:-80px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
 .cta::after{content:'';position:absolute;bottom:-60px;left:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.05);pointer-events:none}
+
+/* === LGPD & Accessibility === */
+.consent{display:flex;align-items:flex-start;gap:10px;margin-top:12px;grid-column:1/-1}
+.consent input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--a);flex-shrink:0;cursor:pointer}
+.consent label{font-size:12.5px;color:var(--muted);line-height:1.4;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:400}
+.consent a{color:var(--a);text-decoration:underline}
+*:focus-visible{outline:2.5px solid var(--a);outline-offset:3px;border-radius:4px}
+.btn:focus-visible{outline-offset:4px}
+.skip-link{position:absolute;top:-100px;left:16px;background:var(--a);color:#fff;padding:12px 20px;border-radius:8px;font-weight:600;z-index:100;transition:top .2s}
+.skip-link:focus{top:16px}
+.legal-footer{border-top:1px solid var(--line);padding:16px 0 0;margin-top:16px;font-size:11.5px;color:var(--muted);line-height:1.6}
+.legal-footer a{color:var(--a);text-decoration:underline}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;place-items:center;backdrop-filter:blur(4px)}
+.modal-overlay.show{display:grid}
+.modal{background:var(--paper);border-radius:20px;max-width:680px;width:calc(100% - 32px);max-height:80vh;overflow-y:auto;padding:40px;box-shadow:0 30px 60px rgba(0,0,0,.3);position:relative}
+.modal h2{font-family:var(--disp);font-size:32px;margin-bottom:20px}
+.modal h3{font-family:var(--disp);font-size:22px;margin:24px 0 8px;color:var(--a)}
+.modal p,.modal li{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:8px}
+.modal ul{padding-left:20px;margin-bottom:12px}
+.modal .close-modal{position:sticky;top:0;float:right;background:var(--soft);border:none;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;display:grid;place-items:center;color:var(--ink);z-index:2}
 </style></head><body>
+<a class="skip-link" href="#servicos">Pular para o conteúdo</a>
 <div class="preview"><b>Prévia criada pela VERO</b> para Essência Pilates · válida até 18/12/2026 · itens com ◆ dependem de confirmação · fotos ilustrativas</div>
 <header><div class="wrap nav"><a class="logo" href="#"><b>Essência <em>Pilates</em></b><small>Studio · Bem-estar</small></a>
 <ul><li><a href="#servicos">Modalidades</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#agendar">Agendar</a></li><li><a href="#visite">Contato</a></li></ul>
 <a class="btn" data-wa="Olá! Gostaria de agendar uma aula experimental no Essência Pilates 🧘" href="#">Agendar aula</a></div></header>
-<main>
+<main role="main">
 <section class="hero"><div class="wrap grid" style="position:relative"><svg class="hero-decor" style="right:-30px;top:30px;width:260px" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="100" cy="100" r="70" stroke="var(--a)" stroke-width="1.5" fill="none"/>
 <circle cx="100" cy="100" r="45" stroke="var(--a)" stroke-width="1" fill="none" stroke-dasharray="6 6"/>
@@ -138,12 +159,13 @@ footer{border-top:1px solid var(--line);padding:30px 0;margin-top:80px;font-size
 <span class="eyebrow">Orçamento</span>
 <h3 style="font-family:var(--disp);font-weight:600;font-size:28px;margin:12px 0 8px">Solicite uma <em>proposta</em></h3>
 <p style="color:var(--muted);margin-bottom:28px">Preencha seus dados e receba um orçamento personalizado.</p>
-<form class="form-grid" id="quoteForm" onsubmit="sendQuote(event)">
+<form class="form-grid" aria-label="Formulário de orçamento" id="quoteForm" onsubmit="sendQuote(event)">
 <div class="field"><label>Seu nome</label><input type="text" name="nome" placeholder="Como podemos te chamar?" required></div>
 <div class="field"><label>WhatsApp</label><input type="tel" name="tel" placeholder="(00) 00000-0000" required></div>
 <div class="field"><label>E-mail</label><input type="email" name="email" placeholder="seu@email.com"></div>
 <div class="field"><label>Serviço</label><select name="servico"><option value="">Selecione...</option><option value="Pilates Solo (Grupo)">Pilates Solo (Grupo)</option><option value="Pilates Aparelhos (Individual)">Pilates Aparelhos (Individual)</option><option value="Pilates Aparelhos (Dupla)">Pilates Aparelhos (Dupla)</option><option value="Pilates Clínico">Pilates Clínico</option><option value="Aula Experimental">Aula Experimental</option><option value="Outro">Outro</option></select></div>
 <div class="field full"><label>Mensagem</label><textarea name="msg" placeholder="Conte detalhes sobre o que precisa..."></textarea></div>
+<div class="consent"><input type="checkbox" id="lgpd" name="lgpd" required><label for="lgpd">Li e concordo com a <a href="#" onclick="openModal('privacy');return false">Política de Privacidade</a>. Autorizo o uso dos meus dados para contato comercial conforme a LGPD.</label></div>
 <div class="field full"><button type="submit" class="btn">Enviar solicitação →</button></div>
 </form>
 <p class="form-note">Respondemos em até 2 horas no horário comercial.</p>
@@ -151,7 +173,13 @@ footer{border-top:1px solid var(--line);padding:30px 0;margin-top:80px;font-size
 </div></div></section>
 <section style="padding-top:20px"><div class="wrap"><div class="cta reveal"><h2>Sua primeira aula <em>por nossa conta.</em></h2><a class="btn" data-wa="Olá! Gostaria de agendar uma aula experimental no Essência Pilates 🧘" href="#">Agendar aula experimental</a></div></div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 Essência Pilates · Brasília/DF</span><span>Prévia desenvolvida pela VERO</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Essência Pilates · Brasília/DF</span><span>Prévia desenvolvida pela VERO</span></div>
+<div class="wrap legal-footer">
+<a href="#" onclick="openModal('privacy');return false">Política de Privacidade</a> ·
+<a href="#" onclick="openModal('terms');return false">Termos de Uso</a> ·
+Este site não utiliza cookies de rastreamento ·
+Dados tratados conforme a LGPD (Lei 13.709/2018)
+</div></div></footer>
 <a class="fab" aria-label="Falar no WhatsApp" data-wa="Olá! Gostaria de agendar uma aula experimental no Essência Pilates 🧘" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg></a>
 <script>
 const WA='5500000000000';
@@ -169,4 +197,59 @@ function sendQuote(e){
   const btn=f.querySelector('.btn');btn.textContent='✓ Enviado!';btn.style.background='#2ecc71';
   setTimeout(()=>{btn.textContent='Enviar solicitação →';btn.style.background=''},3000);
 }
-</script></body></html>
+</script><div class="modal-overlay" id="privacyModal" onclick="if(event.target===this)closeModals()"><div class="modal" role="dialog" aria-labelledby="privTitle">
+<button class="close-modal" onclick="closeModals()" aria-label="Fechar">&times;</button>
+<h2 id="privTitle">Política de Privacidade</h2>
+<p><strong>Essência Pilates</strong> · Última atualização: dezembro de 2026</p>
+
+<h3>1. Dados coletados</h3>
+<p>Coletamos apenas os dados mínimos necessários para atendimento:</p>
+<ul><li>Nome e telefone (WhatsApp)</li><li>E-mail (opcional)</li><li>Serviço de interesse</li><li>Mensagem adicional</li></ul>
+<p>Não coletamos dados sensíveis, não usamos cookies de rastreamento e não compartilhamos suas informações com terceiros.</p>
+
+<h3>2. Finalidade</h3>
+<p>Seus dados são usados exclusivamente para:</p>
+<ul><li>Responder sua solicitação de orçamento ou agendamento</li><li>Entrar em contato pelo WhatsApp ou e-mail informado</li></ul>
+
+<h3>3. Base legal (LGPD)</h3>
+<p>O tratamento dos seus dados pessoais é realizado com base no seu <strong>consentimento</strong> (Art. 7º, I da Lei 13.709/2018 — LGPD), fornecido ao preencher o formulário e marcar a caixa de consentimento.</p>
+
+<h3>4. Seus direitos</h3>
+<p>Conforme a LGPD, você tem direito a:</p>
+<ul>
+<li>Acessar seus dados pessoais que temos armazenados</li>
+<li>Corrigir dados incompletos ou desatualizados</li>
+<li>Solicitar a exclusão dos seus dados</li>
+<li>Revogar o consentimento a qualquer momento</li>
+</ul>
+
+<h3>5. Exclusão de dados</h3>
+<p>Para solicitar a exclusão dos seus dados, entre em contato pelo WhatsApp ou e-mail informado na seção de contato. Sua solicitação será atendida em até 15 dias úteis.</p>
+
+<h3>6. Armazenamento</h3>
+<p>Os dados são transmitidos diretamente via WhatsApp. Não mantemos banco de dados próprio com informações pessoais de visitantes.</p>
+
+<h3>7. Contato</h3>
+<p>Para dúvidas sobre esta política ou sobre seus dados pessoais, entre em contato pelos canais disponíveis na seção de contato do site.</p>
+</div></div>
+<div class="modal-overlay" id="termsModal" onclick="if(event.target===this)closeModals()"><div class="modal" role="dialog" aria-labelledby="termsTitle">
+<button class="close-modal" onclick="closeModals()" aria-label="Fechar">&times;</button>
+<h2 id="termsTitle">Termos de Uso</h2>
+<p><strong>Essência Pilates</strong> · Última atualização: dezembro de 2026</p>
+
+<h3>1. Aceitação</h3>
+<p>Ao acessar e utilizar este site, você concorda com estes termos de uso e com nossa Política de Privacidade.</p>
+
+<h3>2. Serviços</h3>
+<p>Este site tem caráter informativo e de agendamento. Os serviços, preços e disponibilidade apresentados são ilustrativos e sujeitos a confirmação direta com o estabelecimento.</p>
+
+<h3>3. Propriedade intelectual</h3>
+<p>Todo o conteúdo deste site (textos, imagens, design e código) é protegido por direitos autorais. Fotos marcadas como ilustrativas são licenciadas para uso no site.</p>
+
+<h3>4. Responsabilidade</h3>
+<p>O Essência Pilates não se responsabiliza por indisponibilidade temporária do site ou por informações desatualizadas. Dados de contato e horários devem ser confirmados diretamente.</p>
+
+<h3>5. Lei aplicável</h3>
+<p>Estes termos são regidos pelas leis da República Federativa do Brasil, em especial o Código de Defesa do Consumidor (Lei 8.078/1990), o Marco Civil da Internet (Lei 12.965/2014) e a LGPD (Lei 13.709/2018).</p>
+</div></div>
+</body></html>
