@@ -186,14 +186,31 @@ document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WA+'?
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
+// URL da planilha Google Sheets (o dono configura depois)
+const SHEET_URL = '';
+
 function sendQuote(e){
   e.preventDefault();
-  const f=e.target;const d=new FormData(f);
+  const f=e.target;
+  if(!f.lgpd.checked){alert('Por favor, aceite a Política de Privacidade.');return}
+  const d=new FormData(f);
   const nome=d.get('nome'),tel=d.get('tel'),email=d.get('email')||'não informado',servico=d.get('servico')||'não especificado',msg=d.get('msg')||'';
+
+  // 1. Salva na planilha (se configurada)
+  if(SHEET_URL){
+    fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({nome,tel,email,servico,msg})
+    }).catch(()=>{});
+  }
+
+  // 2. Abre WhatsApp com mensagem formatada
   const text=`*Nova solicitação de orçamento*%0A%0A👤 *Nome:* ${nome}%0A📱 *WhatsApp:* ${tel}%0A📧 *E-mail:* ${email}%0A🔧 *Serviço:* ${servico}%0A%0A💬 *Mensagem:* ${msg||'Sem mensagem adicional'}`;
-  window.open('https://wa.me/5500000000000?text='+text,'_blank');
+  window.open('https://wa.me/'+WA+'?text='+text,'_blank');
+
+  // 3. Feedback visual
   f.reset();
-  const btn=f.querySelector('.btn');btn.textContent='✓ Enviado!';btn.style.background='#2ecc71';
+  const btn=f.querySelector('button[type=submit]');
+  btn.textContent='✓ Enviado!';btn.style.background='#2ecc71';
   setTimeout(()=>{btn.textContent='Enviar solicitação →';btn.style.background=''},3000);
 }
 </script><div class="modal-overlay" id="privacyModal" onclick="if(event.target===this)closeModals()"><div class="modal" role="dialog" aria-labelledby="privTitle">
