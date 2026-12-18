@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr. Pet — Banho, tosa e cuidado na Ponta do Farol | São Luís</title>
+<meta name="description" content="Agende banho e tosa no Mr. Pet em poucos cliques. Ponta do Farol, São Luís - MA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--ink:#10302F;--teal:#0F4C4A;--teal-2:#176764;--cream:#FFF6EA;--cream-2:#FBEBD6;
+--coral:#FF7A59;--coral-d:#E85F3E;--sun:#FFC857;--muted:#5D7472;--line:rgba(16,48,47,.12);
+--r:22px;--shadow:0 20px 50px -20px rgba(16,48,47,.35);
+--fd:'Fraunces',Georgia,serif;--fb:'Nunito Sans',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);color:var(--ink);background:var(--cream);line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+/* NAV */
+nav{position:sticky;top:0;z-index:40;background:rgba(255,246,234,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--fd);font-weight:800;font-size:1.5rem;color:var(--teal);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:28px;font-weight:700;font-size:.95rem}
+.links a{text-decoration:none;opacity:.75;transition:opacity .2s}
+.links a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#fff;font-weight:800;border:none;border-radius:999px;padding:13px 22px;font-family:var(--fb);font-size:.95rem;cursor:pointer;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s;box-shadow:0 10px 24px -10px rgba(255,122,89,.8)}
+.btn:hover{background:var(--coral-d);transform:translateY(-2px)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
+.btn.ghost:hover{background:var(--teal);color:#fff}
+/* HERO */
+.hero{position:relative;padding:56px 0 80px;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-180px;top:-140px;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle at 40% 40%,var(--sun) 0,rgba(255,200,87,.35) 40%,transparent 70%);opacity:.55;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.82rem;font-weight:800;color:var(--teal)}
+.eyebrow .star{color:var(--sun)}
+h1{font-family:var(--fd);font-size:clamp(2.4rem,5vw,4.1rem);line-height:1.02;letter-spacing:-.02em;margin:18px 0 18px;color:var(--teal)}
+h1 em{font-style:normal;color:var(--coral);position:relative;white-space:nowrap}
+h1 em svg{position:absolute;left:0;bottom:-10px;width:100%;height:14px}
+h1 em svg path{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1.2s .6s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.lead{font-size:1.12rem;color:var(--muted);max-width:30em}
+.hero-ctas{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.trust{display:flex;gap:22px;margin-top:30px;font-size:.88rem;color:var(--muted);flex-wrap:wrap}
+.trust b{display:block;font-family:var(--fd);font-size:1.5rem;color:var(--teal)}
+/* Dog stage */
+.stage{position:relative;aspect-ratio:1;max-width:520px;margin:0 auto;width:100%}
+.tub{position:absolute;inset:8% 4% 4%;border-radius:50%;background:radial-gradient(circle at 50% 30%,#fff 0,var(--cream-2) 70%);box-shadow:var(--shadow)}
+.dog{position:absolute;left:50%;top:52%;width:74%;transform:translate(-50%,-50%);cursor:pointer;transition:transform .3s}
+.dog:hover{transform:translate(-50%,-52%) rotate(-2deg)}
+.dog .tail{transform-origin:330px 300px;animation:wag .5s ease-in-out infinite alternate}
+@keyframes wag{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+.dog .ear-l{transform-origin:150px 120px;animation:ear 3s ease-in-out infinite}
+@keyframes ear{0%,90%,100%{transform:rotate(0)}95%{transform:rotate(-10deg)}}
+.dog .eye{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.bubble{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,rgba(255,255,255,.35) 45%,rgba(120,200,210,.25));box-shadow:inset 0 0 8px rgba(255,255,255,.9),0 4px 14px rgba(16,76,74,.12);pointer-events:none;animation:rise linear forwards}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}10%{opacity:1}100%{transform:translateY(-320px) translateX(var(--dx,0)) scale(1.1);opacity:0}}
+.stage-hint{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);background:var(--teal);color:#fff;font-size:.78rem;font-weight:700;border-radius:999px;padding:6px 14px;white-space:nowrap}
+.float-card{position:absolute;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);font-size:.82rem;display:flex;gap:10px;align-items:center;animation:bob 4s ease-in-out infinite}
+.float-card .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex-shrink:0}
+.float-card b{display:block;font-size:.9rem}
+.fc1{top:10%;left:-4%}.fc2{bottom:16%;right:-4%;animation-delay:-2s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+/* BOOKING */
+.booking{background:var(--teal);color:#fff;border-radius:32px;padding:44px;margin-top:-30px;position:relative;z-index:2;box-shadow:var(--shadow);display:grid;grid-template-columns:.8fr 1.2fr;gap:40px}
+.booking h2{font-family:var(--fd);font-size:2.1rem;line-height:1.1;margin-bottom:12px}
+.booking p{opacity:.8}
+.steps-ind{display:flex;gap:8px;margin:22px 0}
+.steps-ind span{height:6px;flex:1;border-radius:3px;background:rgba(255,255,255,.18);transition:background .3s}
+.steps-ind span.on{background:var(--sun)}
+.perks{list-style:none;margin-top:20px;display:grid;gap:10px;font-size:.95rem}
+.perks li{display:flex;gap:10px;align-items:center}
+.perks svg{flex-shrink:0;color:var(--sun)}
+.bk-card{background:#fff;color:var(--ink);border-radius:24px;padding:26px;min-height:360px;position:relative}
+.bk-step{display:none;animation:fadeIn .35s ease}
+.bk-step.on{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bk-step h3{font-family:var(--fd);font-size:1.25rem;margin-bottom:14px;color:var(--teal)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opts.two{grid-template-columns:repeat(2,1fr)}
+.opt{border:2px solid var(--line);background:var(--cream);border-radius:16px;padding:14px 10px;cursor:pointer;text-align:center;font-family:var(--fb);font-weight:700;color:var(--ink);transition:all .2s}
+.opt small{display:block;font-weight:600;color:var(--muted);font-size:.78rem;margin-top:2px}
+.opt svg{display:block;margin:0 auto 6px;color:var(--teal)}
+.opt:hover{border-color:var(--coral)}
+.opt.sel{border-color:var(--coral);background:#FFF0EA;box-shadow:0 0 0 4px rgba(255,122,89,.15)}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px}
+.day{border:2px solid var(--line);background:var(--cream);border-radius:14px;padding:8px 4px;text-align:center;cursor:pointer;font-family:var(--fb);color:var(--ink)}
+.day b{display:block;font-size:1.15rem}
+.day small{font-size:.72rem;text-transform:uppercase;color:var(--muted);font-weight:800}
+.day.sel{border-color:var(--coral);background:#FFF0EA}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot{border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 0;font-weight:700;cursor:pointer;font-family:var(--fb);color:var(--ink)}
+.slot.sel{background:var(--teal);color:#fff;border-color:var(--teal)}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.field{display:grid;gap:6px;margin-bottom:12px}
+.field label{font-weight:800;font-size:.85rem}
+.field input{border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-family:var(--fb);font-size:1rem;background:var(--cream)}
+.chk{display:flex;gap:10px;align-items:center;font-size:.9rem;margin:6px 0 4px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--coral)}
+.bk-nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.back{background:none;border:none;font-family:var(--fb);font-weight:800;color:var(--muted);cursor:pointer}
+.summary{background:var(--cream);border-radius:16px;padding:16px;margin:4px 0 14px;font-size:.95rem;display:grid;gap:6px}
+.summary div{display:flex;justify-content:space-between;gap:10px}
+.summary span{color:var(--muted)}
+.done{text-align:center;padding:24px 8px}
+.done .check{width:72px;height:72px;border-radius:50%;background:#E6F6EF;display:grid;place-items:center;margin:0 auto 14px}
+.done .check path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .6s .2s ease forwards}
+/* SECTIONS */
+section{padding:96px 0}
+.sec-head{max-width:640px;margin-bottom:44px}
+.kicker{font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
+h2.t{font-family:var(--fd);font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.08;color:var(--teal);margin-top:8px}
+.services{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-auto-rows:minmax(200px,auto);gap:18px}
+.svc{background:#fff;border-radius:var(--r);padding:28px;border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.svc:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.svc.big{grid-row:span 2;background:var(--coral);color:#fff;border:none;display:flex;flex-direction:column;justify-content:flex-end}
+.svc.big h3,.svc.big p{color:#fff}
+.svc.big .ico{background:rgba(255,255,255,.2);color:#fff}
+.svc.big::after{content:'';position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.12)}
+.ico{width:52px;height:52px;border-radius:16px;background:var(--cream-2);color:var(--teal);display:grid;place-items:center;margin-bottom:18px}
+.svc h3{font-family:var(--fd);font-size:1.4rem;color:var(--teal);margin-bottom:6px}
+.svc p{color:var(--muted);font-size:.95rem}
+.svc.big h3{font-size:2rem}
+/* owner panel */
+.owner{background:var(--ink);color:#fff;border-radius:36px;padding:56px;display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.owner h2{font-family:var(--fd);font-size:clamp(1.9rem,3.2vw,2.6rem);line-height:1.1}
+.owner p{opacity:.75;margin-top:14px}
+.owner ul{list-style:none;margin-top:22px;display:grid;gap:12px}
+.owner li{display:flex;gap:12px;align-items:flex-start}
+.owner li svg{color:var(--sun);flex-shrink:0;margin-top:3px}
+.panel{background:#173F3E;border-radius:22px;padding:22px;border:1px solid rgba(255,255,255,.1)}
+.panel-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.panel-top b{font-family:var(--fd);font-size:1.15rem}
+.pill{background:rgba(255,200,87,.15);color:var(--sun);font-size:.75rem;font-weight:800;padding:4px 10px;border-radius:999px}
+.appt{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;padding:12px;border-radius:14px;background:rgba(255,255,255,.04);margin-bottom:8px;animation:fadeIn .4s ease}
+.appt .h{font-weight:800;font-size:1.05rem;color:var(--sun)}
+.appt small{display:block;opacity:.65;font-size:.8rem}
+.tag{font-size:.72rem;font-weight:800;padding:4px 8px;border-radius:8px;background:rgba(255,122,89,.18);color:#FFB39F}
+.tag.ok{background:rgba(110,220,170,.15);color:#8FE3BE}
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rv{background:#fff;border-radius:var(--r);padding:26px;border:1px solid var(--line)}
+.rv .stars{color:var(--sun);letter-spacing:2px;font-size:1.05rem}
+.rv p{margin:12px 0 14px;font-size:1rem}
+.rv small{color:var(--muted);font-weight:700}
+/* local */
+.local{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.local-card{background:#fff;border-radius:var(--r);padding:34px;border:1px solid var(--line)}
+.local-card h3{font-family:var(--fd);font-size:1.6rem;color:var(--teal);margin-bottom:14px}
+.local-card p{display:flex;gap:10px;margin-bottom:12px;color:var(--muted)}
+.local-card p svg{flex-shrink:0;color:var(--coral);margin-top:3px}
+.map{border-radius:var(--r);overflow:hidden;min-height:320px;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:320px;border:0}
+footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:50;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.7);transition:transform .2s}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:pulse 2s infinite}
+@keyframes pulse{to{transform:scale(1.5);opacity:0}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.preview-bar{background:var(--ink);color:#fff;text-align:center;font-size:.8rem;padding:8px 12px;font-weight:700}
+.preview-bar span{color:var(--sun)}
+@media(max-width:960px){
+.hero .wrap,.booking,.owner,.local{grid-template-columns:1fr}
+.services{grid-template-columns:1fr 1fr}.svc.big{grid-row:auto;grid-column:span 2;min-height:240px}
+.reviews{grid-template-columns:1fr}
+.links{display:none}
+.stage{max-width:400px}
+.booking,.owner{padding:30px}
+}
+@media(max-width:560px){
+.opts{grid-template-columns:1fr 1fr 1fr}.days{grid-template-columns:repeat(3,1fr)}.slots{grid-template-columns:repeat(3,1fr)}
+.services{grid-template-columns:1fr}.svc.big{grid-column:auto}
+.fc1,.fc2{display:none}
+section{padding:72px 0}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="preview-bar">Prévia exclusiva feita pela <span>VERO</span> para o Mr. Pet</div>
+<nav>
+<div class="wrap">
+<a href="#" class="logo" aria-label="Mr. Pet"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" fill="#0F4C4A"/><ellipse cx="16" cy="20" rx="6" ry="5" fill="#FFC857"/><circle cx="9.5" cy="13" r="2.6" fill="#FFC857"/><circle cx="14" cy="9.5" r="2.6" fill="#FFC857"/><circle cx="18.5" cy="9.5" r="2.6" fill="#FFC857"/><circle cx="23" cy="13" r="2.6" fill="#FFC857"/></svg>Mr. Pet</a>
+<div class="links"><a href="#agendar">Agendar</a><a href="#servicos">Serviços</a><a href="#avaliacoes">Avaliações</a><a href="#local">Onde estamos</a></div>
+<a href="#agendar" class="btn">Agendar banho</a>
+</div>
+</nav>
+
+<header class="hero">
+<div class="wrap">
+<div>
+<span class="eyebrow"><span class="star">&#9733;</span> 4,6 no Google &middot; Ponta do Farol, São Luís</span>
+<h1>Seu pet sai daqui <em>cheiroso e feliz<svg viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M2 10 C 80 2, 200 2, 298 9" stroke="#FFC857" stroke-width="5" fill="none" stroke-linecap="round"/></svg></em></h1>
+<p class="lead">Banho, tosa e carinho de verdade. Agora você marca o horário em menos de 1 minuto, sem esperar resposta no WhatsApp.</p>
+<div class="hero-ctas">
+<a href="#agendar" class="btn">Agendar agora <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+<a href="#servicos" class="btn ghost">Ver serviços</a>
+</div>
+<div class="trust">
+<div><b>42</b>avaliações no Google</div>
+<div><b>24h</b>agendamento online</div>
+<div><b>1 dia</b>antes: lembrete automático</div>
+</div>
+</div>
+<div class="stage" id="stage">
+<div class="tub"></div>
+<svg class="dog" id="dog" viewBox="0 0 400 400" role="img" aria-label="Cachorro feliz depois do banho. Clique para fazer espuma.">
+<g class="tail"><path d="M318 300 C 360 280, 370 230, 352 210" stroke="#E8A35C" stroke-width="22" fill="none" stroke-linecap="round"/></g>
+<ellipse cx="200" cy="318" rx="128" ry="62" fill="#F2B66D"/>
+<ellipse cx="200" cy="330" rx="78" ry="40" fill="#FBE3C2"/>
+<g class="ear-l"><path d="M120 92 C 80 100, 70 190, 108 214 C 128 190, 142 140, 150 112 Z" fill="#B56A2E"/></g>
+<path d="M280 92 C 320 100, 330 190, 292 214 C 272 190, 258 140, 250 112 Z" fill="#B56A2E"/>
+<circle cx="200" cy="170" r="102" fill="#F2B66D"/>
+<ellipse cx="200" cy="215" rx="62" ry="48" fill="#FBE3C2"/>
+<ellipse class="eye" cx="162" cy="160" rx="11" ry="13" fill="#10302F"/>
+<ellipse class="eye" cx="238" cy="160" rx="11" ry="13" fill="#10302F"/>
+<circle cx="166" cy="155" r="4" fill="#fff"/><circle cx="242" cy="155" r="4" fill="#fff"/>
+<ellipse cx="200" cy="198" rx="20" ry="14" fill="#10302F"/>
+<path d="M200 212 V226 M200 226 C 190 240, 172 238, 168 228 M200 226 C 210 240, 228 238, 232 228" stroke="#10302F" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M188 236 C 192 262, 210 262, 213 236 Z" fill="#FF7A59"/>
+<path d="M140 268 C 170 290, 230 290, 260 268" stroke="#FF7A59" stroke-width="14" fill="none" stroke-linecap="round"/>
+<circle cx="200" cy="292" r="12" fill="#FFC857" stroke="#E0A93A" stroke-width="3"/>
+<circle cx="140" cy="86" r="22" fill="#fff" opacity=".92"/><circle cx="168" cy="72" r="16" fill="#fff" opacity=".92"/><circle cx="118" cy="104" r="14" fill="#fff" opacity=".9"/>
+<circle cx="250" cy="80" r="14" fill="#fff" opacity=".85"/>
+</svg>
+<div class="float-card fc1"><div class="ic" style="background:#FFF0EA;color:#FF7A59"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><b>Banho agendado</b>Sábado, 9h30</div></div>
+<div class="float-card fc2"><div class="ic" style="background:#E6F6EF;color:#1F9D6A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div><div><b>Lembrete enviado</b>"Amanhã é dia de banho!"</div></div>
+<span class="stage-hint">Clique no cachorro para fazer espuma</span>
+</div>
+</div>
+</header>
+
+<div class="wrap">
+<div class="booking reveal" id="agendar">
+<div>
+<span class="kicker" style="color:var(--sun)">Agendamento online</span>
+<h2>Marque o banho em 4 passos</h2>
+<p>Escolha o serviço, o dia e o horário. A confirmação chega direto no WhatsApp do Mr. Pet.</p>
+<div class="steps-ind" id="ind"><span class="on"></span><span></span><span></span><span></span></div>
+<ul class="perks">
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Horários livres em tempo real</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Lembrete automático 1 dia antes</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Sem precisar esperar resposta</li>
+</ul>
+</div>
+<div class="bk-card">
+<div class="bk-step on" data-s="1">
+<h3>1. Qual o porte do seu pet?</h3>
+<div class="opts" id="porte">
+<button class="opt" data-v="Pequeno"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="14" r="5"/></svg>Pequeno<small>até 10 kg</small></button>
+<button class="opt" data-v="Médio"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="7"/></svg>Médio<small>10 a 25 kg</small></button>
+<button class="opt" data-v="Grande"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/></svg>Grande<small>acima de 25 kg</small></button>
+</div>
+<h3 style="margin-top:20px">E o serviço?</h3>
+<div class="opts" id="servico">
+<button class="opt" data-v="Banho">Banho<small>com secagem</small></button>
+<button class="opt" data-v="Banho e tosa">Banho e tosa<small>completo</small></button>
+<button class="opt" data-v="Tosa higiênica">Tosa higiênica<small>rápido</small></button>
+</div>
+<div class="bk-nav"><span></span><button class="btn" onclick="go(2)">Continuar</button></div>
+</div>
+<div class="bk-step" data-s="2">
+<h3>2. Escolha o dia e o horário</h3>
+<div class="days" id="days"></div>
+<div class="slots" id="slots"></div>
+<div class="bk-nav"><button class="back" onclick="go(1)">Voltar</button><button class="btn" onclick="go(3)">Continuar</button></div>
+</div>
+<div class="bk-step" data-s="3">
+<h3>3. Seus dados</h3>
+<div class="field"><label for="tutor">Seu nome</label><input id="tutor" autocomplete="name" placeholder="Ex.: Ana"></div>
+<div class="field"><label for="pet">Nome do pet</label><input id="pet" placeholder="Ex.: Thor"></div>
+<label class="chk"><input type="checkbox" id="lembrete" checked> Quero lembrete 1 dia antes</label>
+<label class="chk"><input type="checkbox" id="busca"> Preciso de leva e traz</label>
+<div class="bk-nav"><button class="back" onclick="go(2)">Voltar</button><button class="btn" onclick="go(4)">Revisar</button></div>
+</div>
+<div class="bk-step" data-s="4">
+<h3>4. Confirme o agendamento</h3>
+<div class="summary" id="summary"></div>
+<div class="bk-nav"><button class="back" onclick="go(3)">Voltar</button><button class="btn" onclick="confirmar()">Confirmar no WhatsApp</button></div>
+</div>
+<div class="bk-step" data-s="5">
+<div class="done">
+<div class="check"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1F9D6A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+<h3>Agendamento enviado!</h3>
+<p style="color:var(--muted);margin:6px 0 18px">O horário já aparece no painel do Mr. Pet logo abaixo.</p>
+<button class="btn ghost" onclick="resetBk()">Fazer outro agendamento</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<section id="servicos">
+<div class="wrap">
+<div class="sec-head reveal"><span class="kicker">Serviços</span><h2 class="t">Tudo que seu pet precisa, num lugar só</h2></div>
+<div class="services">
+<div class="svc big reveal"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M6 12V5a2 2 0 0 1 4 0"/><circle cx="15" cy="7" r="1"/><circle cx="18" cy="5" r="1"/></svg></div><h3>Banho e tosa</h3><p>Banho com produtos de qualidade, secagem cuidadosa e tosa do jeitinho que você pedir. O pet sai cheiroso e tranquilo.</p></div>
+<div class="svc reveal"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h3>Veterinário</h3><p>Equipe veterinária para consultas e acompanhamento da saúde do seu pet.</p></div>
+<div class="svc reveal"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div><h3>Loja pet</h3><p>Ração, petiscos, acessórios e produtos de higiene para o dia a dia.</p></div>
+<div class="svc reveal" style="grid-column:span 2"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><h3>Leva e traz</h3><p>Sem tempo? Marque a opção no agendamento e combinamos a busca do seu pet.</p></div>
+</div>
+</div>
+</section>
+
+<section style="padding-top:0">
+<div class="wrap">
+<div class="owner reveal">
+<div>
+<span class="kicker" style="color:var(--sun)">Para a equipe do Mr. Pet</span>
+<h2>A agenda se organiza sozinha</h2>
+<p>Cada agendamento feito no site cai direto no painel. Faça um teste ali em cima e veja aparecer aqui.</p>
+<ul>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Fim do "tem horário?" o dia inteiro no WhatsApp</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Lembrete automático reduz as faltas</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Horário ocupado some do site na hora, sem encaixe duplo</li>
+</ul>
+</div>
+<div class="panel">
+<div class="panel-top"><b>Agenda de hoje</b><span class="pill" id="apptCount">0 agendamentos</span></div>
+<div id="appts"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="avaliacoes" style="padding-top:0">
+<div class="wrap">
+<div class="sec-head reveal"><span class="kicker">Quem leva, volta</span><h2 class="t">O que os tutores dizem</h2></div>
+<div class="reviews">
+<div class="rv reveal"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Sempre sai feliz depois do banho. Amo o cheirinho deles depois."</p><small>Tutora do Rock e do Jazz &middot; Google</small></div>
+<div class="rv reveal"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Ela é muito bem tratada, todos são muito carinhosos com os animais."</p><small>Tutora da Chanel &middot; Google</small></div>
+<div class="rv reveal"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Bem localizado para quem mora na Lagoa e no Renascença, com bom atendimento."</p><small>Cliente &middot; Google</small></div>
+</div>
+</div>
+</section>
+
+<section id="local" style="padding-top:0">
+<div class="wrap local">
+<div class="local-card reveal">
+<h3>Venha nos visitar</h3>
+<p><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>R. Currupiões, quadra 01, casa 22 &middot; Ponta do Farol, São Luís - MA</p>
+<p><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>(98) 3254-1480</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><a href="#agendar" class="btn">Agendar online</a><a href="tel:+559832541480" class="btn ghost">Ligar</a></div>
+</div>
+<div class="map reveal"><iframe title="Mapa do Mr. Pet" loading="lazy" src="https://www.google.com/maps?q=-2.4931669,-44.2947277&z=16&output=embed"></iframe></div>
+</div>
+</section>
+
+<footer>Mr. Pet &middot; Ponta do Farol, São Luís - MA &middot; Prévia desenvolvida pela VERO</footer>
+<a class="wa-float" href="https://wa.me/559832541480" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+
+<script>
+const WA='559832541480';
+const bk={porte:'',servico:'',dia:'',hora:''};
+const $=s=>document.querySelector(s);
+function pick(group,key){group.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;group.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');bk[key]=b.dataset.v})}
+pick($('#porte'),'porte');pick($('#servico'),'servico');
+const DN=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const HOURS=['08:00','08:30','09:00','09:30','10:30','11:00','14:00','14:30','15:00','15:30','16:30','17:00'];
+function store(){try{return JSON.parse(localStorage.getItem('mrpet_appts')||'[]')}catch(e){return[]}}
+function save(a){try{localStorage.setItem('mrpet_appts',JSON.stringify(a))}catch(e){}}
+function buildDays(){
+const box=$('#days');box.innerHTML='';const d=new Date();let n=0;
+while(n<6){d.setDate(d.getDate()+1);if(d.getDay()===0)continue;
+const iso=d.toISOString().slice(0,10);const b=document.createElement('button');b.className='day';b.dataset.v=iso;
+b.innerHTML='<small>'+DN[d.getDay()]+'</small><b>'+d.getDate()+'</b>';
+b.onclick=()=>{box.querySelectorAll('.day').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');bk.dia=iso;bk.hora='';buildSlots()};
+box.appendChild(b);n++}
+}
+function seedBusy(iso){let h=0;for(const c of iso)h=(h*31+c.charCodeAt(0))%997;return HOURS.filter((_,i)=>(h+i*7)%5===0)}
+function buildSlots(){
+const box=$('#slots');box.innerHTML='';if(!bk.dia){box.innerHTML='<p style="grid-column:1/-1;color:var(--muted);font-size:.9rem">Escolha um dia para ver os horários livres.</p>';return}
+const busy=seedBusy(bk.dia).concat(store().filter(a=>a.dia===bk.dia).map(a=>a.hora));
+HOURS.forEach(h=>{const b=document.createElement('button');b.className='slot';b.textContent=h;b.disabled=busy.includes(h);
+b.onclick=()=>{box.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');bk.hora=h};box.appendChild(b)})
+}
+function fmt(iso){const d=new Date(iso+'T12:00');return DN[d.getDay()]+', '+d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}
+function shake(el){el.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:300})}
+function go(n){
+const card=$('.bk-card');
+if(n===2&&(!bk.porte||!bk.servico)){shake(card);return}
+if(n===3&&(!bk.dia||!bk.hora)){shake(card);return}
+if(n===4){if(!$('#tutor').value.trim()||!$('#pet').value.trim()){shake(card);return}
+$('#summary').innerHTML='<div><span>Pet</span><b>'+esc($('#pet').value)+' ('+bk.porte+')</b></div><div><span>Serviço</span><b>'+bk.servico+'</b></div><div><span>Quando</span><b>'+fmt(bk.dia)+' às '+bk.hora+'</b></div><div><span>Tutor</span><b>'+esc($('#tutor').value)+'</b></div>'+($('#busca').checked?'<div><span>Extra</span><b>Leva e traz</b></div>':'')}
+document.querySelectorAll('.bk-step').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
+document.querySelectorAll('#ind span').forEach((s,i)=>s.classList.toggle('on',i<Math.min(n,4)));
+if(n===2){buildDays();buildSlots()}
+}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function confirmar(){
+const a={pet:$('#pet').value.trim(),tutor:$('#tutor').value.trim(),porte:bk.porte,servico:bk.servico,dia:bk.dia,hora:bk.hora,busca:$('#busca').checked,lembrete:$('#lembrete').checked};
+const all=store();all.push(a);save(all);renderPanel();
+const msg='Olá, Mr. Pet! Quero agendar:\n'+a.servico+' para o '+a.pet+' (porte '+a.porte+')\n'+fmt(a.dia)+' às '+a.hora+'\nTutor: '+a.tutor+(a.busca?'\nPreciso de leva e traz':'');
+window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener');
+go(5);
+}
+function resetBk(){bk.porte=bk.servico=bk.dia=bk.hora='';document.querySelectorAll('.opt.sel').forEach(o=>o.classList.remove('sel'));$('#tutor').value='';$('#pet').value='';go(1)}
+function renderPanel(){
+const demo=[{hora:'08:30',pet:'Thor',servico:'Banho e tosa',porte:'Grande',ok:true},{hora:'10:30',pet:'Mel',servico:'Banho',porte:'Pequeno',ok:true},{hora:'14:00',pet:'Bidu',servico:'Tosa higiênica',porte:'Médio',ok:false}];
+const mine=store().slice(-3).map(a=>({hora:a.hora,pet:a.pet,servico:a.servico+' · '+fmt(a.dia),porte:a.porte,novo:true}));
+const list=mine.reverse().concat(demo);
+$('#apptCount').textContent=list.length+' agendamentos';
+$('#appts').innerHTML=list.map(a=>'<div class="appt"><span class="h">'+a.hora+'</span><div><b>'+esc(a.pet)+'</b><small>'+esc(a.servico)+' · '+a.porte+'</small></div><span class="tag'+(a.novo?'':(a.ok?' ok':''))+'">'+(a.novo?'Novo, pelo site':(a.ok?'Lembrete enviado':'Aguardando'))+'</span></div>').join('');
+}
+renderPanel();
+// bubbles
+const stage=$('#stage');
+function bubbles(n,x,y){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=stage.getBoundingClientRect();for(let i=0;i<n;i++){const b=document.createElement('span');b.className='bubble';const s=10+Math.random()*30;b.style.width=b.style.height=s+'px';b.style.left=((x??r.width*(.25+Math.random()*.5))+(Math.random()*60-30))+'px';b.style.top=((y??r.height*.55)+(Math.random()*30-15))+'px';b.style.setProperty('--dx',(Math.random()*80-40)+'px');b.style.animationDuration=(1.8+Math.random()*1.6)+'s';b.style.animationDelay=(Math.random()*.3)+'s';stage.appendChild(b);setTimeout(()=>b.remove(),4000)}}
+$('#dog').addEventListener('click',e=>{const r=stage.getBoundingClientRect();bubbles(16,e.clientX-r.left,e.clientY-r.top)});
+setInterval(()=>{if(!document.hidden)bubbles(3)},1400);bubbles(10);
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
