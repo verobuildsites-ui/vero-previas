@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ellen Taniyama Nail Studio — Maringá</title>
+<meta name="description" content="Escolha a cor, a profissional e o horário. Unhas em gel, alongamento, manicure e pedicure em Maringá.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--milk:#FBF8F6;--milk-2:#F1ECE8;--ink:#1A1014;--ink-2:#3A2C33;--mute:#85777E;--line:rgba(26,16,20,.1);
+--tint:#B3123A;--tint-soft:rgba(179,18,58,.1);--chrome:linear-gradient(135deg,#f4f4f4,#c9c9cf 40%,#fafafa 55%,#b8b8c0);
+--fd:'Italiana',Didot,'Bodoni 72',serif;--fb:'Sora',system-ui,sans-serif;--r:18px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--milk);color:var(--ink);font-weight:400;line-height:1.6;overflow-x:hidden;transition:background .6s}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--tint);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.pv{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:9px;background:var(--ink);color:#fff}
+.pv b{color:var(--tint);filter:brightness(1.6)}
+/* nav */
+header.nav{position:fixed;left:0;right:0;top:34px;z-index:30;transition:top .3s}
+header.nav.stuck{top:12px}
+.nav .bar{max-width:1240px;margin:0 auto;padding:0 28px}
+.nav .in{display:flex;justify-content:space-between;align-items:center;height:60px;padding:0 10px 0 22px;border-radius:999px;background:rgba(251,248,246,.72);backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--line)}
+.brand{font-family:var(--fd);font-size:1.45rem;letter-spacing:.02em}
+.brand span{font-family:var(--fb);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);margin-left:8px}
+.menu{display:flex;gap:30px;font-size:.84rem;color:var(--ink-2)}
+.menu a{position:relative}.menu a::after{content:'';position:absolute;left:0;right:100%;bottom:-4px;height:1px;background:var(--tint);transition:right .3s}
+.menu a:hover::after{right:0}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border:none;border-radius:999px;padding:12px 20px;font-size:.84rem;font-weight:600;cursor:pointer;transition:background .3s}
+.cta i{width:8px;height:8px;border-radius:50%;background:var(--tint);box-shadow:0 0 0 3px rgba(255,255,255,.15)}
+.cta:hover{background:var(--tint)}
+.cta.light{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.cta.light:hover{background:var(--ink);color:#fff}
+/* hero */
+.hero{min-height:100vh;min-height:100svh;position:relative;display:grid;align-items:center;padding:130px 0 60px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:20px;align-items:center;width:100%}
+.kick{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:12px}
+.kick::before{content:'';width:34px;height:1px;background:currentColor}
+.hero h1{font-family:var(--fd);font-weight:400;font-size:clamp(3.3rem,7.2vw,6.8rem);line-height:.92;letter-spacing:-.01em;margin:22px 0 24px}
+.hero h1 .t{color:var(--tint);transition:color .6s;font-style:italic}
+.hero p.lead{max-width:30em;color:var(--ink-2);font-weight:300;font-size:1.04rem}
+.hero .acts{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.colorname{margin-top:38px;display:flex;align-items:center;gap:14px;font-size:.8rem;color:var(--mute)}
+.colorname .dot{width:34px;height:34px;border-radius:50%;background:var(--tint);box-shadow:inset 0 -6px 10px rgba(0,0,0,.25),inset 0 6px 10px rgba(255,255,255,.35);transition:background .6s}
+.colorname b{display:block;color:var(--ink);font-weight:600;font-size:.95rem}
+.stage{position:relative;height:min(78vh,700px);min-height:440px}
+#wheel{position:absolute;inset:-4%;width:108%;height:108%;cursor:grab;touch-action:pan-y}
+#wheel:active{cursor:grabbing}
+.halo{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,var(--tint-soft),transparent 62%);transition:background .6s;pointer-events:none}
+.tip-hint{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.meta{position:absolute;right:110px;bottom:28px;text-align:right;font-size:.74rem;color:var(--mute);letter-spacing:.06em}
+.meta b{font-family:var(--fd);font-size:2.2rem;color:var(--ink);display:block;line-height:1;font-weight:400}
+/* sections */
+section{padding:120px 0;position:relative}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
+.sh h2{font-family:var(--fd);font-weight:400;font-size:clamp(2.6rem,5vw,4.4rem);line-height:.95}
+.sh h2 em{color:var(--tint);transition:color .6s}
+.sh p{color:var(--ink-2);font-weight:300;max-width:28em;justify-self:end}
+/* booking */
+.book{background:var(--ink);color:#fff;border-radius:34px;padding:12px;display:grid;grid-template-columns:300px 1fr;gap:12px;min-height:520px}
+.rail{padding:34px 26px;display:flex;flex-direction:column;gap:6px}
+.rail h3{font-family:var(--fd);font-weight:400;font-size:2.1rem;line-height:1;margin-bottom:22px}
+.rstep{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.45);transition:all .3s;font-size:.88rem}
+.rstep i{width:28px;height:28px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:.75rem}
+.rstep small{display:block;font-size:.72rem;opacity:.75}
+.rstep.on{background:rgba(255,255,255,.07);color:#fff}
+.rstep.on i{background:var(--tint);border-color:var(--tint)}
+.rstep.done{color:rgba(255,255,255,.8)}
+.rstep.done i{background:#fff;color:var(--ink);border-color:#fff}
+.panel{background:var(--milk);color:var(--ink);border-radius:26px;padding:38px;position:relative;overflow:hidden}
+.pane{display:none}.pane.on{display:block}
+.pane h4{font-family:var(--fd);font-weight:400;font-size:2rem;margin-bottom:6px}
+.pane .sub{color:var(--mute);font-size:.88rem;margin-bottom:24px}
+.svcs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.svc{text-align:left;border:1px solid var(--line);background:#fff;border-radius:16px;padding:18px;cursor:pointer;transition:border-color .25s,transform .25s,box-shadow .25s;display:flex;justify-content:space-between;gap:12px}
+.svc b{display:block;font-weight:600;font-size:.95rem}.svc small{color:var(--mute);font-size:.8rem}
+.svc .dur{font-size:.75rem;color:var(--ink-2);white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:3px 10px;height:max-content}
+.svc:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(26,16,20,.4)}
+.svc.sel{border-color:var(--tint);box-shadow:0 0 0 3px var(--tint-soft)}
+.pros{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pro{border:1px solid var(--line);background:#fff;border-radius:18px;padding:18px 14px;cursor:pointer;text-align:center;transition:all .25s;position:relative}
+.pro .av{width:58px;height:58px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-family:var(--fd);font-size:1.6rem;color:#fff;background:var(--ink-2);position:relative}
+.pro .av::after{content:'';position:absolute;right:2px;bottom:2px;width:12px;height:12px;border-radius:50%;background:#3BB273;border:2px solid #fff}
+.pro b{font-weight:600;font-size:.9rem;display:block}.pro small{color:var(--mute);font-size:.74rem}
+.pro.sel{border-color:var(--tint);box-shadow:0 0 0 3px var(--tint-soft)}
+.pro.sel .av{background:var(--tint)}
+.cal{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
+.day{min-width:76px;border:1px solid var(--line);background:#fff;border-radius:16px;padding:12px 8px;text-align:center;cursor:pointer;transition:all .2s}
+.day small{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.day b{font-family:var(--fd);font-size:1.9rem;font-weight:400;line-height:1.1}
+.day.sel{background:var(--ink);color:#fff;border-color:var(--ink)}.day.sel small{color:rgba(255,255,255,.6)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.slot{border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 0;cursor:pointer;font-weight:500;font-size:.9rem;transition:all .2s}
+.slot:hover:not(:disabled){border-color:var(--ink)}
+.slot.sel{background:var(--tint);border-color:var(--tint);color:#fff}
+.slot:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.fld{display:grid;gap:6px;margin-bottom:14px}.fld label{font-size:.8rem;font-weight:600}
+.fld input{border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 14px;font:inherit;font-size:.98rem}
+.chk{display:flex;gap:10px;align-items:center;font-size:.88rem;margin-top:6px;cursor:pointer}.chk input{accent-color:var(--tint);width:17px;height:17px}
+.ticket{border-radius:20px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.ticket .top{padding:22px 24px;display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#fff}
+.ticket .top b{font-family:var(--fd);font-weight:400;font-size:1.6rem}
+.ticket .sw{width:44px;height:44px;border-radius:50%;background:var(--tint);box-shadow:inset 0 -6px 10px rgba(0,0,0,.3),inset 0 6px 10px rgba(255,255,255,.35)}
+.ticket .rows{padding:8px 24px 18px;display:grid}
+.ticket .rows div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.ticket .rows div:last-child{border:none}.ticket .rows span{color:var(--mute)}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:26px}
+.back{background:none;border:none;cursor:pointer;color:var(--mute);font-weight:500;font-size:.88rem}
+.okmsg{text-align:center;padding:40px 10px}
+.okmsg .ring{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:var(--tint-soft)}
+.okmsg h4{font-family:var(--fd);font-weight:400;font-size:2.2rem}
+/* agenda */
+.agenda{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.agenda h2{font-family:var(--fd);font-weight:400;font-size:clamp(2.4rem,4.4vw,3.8rem);line-height:.98}
+.agenda h2 em{color:var(--tint)}
+.agenda p{color:var(--ink-2);font-weight:300;margin-top:18px;max-width:28em}
+.board{background:#fff;border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:0 40px 80px -50px rgba(26,16,20,.5)}
+.board .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.board .hd b{font-family:var(--fd);font-weight:400;font-size:1.6rem}
+.board .hd span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.col h5{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:8px;text-align:center}
+.blk{border-radius:10px;padding:8px;font-size:.7rem;margin-bottom:6px;background:var(--milk-2);line-height:1.3}
+.blk b{display:block;font-size:.74rem}
+.blk.new{background:var(--tint);color:#fff;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+/* services list */
+.list{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:80px 1fr 1fr 120px;gap:20px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);position:relative;cursor:default}
+.row .n{font-family:var(--fd);font-size:1.4rem;color:var(--mute)}
+.row h3{font-family:var(--fd);font-weight:400;font-size:clamp(1.8rem,3vw,2.6rem);transition:transform .4s,color .3s}
+.row p{color:var(--ink-2);font-weight:300;font-size:.92rem}
+.row .go{justify-self:end;font-size:.8rem;font-weight:600;border-bottom:1px solid currentColor}
+.row:hover h3{transform:translateX(12px);color:var(--tint)}
+/* reviews marquee */
+.marq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:70px;width:max-content}
+.q{font-family:var(--fd);font-size:clamp(1.5rem,2.4vw,2.1rem);white-space:nowrap;display:flex;align-items:center;gap:70px}
+.q::after{content:'';width:10px;height:10px;border-radius:50%;background:var(--tint)}
+/* local */
+.loc{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:40px}
+.card h3{font-family:var(--fd);font-weight:400;font-size:2.4rem;margin-bottom:16px}
+.card p{color:var(--ink-2);margin-bottom:10px;font-weight:300}
+.map{border-radius:26px;overflow:hidden;border:1px solid var(--line);min-height:340px;background:var(--milk-2)}
+.map iframe{width:100%;height:100%;min-height:340px;border:0;filter:grayscale(.6) contrast(1.05)}
+footer{padding:40px 0 60px;text-align:center;font-size:.78rem;color:var(--mute);letter-spacing:.06em}
+.wa{position:fixed;right:22px;bottom:22px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(37,211,102,.8)}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-items:center;color:#fff}
+.lw{text-align:center}.lb{font-family:var(--fd);font-size:clamp(2.4rem,6vw,4.6rem);display:block;line-height:1}
+.lbar{width:180px;height:2px;background:rgba(255,255,255,.15);margin:22px auto 0;overflow:hidden}.lbar i{display:block;height:100%;width:100%;background:var(--tint);transform:scaleX(0);transform-origin:left}
+.ls{font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;opacity:.6;margin-top:14px;display:block}
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--tint);pointer-events:none;z-index:90;mix-blend-mode:multiply;transition:width .25s,height .25s,margin .25s,background .6s;display:none}
+.cur.big{width:54px;height:54px;margin:-27px 0 0 -27px;opacity:.35}
+@media(hover:hover) and (pointer:fine){.cur{display:block}}
+/* ritual */
+.ritual{height:420vh;padding:0}
+.rit-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse at 70% 50%,#2a1a22 0,#120a0e 70%);color:#fff}
+#hand{position:absolute;inset:0;width:100%;height:100%}
+.rit-copy{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+.rit-copy .kick{color:rgba(255,255,255,.55)}
+.rit-steps{position:relative;height:260px;margin-top:26px;max-width:420px}
+.rs{position:absolute;inset:0;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rs.on{opacity:1;transform:none}
+.rs span{font-family:var(--fd);font-size:1.2rem;color:var(--tint);filter:brightness(1.5)}
+.rs h3{font-family:var(--fd);font-weight:400;font-size:clamp(3.4rem,7vw,6rem);line-height:1;margin:6px 0 14px}
+.rs p{font-weight:300;color:rgba(255,255,255,.72);max-width:24em}
+.rit-prog{width:200px;height:2px;background:rgba(255,255,255,.15);margin-top:10px}.rit-prog i{display:block;height:100%;background:var(--tint);filter:brightness(1.4);transform:scaleX(0);transform-origin:left}
+.uv{position:absolute;right:10%;top:50%;width:46vmin;height:46vmin;transform:translate(0,-50%);border-radius:50%;background:radial-gradient(circle,rgba(140,90,255,.55),transparent 65%);opacity:0;pointer-events:none;mix-blend-mode:screen}
+@media(max-width:980px){.rit-copy{justify-content:flex-end;padding-bottom:70px}.rit-steps{height:220px}.rs h3{font-size:3rem}}
+.pro{transform-style:preserve-3d}
+@media(max-width:980px){
+.hero .wrap,.agenda,.loc,.sh{grid-template-columns:1fr}.sh p{justify-self:start}
+.stage{height:440px;order:-1;margin-top:-20px}.menu{display:none}
+.book{grid-template-columns:1fr}.rail{flex-direction:row;flex-wrap:wrap;padding:20px}.rail h3{width:100%;margin-bottom:6px}.rstep small{display:none}
+.row{grid-template-columns:50px 1fr;}.row p,.row .go{display:none}
+.meta{display:none}
+}
+@media(max-width:600px){.pv{font-size:.6rem;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brand span{display:none}.brand{font-size:1.2rem}.tip-hint{font-size:.6rem;letter-spacing:.06em}.nav .bar{padding:0 14px}.svcs,.pros{grid-template-columns:1fr 1fr}.slots{grid-template-columns:repeat(3,1fr)}.panel{padding:24px}.cols{grid-template-columns:repeat(3,1fr)}.cols .col:nth-child(n+4){display:none}section{padding:84px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.gs [data-r]{visibility:hidden}
+</style>
+</head>
+<body>
+<div class="loader" id="loader"><div class="lw"><span class="lb" id="lb">Ellen Taniyama</span><span class="ls">Nail Studio · Maringá</span><div class="lbar"><i></i></div></div></div>
+<div class="cur" id="cur"></div>
+<div class="pv">Prévia exclusiva criada pela <b>VERO</b> para Ellen Taniyama</div>
+<header class="nav" id="nav"><div class="bar"><div class="in">
+<a href="#" class="brand">Ellen Taniyama<span>Nail Studio</span></a>
+<nav class="menu"><a href="#agendar">Agendar</a><a href="#agenda">Para o studio</a><a href="#servicos">Serviços</a><a href="#local">Endereço</a></nav>
+<a href="#agendar" class="cta"><i></i>Agendar</a>
+</div></div></header>
+
+<section class="hero" id="top"><div class="wrap">
+<div>
+<div class="kick" data-r>Maringá · Zona 3 · 4,9 no Google</div>
+<h1 id="h1">Sua cor.<br>Sua manicure.<br><span class="t">Seu horário.</span></h1>
+<p class="lead" data-r>Gire a roda, escolha a cor que combina com você e marque com a profissional que você ama. Tudo online, sem esperar resposta no WhatsApp.</p>
+<div class="acts" data-r><a href="#agendar" class="cta"><i></i>Agendar com esta cor</a><a href="#servicos" class="cta light">Ver serviços</a></div>
+<div class="colorname" data-r><span class="dot"></span><span>Cor escolhida<b id="cname">Cereja Intenso</b></span></div>
+</div>
+<div class="stage" id="stage">
+<div class="halo"></div>
+<canvas id="wheel" aria-label="Roda de cores de esmalte em 3D. Arraste para girar e clique numa unha para escolher a cor."></canvas>
+<div class="tip-hint" data-r>Arraste para girar · toque numa unha para escolher</div>
+</div>
+</div>
+<div class="meta" data-r><b>102</b>avaliações no Google</div>
+</section>
+
+<section id="agendar" style="padding-top:40px"><div class="wrap">
+<div class="sh"><h2 data-r>Marque em <em>um minuto.</em></h2><p data-r>Serviço, profissional, dia e horário. A confirmação chega no WhatsApp do studio já com a cor que você escolheu.</p></div>
+<div class="book" data-r>
+<div class="rail">
+<h3>Seu horário</h3>
+<div class="rstep on" data-s="1"><i>1</i><span>Serviço<small id="r1">Escolha o que vai fazer</small></span></div>
+<div class="rstep" data-s="2"><i>2</i><span>Profissional<small id="r2">Com quem você prefere</small></span></div>
+<div class="rstep" data-s="3"><i>3</i><span>Dia e hora<small id="r3">Só horários livres</small></span></div>
+<div class="rstep" data-s="4"><i>4</i><span>Confirmar<small>Seus dados</small></span></div>
+</div>
+<div class="panel">
+<div class="pane on" data-p="1"><h4>O que vamos fazer?</h4><p class="sub">Escolha um serviço.</p>
+<div class="svcs" id="svcs">
+<button class="svc" data-v="Esmaltação em gel" data-d="1h"><span><b>Esmaltação em gel</b><small>Brilho que dura semanas</small></span><span class="dur">1h</span></button>
+<button class="svc" data-v="Alongamento em gel" data-d="2h"><span><b>Alongamento em gel</b><small>Formato e tamanho do seu jeito</small></span><span class="dur">2h</span></button>
+<button class="svc" data-v="Manutenção" data-d="1h30"><span><b>Manutenção</b><small>Do gel ou do alongamento</small></span><span class="dur">1h30</span></button>
+<button class="svc" data-v="Manicure e pedicure" data-d="1h15"><span><b>Manicure e pedicure</b><small>O tradicional, com capricho</small></span><span class="dur">1h15</span></button>
+</div></div>
+<div class="pane" data-p="2"><h4>Com quem?</h4><p class="sub">Os horários mudam conforme a profissional.</p>
+<div class="pros" id="pros"></div></div>
+<div class="pane" data-p="3"><h4>Quando?</h4><p class="sub" id="whoSub">Horários livres.</p>
+<div class="cal" id="cal"></div><div class="slots" id="slots"></div></div>
+<div class="pane" data-p="4"><h4>Quase lá.</h4><p class="sub">Confira e confirme.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:22px" class="conf">
+<div><div class="fld"><label for="nm">Seu nome</label><input id="nm" autocomplete="name" placeholder="Ex.: Mariana"></div>
+<div class="fld"><label for="ph">WhatsApp</label><input id="ph" inputmode="tel" autocomplete="tel" placeholder="(44) 9 0000-0000"></div>
+<label class="chk"><input type="checkbox" id="rem" checked>Lembrete 1 dia antes</label></div>
+<div class="ticket"><div class="top"><b>Seu horário</b><span class="sw"></span></div><div class="rows" id="tk"></div></div>
+</div></div>
+<div class="pane" data-p="5"><div class="okmsg"><div class="ring"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--tint)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div><h4>Horário enviado.</h4><p class="sub" style="margin:8px 0 20px">Ele já entrou na agenda do studio, logo abaixo.</p><button class="cta light" onclick="reset()">Marcar outro</button></div></div>
+<div class="foot" id="foot"><button class="back" id="bk" onclick="step(cur-1)" style="visibility:hidden">Voltar</button><button class="cta" id="nx" onclick="next()"><i></i>Continuar</button></div>
+</div>
+</div>
+</div></section>
+
+<section class="ritual" id="ritual"><div class="rit-pin">
+<canvas id="hand" aria-label="Unhas em 3D mostrando as etapas do serviço"></canvas><div class="uv" id="uv"></div>
+<div class="wrap rit-copy"><div class="kick">O ritual · role para ver</div>
+<div class="rit-steps">
+<div class="rs on"><span>01</span><h3>Preparo</h3><p>Cutícula cuidada com calma e lixa no formato que você pediu.</p></div>
+<div class="rs"><span>02</span><h3>Cor</h3><p>A cor que você escolheu na roda, aplicada camada por camada.</p></div>
+<div class="rs"><span>03</span><h3>Cura</h3><p>Cabine de LED para o gel firmar sem perder o brilho.</p></div>
+<div class="rs"><span>04</span><h3>Brilho</h3><p>Top coat espelhado. Unhas prontas para semanas.</p></div>
+</div><div class="rit-prog"><i></i></div></div>
+</div></section>
+
+<section id="agenda"><div class="wrap agenda">
+<div><div class="kick" data-r>Para o studio</div><h2 data-r style="margin-top:16px">Cinco agendas.<br><em>Zero confusão.</em></h2>
+<p data-r>Cada profissional tem a sua coluna. O horário marcado no site cai direto na agenda certa, o lembrete sai sozinho e ninguém precisa ficar horas no WhatsApp confirmando.</p></div>
+<div class="board" data-r><div class="hd"><b>Agenda da semana</b><span id="cnt">5 horários</span></div><div class="cols" id="cols"></div></div>
+</div></section>
+
+<section id="servicos" style="padding-top:40px"><div class="wrap">
+<div class="sh"><h2 data-r>Serviços</h2><p data-r>Técnicas explicadas tintim por tintim, produtos de qualidade e muito capricho em cada detalhe.</p></div>
+<div class="list">
+<div class="row" data-r><span class="n">01</span><h3>Esmaltação em gel</h3><p>Cor intensa e brilho que dura semanas, sem descascar.</p><a href="#agendar" class="go">Agendar</a></div>
+<div class="row" data-r><span class="n">02</span><h3>Alongamento</h3><p>Formato e comprimento do seu jeito, com acabamento natural.</p><a href="#agendar" class="go">Agendar</a></div>
+<div class="row" data-r><span class="n">03</span><h3>Manutenção</h3><p>Seu alongamento e seu gel sempre impecáveis.</p><a href="#agendar" class="go">Agendar</a></div>
+<div class="row" data-r><span class="n">04</span><h3>Manicure e pedicure</h3><p>O tradicional, com calma e cuidado na cutícula.</p><a href="#agendar" class="go">Agendar</a></div>
+</div>
+</div></section>
+
+<div class="marq" aria-label="Avaliações de clientes no Google"><div class="track" id="track">
+<span class="q">"Me apaixonei pelo trabalho"</span><span class="q">"Explicam tudo tintim por tintim"</span><span class="q">"Competentes, caprichosas e talentosas"</span><span class="q">"Experiência incrível e acolhedora"</span><span class="q">"Nota mil"</span>
+</div></div>
+
+<section id="local"><div class="wrap loc">
+<div class="card" data-r><div class="kick">Endereço</div><h3 style="margin-top:14px">Venha nos visitar</h3>
+<p>R. Marcílio Dias, 586 · Zona 3 · Maringá - PR</p><p>Terça a sábado · 8h30 às 20h</p><p>WhatsApp (44) 99739-7656</p>
+<div class="acts" style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap"><a href="#agendar" class="cta"><i></i>Agendar online</a><a href="https://wa.me/5544997397656" target="_blank" rel="noopener" class="cta light">WhatsApp</a></div></div>
+<div class="map" data-r><iframe title="Mapa do studio" loading="lazy" src="https://www.google.com/maps?q=-23.426685,-51.9207809&z=16&output=embed"></iframe></div>
+</div></section>
+<footer>Ellen Taniyama Nail Studio · Maringá - PR · Prévia criada pela VERO</footer>
+<a class="wa" href="https://wa.me/5544997397656" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+
+<script src="../vendor/gsap/gsap.min.js"></script>
+<script src="../vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="../vendor/gsap/SplitText.min.js"></script>
+<script src="../vendor/lenis/lenis.min.js"></script>
+<script>
+const PALETTE=[['Cereja Intenso','#B3123A'],['Nude Rosado','#D9A496'],['Lavanda','#9C7BC9'],['Preto Verniz','#1C1418'],['Vermelho Clássico','#D0212B'],['Rosa Chiclete','#F06EA0'],['Terracota','#B5573B'],['Azul Petróleo','#1F5B6B'],['Ameixa','#5B1E3D'],['Champagne','#D8C3A0'],['Verde Oliva','#6B7044'],['Coral','#F2785C']];
+const WA='5544997397656';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let colorIdx=0;
+function applyColor(i){colorIdx=i;const [n,h]=PALETTE[i];const r=document.documentElement.style;r.setProperty('--tint',h);
+const rgb=[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));r.setProperty('--tint-soft','rgba('+rgb+',.12)');
+const el=$('#cname');if(window.gsap&&!RM){gsap.to(el,{yPercent:-60,autoAlpha:0,duration:.18,onComplete(){el.textContent=n;gsap.fromTo(el,{yPercent:60,autoAlpha:0},{yPercent:0,autoAlpha:1,duration:.3,ease:'power3.out'})}})}else el.textContent=n;
+if(cur===4)renderTicket()}
+window.addEventListener('pickcolor',e=>applyColor(e.detail));
+// ===== booking =====
+const PROS=[['Cássia','gel e alongamento'],['Bruna','alongamento'],['Elis','gel'],['Emily','manicure'],['Maria Renata','pedicure'],['Tanto faz','primeira livre']];
+$('#pros').innerHTML=PROS.map(([n,s])=>'<button class="pro" data-v="'+n+'"><div class="av">'+(n==='Tanto faz'?'*':n[0])+'</div><b>'+n+'</b><small>'+s+'</small></button>').join('');
+const bk={svc:'',pro:'',dia:'',hora:''};let cur=1;
+function pick(sel,key,after){$(sel).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$(sel+' button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');bk[key]=b.dataset.v;if(after)after();
+if(window.gsap&&!RM)gsap.fromTo(b,{scale:.96},{scale:1,duration:.5,ease:'elastic.out(1,.5)'});setTimeout(next,260)})}
+pick('#svcs','svc',()=>$('#r1').textContent=bk.svc);
+pick('#pros','pro',()=>{$('#r2').textContent=bk.pro;bk.dia='';bk.hora=''});
+const DN=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],HRS=['08:30','09:30','10:30','13:00','14:00','15:00','16:30','18:00'];
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function store(){try{return JSON.parse(localStorage.getItem('ellen2')||'[]')}catch(e){return[]}}
+function save(a){try{localStorage.setItem('ellen2',JSON.stringify(a))}catch(e){}}
+function buildCal(){const c=$('#cal');c.innerHTML='';const d=new Date();let n=0;while(n<8){d.setDate(d.getDate()+1);if(d.getDay()<2)continue;const v=iso(d);const b=document.createElement('button');b.className='day';b.innerHTML='<small>'+DN[d.getDay()]+'</small><b>'+d.getDate()+'</b>';b.onclick=()=>{$$('.day').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');bk.dia=v;bk.hora='';buildSlots()};c.appendChild(b);n++}
+$('#whoSub').textContent='Horários livres'+(bk.pro&&bk.pro!=='Tanto faz'?' da '+bk.pro:'')+'.';buildSlots()}
+function busy(v){let h=0;for(const ch of v+bk.pro)h=(h*31+ch.charCodeAt(0))%997;return HRS.filter((_,i)=>(h+i*5)%4===0).concat(store().filter(a=>a.dia===v&&a.pro===bk.pro).map(a=>a.hora))}
+function buildSlots(){const s=$('#slots');if(!bk.dia){s.innerHTML='<p style="grid-column:1/-1;color:var(--mute);font-size:.88rem">Escolha um dia.</p>';return}const bz=busy(bk.dia);
+s.innerHTML='';HRS.forEach(h=>{const b=document.createElement('button');b.className='slot';b.textContent=h;b.disabled=bz.includes(h);b.onclick=()=>{$$('.slot').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');bk.hora=h;$('#r3').textContent=fmt(bk.dia)+' · '+h;setTimeout(next,260)};s.appendChild(b)});
+if(window.gsap&&!RM)gsap.from('.slot',{y:10,autoAlpha:0,stagger:.03,duration:.35,ease:'power2.out'})}
+function fmt(v){const d=new Date(v+'T12:00');return DN[d.getDay()]+', '+d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderTicket(){$('#tk').innerHTML=[['Serviço',bk.svc],['Profissional',bk.pro],['Quando',bk.dia?fmt(bk.dia)+' às '+bk.hora:''],['Cor',PALETTE[colorIdx][0]]].map(r=>'<div><span>'+r[0]+'</span><b>'+esc(r[1])+'</b></div>').join('')}
+function shake(){if(window.gsap)gsap.fromTo('.panel',{x:-8},{x:0,duration:.5,ease:'elastic.out(1,.3)'})}
+function step(n){if(n<1)return;cur=n;
+$$('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.p===n));
+$$('.rstep').forEach(r=>{const s=+r.dataset.s;r.classList.toggle('on',s===n);r.classList.toggle('done',s<n)});
+$('#bk').style.visibility=n>1&&n<5?'visible':'hidden';$('#foot').style.display=n===5?'none':'flex';
+$('#nx').innerHTML=n===4?'<i></i>Confirmar no WhatsApp':'<i></i>Continuar';
+if(n===3)buildCal();if(n===4)renderTicket();
+const on=document.querySelector('.pane.on');if(window.gsap&&!RM)gsap.fromTo(on.children,{y:16,autoAlpha:0},{y:0,autoAlpha:1,stagger:.06,duration:.5,ease:'power3.out'})}
+function next(){
+if(cur===1&&!bk.svc)return shake();if(cur===2&&!bk.pro)return shake();if(cur===3&&!bk.hora)return shake();
+if(cur===4){const nm=$('#nm').value.trim();if(!nm){$('#nm').focus();return shake()}
+const a={nome:nm,svc:bk.svc,pro:bk.pro,dia:bk.dia,hora:bk.hora,cor:PALETTE[colorIdx][0]};const all=store();all.push(a);save(all);renderBoard(a);
+const msg='Olá, Studio Ellen! Quero agendar:\n'+a.svc+' com '+a.pro+'\n'+fmt(a.dia)+' às '+a.hora+'\nCor: '+a.cor+'\nNome: '+a.nome;
+window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener');return step(5)}
+step(cur+1)}
+function reset(){Object.keys(bk).forEach(k=>bk[k]='');$$('.svc,.pro').forEach(x=>x.classList.remove('sel'));$('#r1').textContent='Escolha o que vai fazer';$('#r2').textContent='Com quem você prefere';$('#r3').textContent='Só horários livres';step(1)}
+// board
+const BASE={'Cássia':[['09:30','Mariana','Gel']],'Bruna':[['14:00','Camila','Alongamento']],'Elis':[['10:30','Júlia','Gel'],['16:30','Ana','Manutenção']],'Emily':[['13:00','Paula','Manicure']],'Maria Renata':[]};
+function renderBoard(nw){const data=JSON.parse(JSON.stringify(BASE));store().slice(-6).forEach(a=>{const p=a.pro==='Tanto faz'?'Cássia':a.pro;(data[p]=data[p]||[]).push([a.hora,a.nome,a.svc,true])});
+let c=0;$('#cols').innerHTML=Object.keys(data).map(p=>'<div class="col"><h5>'+p.split(' ')[0]+'</h5>'+data[p].sort().map(b=>{c++;return'<div class="blk'+(b[3]?' new':'')+'"><b>'+b[0]+'</b>'+esc(b[1])+'<br>'+esc(b[2])+'</div>'}).join('')+'</div>').join('');$('#cnt').textContent=c+' horários'}
+renderBoard();
+// nav
+addEventListener('scroll',()=>$('#nav').classList.toggle('stuck',scrollY>40),{passive:true});
+// ===== GSAP choreography =====
+if(window.gsap&&!RM){
+gsap.registerPlugin(ScrollTrigger,SplitText);document.documentElement.classList.add('gs');
+document.fonts.ready.then(()=>{
+const sp=SplitText.create('#h1',{type:'lines,chars',mask:'lines'});
+const tl=gsap.timeline({delay:1.75,defaults:{ease:'power4.out'}});window.__tl=tl;
+tl.set('[data-r]',{visibility:'visible'})
+.from('.kick:first-child',{y:14,autoAlpha:0,duration:.6})
+.from(sp.chars,{yPercent:120,rotate:6,stagger:.018,duration:1},'-=.3')
+.from('.hero .lead',{y:20,autoAlpha:0,duration:.8},'-=.6')
+.from('.hero .acts .cta',{y:16,autoAlpha:0,stagger:.08,duration:.6},'-=.55')
+.from('.colorname',{x:-20,autoAlpha:0,duration:.6},'-=.4')
+.from('.tip-hint,.meta',{autoAlpha:0,duration:.6},'-=.2');
+const t=new URLSearchParams(location.search).get('t');if(t!==null){tl.pause();tl.seek(+t)}
+// generic reveals
+gsap.utils.toArray('section [data-r]').forEach(el=>{if(el.closest('.hero'))return;gsap.from(el,{y:40,autoAlpha:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}})});
+gsap.utils.toArray('.sh h2').forEach(h=>{const s=SplitText.create(h,{type:'words',mask:'words'});gsap.from(s.words,{yPercent:110,stagger:.06,duration:.9,ease:'power4.out',scrollTrigger:{trigger:h,start:'top 85%'}})});
+gsap.from('.blk',{scale:.7,autoAlpha:0,stagger:.06,duration:.5,ease:'back.out(2)',scrollTrigger:{trigger:'.board',start:'top 80%'}});
+const tr=$('#track');tr.innerHTML+=tr.innerHTML;
+// loader
+const L=gsap.timeline();const lsp=SplitText.create('#lb',{type:'chars'});
+L.from(lsp.chars,{yPercent:100,autoAlpha:0,stagger:.035,duration:.6,ease:'power3.out'})
+.to('.lbar i',{scaleX:1,duration:.7,ease:'power2.inOut'},'-=.2')
+.to('#loader',{clipPath:'inset(0 0 100% 0)',duration:.8,ease:'expo.inOut'},'+=.1')
+.set('#loader',{display:'none'});
+// smooth scroll (Lenis on GSAP ticker)
+if(window.Lenis){const lenis=new Lenis({duration:1.15,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1&&document.querySelector(id)){e.preventDefault();lenis.scrollTo(id,{offset:-80})}}))}
+// cursor
+const cur=$('#cur');const cx=gsap.quickTo(cur,'x',{duration:.35,ease:'power3'}),cy=gsap.quickTo(cur,'y',{duration:.35,ease:'power3'});
+addEventListener('pointermove',e=>{cx(e.clientX);cy(e.clientY)});
+$$('a,button,canvas').forEach(el=>{el.addEventListener('pointerenter',()=>cur.classList.add('big'));el.addEventListener('pointerleave',()=>cur.classList.remove('big'))});
+// 3D tilt on professional cards
+$$('.pro').forEach(c=>{const rx=gsap.quickTo(c,'rotationX',{duration:.5,ease:'power3'}),ry=gsap.quickTo(c,'rotationY',{duration:.5,ease:'power3'});gsap.set(c,{transformPerspective:600});
+c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();ry(((e.clientX-r.left)/r.width-.5)*16);rx(-((e.clientY-r.top)/r.height-.5)*16)});c.addEventListener('pointerleave',()=>{rx(0);ry(0)})});
+// ritual scroll story
+const steps=$$('.rs');let si=0;
+ScrollTrigger.create({trigger:'#ritual',start:'top top',end:'bottom bottom',scrub:true,onUpdate(self){const p=self.progress;window.__rit=p;dispatchEvent(new CustomEvent('ritual',{detail:p}));
+gsap.set('.rit-prog i',{scaleX:p});const i=Math.min(3,Math.floor(p*4));if(i!==si){steps[si].classList.remove('on');steps[i].classList.add('on');si=i}
+gsap.set('#uv',{opacity:Math.max(0,1-Math.abs(p-.625)/.14)})}});
+gsap.to(tr,{xPercent:-50,ease:'none',duration:38,repeat:-1});
+$$('.cta').forEach(b=>{const x=gsap.quickTo(b,'x',{duration:.4,ease:'power3'}),y=gsap.quickTo(b,'y',{duration:.4,ease:'power3'});b.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=b.getBoundingClientRect();x((e.clientX-r.left-r.width/2)*.2);y((e.clientY-r.top-r.height/2)*.3)});b.addEventListener('pointerleave',()=>{x(0);y(0)})});
+});
+}else{$('#loader').style.display='none';$$('[data-r]').forEach(e=>e.style.visibility='visible');const tr=$('#track');tr.style.flexWrap='wrap'}
+</script>
+
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from '../vendor/three/addons/RoomEnvironment.js';
+const PALETTE=[['','#B3123A'],['','#D9A496'],['','#9C7BC9'],['','#1C1418'],['','#D0212B'],['','#F06EA0'],['','#B5573B'],['','#1F5B6B'],['','#5B1E3D'],['','#D8C3A0'],['','#6B7044'],['','#F2785C']];
+const cv=document.getElementById('wheel'),stage=document.getElementById('stage');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){cv.style.display='none';throw e}
+R.setPixelRatio(Math.min(2,devicePixelRatio));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.1;R.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),.03).texture;
+const cam=new THREE.PerspectiveCamera(28,1,.1,100);cam.position.set(0,.4,17.5);cam.lookAt(0,0,0);
+const kl=new THREE.DirectionalLight(0xffffff,2);kl.position.set(-4,6,6);scene.add(kl);
+const fl=new THREE.DirectionalLight(0xffe2ea,1.1);fl.position.set(5,-2,3);scene.add(fl);
+// nail tip geometry: almond outline, extruded, bent into a C-curve
+function nailGeo(){const U=28,V=56,pos=[],idx=[],H=1.6;
+function half(t){/* t 0..1 base->tip, almond half-width */const base=.6;if(t<.55)return base*(1-.04*t);const k=(t-.55)/.45;return base*Math.sqrt(Math.max(0,1-k*k))*(1-.15*k)+.0001}
+function surf(side){const off=pos.length/3;for(let j=0;j<=V;j++){const t=j/V,y=t*H-H/2,w=half(t);for(let i=0;i<=U;i++){const u=i/U*2-1,x=u*w;const z=-(x*x)*.7-t*.12+(side?-.06:0)*(1-.3*Math.abs(u));pos.push(x,y,z)}}
+for(let j=0;j<V;j++)for(let i=0;i<U;i++){const a=off+j*(U+1)+i,b=a+1,c=a+U+1,d=c+1;side?idx.push(a,b,c,b,d,c):idx.push(a,c,b,b,c,d)}}
+surf(0);surf(1);
+// edges (sides + base)
+const off2=pos.length/3;const n1=(U+1)*(V+1);
+for(let j=0;j<V;j++){for(const i of [0,U]){const a=j*(U+1)+i,c=a+U+1;const a2=a+n1,c2=c+n1;i===0?idx.push(a,a2,c,c,a2,c2):idx.push(a,c,a2,c,c2,a2)}}
+for(let i=0;i<U;i++){const a=i,b=i+1,a2=a+n1,b2=b+n1;idx.push(a,a2,b,b,a2,b2)}
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g}
+const NG=nailGeo();
+const wheel=new THREE.Group();scene.add(wheel);
+const tips=[];const N=PALETTE.length,RAD=3.0;
+PALETTE.forEach(([_,hex],i)=>{const m=new THREE.MeshPhysicalMaterial({color:new THREE.Color(hex),roughness:.14,metalness:0,clearcoat:1,clearcoatRoughness:.02,side:THREE.DoubleSide});
+const t=new THREE.Mesh(NG,m);const a=i/N*Math.PI*2;const piv=new THREE.Group();piv.rotation.z=-a;wheel.add(piv);t.position.y=RAD;piv.add(t);t.userData={i,base:RAD};tips.push(t)});
+// center chrome hub
+const hub=new THREE.Mesh(new THREE.TorusGeometry(1.05,.22,32,96),new THREE.MeshPhysicalMaterial({color:0xdedee4,metalness:1,roughness:.12,clearcoat:1}));scene.add(hub);
+const ring=new THREE.Mesh(new THREE.SphereGeometry(.84,64,32),new THREE.MeshPhysicalMaterial({color:new THREE.Color(PALETTE[0][1]),roughness:.12,clearcoat:1,clearcoatRoughness:.03}));ring.scale.z=.35;scene.add(ring);
+wheel.rotation.x=-.32;hub.rotation.x=ring.rotation.x=-.32;
+function size(){const r=cv.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()}size();addEventListener('resize',size);
+let spin=RM?0:.0035,vel=0,drag=false,lx=0,moved=0,sel=0,hover=-1;
+const ray=new THREE.Raycaster(),mp=new THREE.Vector2();
+function hit(e){const r=cv.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(tips);return h.length?h[0].object.userData.i:-1}
+cv.addEventListener('pointerdown',e=>{drag=true;moved=0;lx=e.clientX;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-lx;moved+=Math.abs(dx);wheel.rotation.z-=dx*.006;vel=-dx*.006;lx=e.clientX}else{hover=hit(e);cv.style.cursor=hover>=0?'pointer':'grab'}});
+cv.addEventListener('pointerup',e=>{drag=false;if(moved<6){const i=hit(e);if(i>=0)choose(i)}});
+const G=window.gsap;
+function choose(i){sel=i;dispatchEvent(new CustomEvent('pickcolor',{detail:i}));const c=new THREE.Color(PALETTE[i][1]);
+if(G&&!RM){G.to(ring.material.color,{r:c.r,g:c.g,b:c.b,duration:.6});
+// rotate wheel so the chosen tip comes to top
+const target=i/N*Math.PI*2;let cur=wheel.rotation.z%(Math.PI*2);let d=target-cur;d=((d+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
+spin=0;vel=0;G.to(wheel.rotation,{z:wheel.rotation.z+d,duration:1,ease:'power3.inOut',onComplete:()=>G.delayedCall(2.5,()=>spin=.0035)});
+G.fromTo(hub.scale,{x:1,y:1,z:1},{keyframes:[{x:1.12,y:1.12,duration:.15},{x:1,y:1,duration:.6,ease:'elastic.out(1,.4)'}]})}else ring.material.color.copy(c)}
+// entrance with GSAP: tips fan out from center
+if(G&&!RM){tips.forEach(t=>{t.position.y=0;t.scale.setScalar(.2)});hub.scale.setScalar(0);ring.scale.set(0,0,0);
+const tl=G.timeline({delay:1.9});tl.to(ring.scale,{x:1,y:1,z:.35,duration:.9,ease:'back.out(1.8)'}).to(hub.scale,{x:1,y:1,z:1,duration:.9,ease:'back.out(1.8)'})
+.to(tips.map(t=>t.position),{y:RAD,duration:1.2,ease:'expo.out',stagger:{each:.05}},'-=.5')
+.to(tips.map(t=>t.scale),{x:1,y:1,z:1,duration:1.1,ease:'back.out(1.6)',stagger:{each:.05}},'<')
+.from(wheel.rotation,{z:-2.4,duration:2,ease:'power3.out'},'<');
+G.to(wheel.rotation,{x:.15,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+G.to(cam.position,{z:20,y:-1,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});}
+let vis=true;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(stage);
+const clock=new THREE.Clock();
+R.setAnimationLoop(()=>{if(!vis)return;const t=clock.getElapsedTime();
+if(!drag){wheel.rotation.z+=spin+vel;vel*=.94}
+const ang=wheel.rotation.z;
+tips.forEach((m,i)=>{const lift=(i===sel?.42:0)+(i===hover?.22:0);m.userData.lift=(m.userData.lift||0)+(lift-(m.userData.lift||0))*.12;
+if(!G||m.scale.x>.99)m.position.y=RAD+m.userData.lift;m.rotation.y=Math.sin(t*1.3+i)*.08});
+hub.rotation.z=t*.2;
+R.render(scene,cam)});
+window.__3d=true;
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from '../vendor/three/addons/RoomEnvironment.js';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PAL=['#B3123A','#D9A496','#9C7BC9','#1C1418','#D0212B','#F06EA0','#B5573B','#1F5B6B','#5B1E3D','#D8C3A0','#6B7044','#F2785C'];
+const cv=document.getElementById('hand');let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){throw e}
+R.setPixelRatio(Math.min(2,devicePixelRatio));R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.03).texture;
+const cam=new THREE.PerspectiveCamera(26,1,.1,100);cam.position.set(0,0,14);
+const k=new THREE.DirectionalLight(0xffffff,1.6);k.position.set(-3,4,6);scene.add(k);
+const uv=new THREE.PointLight(0x8c5aff,0,30);uv.position.set(0,1,4);scene.add(uv);
+function nailGeo(){const U=28,V=56,pos=[],idx=[],H=1.6;
+function half(t){/* t 0..1 base->tip, almond half-width */const base=.6;if(t<.55)return base*(1-.04*t);const k=(t-.55)/.45;return base*Math.sqrt(Math.max(0,1-k*k))*(1-.15*k)+.0001}
+function surf(side){const off=pos.length/3;for(let j=0;j<=V;j++){const t=j/V,y=t*H-H/2,w=half(t);for(let i=0;i<=U;i++){const u=i/U*2-1,x=u*w;const z=-(x*x)*.7-t*.12+(side?-.06:0)*(1-.3*Math.abs(u));pos.push(x,y,z)}}
+for(let j=0;j<V;j++)for(let i=0;i<U;i++){const a=off+j*(U+1)+i,b=a+1,c=a+U+1,d=c+1;side?idx.push(a,b,c,b,d,c):idx.push(a,c,b,b,c,d)}}
+surf(0);surf(1);
+// edges (sides + base)
+const off2=pos.length/3;const n1=(U+1)*(V+1);
+for(let j=0;j<V;j++){for(const i of [0,U]){const a=j*(U+1)+i,c=a+U+1;const a2=a+n1,c2=c+n1;i===0?idx.push(a,a2,c,c,a2,c2):idx.push(a,c,a2,c,c2,a2)}}
+for(let i=0;i<U;i++){const a=i,b=i+1,a2=a+n1,b2=b+n1;idx.push(a,a2,b,b,a2,b2)}
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g}
+
+const NG=nailGeo();
+const NUDE=new THREE.Color('#E9CFC3');let chosen=new THREE.Color(PAL[0]);
+addEventListener('pickcolor',e=>chosen=new THREE.Color(PAL[e.detail]));
+const set=new THREE.Group();scene.add(set);
+const fingers=[[-2.6,-.9,.42,.82],[-1.25,.35,.16,1],[0,.7,0,1.05],[1.25,.4,-.14,1],[2.45,-.5,-.36,.86]];
+const mats=[];
+fingers.forEach(([x,y,r,sc])=>{const m=new THREE.MeshPhysicalMaterial({color:NUDE.clone(),roughness:.55,clearcoat:0,clearcoatRoughness:.03,side:THREE.DoubleSide});mats.push(m);
+const n=new THREE.Mesh(NG,m);n.position.set(x,y,0);n.rotation.z=r;n.scale.setScalar(sc*1.15);set.add(n)});
+function size(){const r=cv.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix();set.position.x=r.width>980?2.1:0;set.position.y=r.width>980?0:1.1;set.scale.setScalar(r.width>980?.9:Math.max(.38,r.width/1100))}
+size();addEventListener('resize',size);
+let p=0;addEventListener('ritual',e=>p=e.detail);
+const tmp=new THREE.Color();let vis=false;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(cv);
+const clock=new THREE.Clock();
+R.setAnimationLoop(()=>{if(!vis)return;const t=clock.getElapsedTime();
+const cp=Math.min(1,Math.max(0,(p-.22)/.22));// color stage
+const cure=Math.max(0,1-Math.abs(p-.625)/.14);
+const shine=Math.min(1,Math.max(0,(p-.72)/.2));
+mats.forEach((m,i)=>{const d=Math.min(1,Math.max(0,cp*1.6-i*.15));tmp.copy(NUDE).lerp(chosen,d);m.color.lerp(tmp,.15);m.roughness=.55-.25*cp-.27*shine;m.clearcoat=Math.max(cp*.4,shine);m.emissive=m.emissive||new THREE.Color();m.emissive.set(0x5a2bd6).multiplyScalar(cure*.18)});
+uv.intensity=cure*60;
+set.rotation.y=-.35+p*.9+(RM?0:Math.sin(t*.6)*.04);set.rotation.x=-.15+Math.sin(p*Math.PI)*.12;
+R.render(scene,cam)});
+</script>
+</body>
+</html>
