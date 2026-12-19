@@ -368,7 +368,7 @@ function save(a){try{localStorage.setItem('mrpet_appts',JSON.stringify(a))}catch
 function buildDays(){
 const box=$('#days');box.innerHTML='';const d=new Date();let n=0;
 while(n<6){d.setDate(d.getDate()+1);if(d.getDay()===0)continue;
-const iso=d.toISOString().slice(0,10);const b=document.createElement('button');b.className='day';b.dataset.v=iso;
+const iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');const b=document.createElement('button');b.className='day';b.dataset.v=iso;
 b.innerHTML='<small>'+DN[d.getDay()]+'</small><b>'+d.getDate()+'</b>';
 b.onclick=()=>{box.querySelectorAll('.day').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');bk.dia=iso;bk.hora='';buildSlots()};
 box.appendChild(b);n++}
